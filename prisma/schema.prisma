@@ -1,212 +1,216 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
 generator client {
-  provider      = "prisma-client-js"
-  binaryTargets = ["native", "linux-musl-openssl-3.0.x", "windows"]
+  provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "sqlite"
   url      = env("DATABASE_URL")
 }
 
 model User {
-  id        String         @id @default(cuid())
-  email     String         @unique
-  name      String?
-  image     String?
-  role      String         @default("PARENT")
-  createdAt DateTime       @default(now())
-  updatedAt DateTime       @updatedAt
-  families  FamilyMember[]
+  id            String    @id @default(cuid())
+  email         String    @unique
+  name          String?
+  password      String
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  // Relations
+  students      Student[]
+  accounts      Account[]
+  sessions      Session[]
+  aiUsage       AIUsage[]
+  aiConfiguration AIConfiguration?
 
   @@map("users")
 }
 
-model Family {
-  id          String         @id @default(cuid())
-  name        String
-  state       String         @default("TN")
-  createdAt   DateTime       @default(now())
-  updatedAt   DateTime       @updatedAt
-  members     FamilyMember[]
-  schoolYears SchoolYear[]
-  students    Student[]
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
 
-  @@map("families")
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@map("accounts")
 }
 
-model FamilyMember {
-  id        String   @id @default(cuid())
-  userId    String
-  familyId  String
-  role      String   @default("PARENT")
-  createdAt DateTime @default(now())
-  family    Family   @relation(fields: [familyId], references: [id], onDelete: Cascade)
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  @@unique([userId, familyId])
-  @@map("family_members")
+  @@map("sessions")
 }
-
 model Student {
-  id                String             @id @default(cuid())
-  firstName         String
-  lastName          String
-  dateOfBirth       DateTime
-  grade             String
-  familyId          String
-  createdAt         DateTime           @default(now())
-  updatedAt         DateTime           @updatedAt
-  assessments       Assessment[]
-  assignments       Assignment[]
-  attendanceRecords AttendanceRecord[]
-  grades            Grade[]
-  family            Family             @relation(fields: [familyId], references: [id], onDelete: Cascade)
-
+  id             String   @id @default(cuid())
+  name           String
+  grade          String
+  dateOfBirth    DateTime
+  enrollmentDate DateTime @default(now())
+  userId         String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  
+  // Relations
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lessons        Lesson[]
+  attendance     Attendance[]
+  progress       Progress[]
+  portfolio      Portfolio[]
+  schedules      Schedule[]
+  
   @@map("students")
 }
 
-model SchoolYear {
-  id                String             @id @default(cuid())
-  familyId          String
-  year              String
-  startDate         DateTime
-  endDate           DateTime
-  daysRequired      Int                @default(180)
-  createdAt         DateTime           @default(now())
-  updatedAt         DateTime           @updatedAt
-  attendanceRecords AttendanceRecord[]
-  family            Family             @relation(fields: [familyId], references: [id], onDelete: Cascade)
-  subjects          Subject[]
-
-  @@unique([familyId, year])
-  @@map("school_years")
-}
-
-model Subject {
-  id           String       @id @default(cuid())
-  name         String
-  description  String?
-  curriculum   String       @default("TGTB")
-  grade        String
-  schoolYearId String
-  createdAt    DateTime     @default(now())
-  updatedAt    DateTime     @updatedAt
-  assignments  Assignment[]
-  lessons      Lesson[]
-  schoolYear   SchoolYear   @relation(fields: [schoolYearId], references: [id], onDelete: Cascade)
-
-  @@map("subjects")
-}
-
 model Lesson {
-  id             String       @id @default(cuid())
-  title          String
-  description    String?
-  lessonNumber   Int?
-  estimatedHours Float        @default(1.0)
-  subjectId      String
-  createdAt      DateTime     @default(now())
-  updatedAt      DateTime     @updatedAt
-  assignments    Assignment[]
-  subject        Subject      @relation(fields: [subjectId], references: [id], onDelete: Cascade)
-
+  id          String   @id @default(cuid())
+  title       String
+  subject     String
+  description String?
+  date        DateTime
+  duration    Int      // in minutes
+  completed   Boolean  @default(false)
+  studentId   String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  // Relations
+  student     Student    @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  schedules   Schedule[]
+  
   @@map("lessons")
 }
 
-model AttendanceRecord {
-  id           String     @id @default(cuid())
-  studentId    String
-  schoolYearId String
-  date         DateTime
-  status       String     @default("PRESENT")
-  hours        Float      @default(4.0)
-  notes        String?
-  createdAt    DateTime   @default(now())
-  updatedAt    DateTime   @updatedAt
-  schoolYear   SchoolYear @relation(fields: [schoolYearId], references: [id], onDelete: Cascade)
-  student      Student    @relation(fields: [studentId], references: [id], onDelete: Cascade)
-
+model Attendance {
+  id             String   @id @default(cuid())
+  date           DateTime
+  hoursCompleted Float
+  notes          String?
+  studentId      String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  
+  // Relations
+  student        Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  
   @@unique([studentId, date])
-  @@map("attendance_records")
+  @@map("attendance")
 }
-
-model Assignment {
-  id           String    @id @default(cuid())
-  title        String
-  description  String?
-  dueDate      DateTime?
-  assignedDate DateTime  @default(now())
+model Progress {
+  id           String   @id @default(cuid())
+  subject      String
+  currentLevel String
+  achievements String   @default("[]") // JSON string array
+  percentage   Float    @default(0)
+  lastUpdated  DateTime @default(now())
   studentId    String
-  subjectId    String
-  lessonId     String?
-  type         String    @default("WORKSHEET")
-  status       String    @default("NOT_STARTED")
-  createdAt    DateTime  @default(now())
-  updatedAt    DateTime  @updatedAt
-  lesson       Lesson?   @relation(fields: [lessonId], references: [id])
-  student      Student   @relation(fields: [studentId], references: [id], onDelete: Cascade)
-  subject      Subject   @relation(fields: [subjectId], references: [id], onDelete: Cascade)
-  grades       Grade[]
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
 
-  @@map("assignments")
+  // Relations
+  student      Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([studentId, subject])
+  @@map("progress")
 }
 
-model Grade {
-  id           String     @id @default(cuid())
-  studentId    String
-  assignmentId String
-  score        Float?
-  percentage   Float?
-  letterGrade  String?
-  points       Float?
-  maxPoints    Float?
-  gradedDate   DateTime   @default(now())
-  notes        String?
-  createdAt    DateTime   @default(now())
-  updatedAt    DateTime   @updatedAt
-  assignment   Assignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
-  student      Student    @relation(fields: [studentId], references: [id], onDelete: Cascade)
-
-  @@unique([assignmentId, studentId])
-  @@map("grades")
-}
-
-model Assessment {
+model Portfolio {
   id          String   @id @default(cuid())
-  studentId   String
-  type        String
   title       String
-  testDate    DateTime
-  score       Float?
-  maxScore    Float?
-  percentile  Float?
-  grade       String
-  testingYear String
-  notes       String?
+  description String?
+  category    String
+  fileUrl     String?
+  fileName    String?
+  fileType    String?
+  fileSize    Int?
+  dateCreated DateTime @default(now())
+  studentId   String
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
-  student     Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
-
-  @@map("assessments")
+  
+  // Relations
+  student     Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  
+  @@map("portfolio")
 }
 
-model ComplianceRecord {
-  id                  String    @id @default(cuid())
-  familyId            String
-  schoolYear          String
-  noticeOfIntentFiled Boolean   @default(false)
-  noticeOfIntentDate  DateTime?
-  totalDaysCompleted  Int       @default(0)
-  daysRequired        Int       @default(180)
-  complianceStatus    String    @default("ON_TRACK")
-  testingRequired     Boolean   @default(false)
-  testingCompleted    Boolean   @default(false)
-  testingDueDate      DateTime?
-  recordsLocation     String?
-  portfolioCompleted  Boolean   @default(false)
-  createdAt           DateTime  @default(now())
-  updatedAt           DateTime  @updatedAt
+model Schedule {
+  id        String  @id @default(cuid())
+  dayOfWeek Int     // 0 = Sunday, 1 = Monday, etc.
+  timeSlot  String  // e.g., "09:00-10:00"
+  subject   String
+  studentId String
+  lessonId  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
-  @@unique([familyId, schoolYear])
-  @@map("compliance_records")
+  // Relations
+  student   Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  lesson    Lesson? @relation(fields: [lessonId], references: [id], onDelete: SetNull)
+
+  @@map("schedules")
+}
+
+// AI Models
+model AICache {
+  id          String   @id @default(cuid())
+  key         String   @unique  // Hash of request params
+  response    String   // JSON response
+  modelUsed   String
+  createdAt   DateTime @default(now())
+  expiresAt   DateTime
+  hitCount    Int      @default(0)
+
+  @@index([key])
+  @@index([expiresAt])
+  @@map("ai_cache")
+}
+
+model AIUsage {
+  id          String   @id @default(cuid())
+  userId      String
+  feature     String   // insights, recommendations, generate, assistant
+  modelUsed   String
+  tokensIn    Int
+  tokensOut   Int
+  cost        Float?
+  latencyMs   Int
+  success     Boolean
+  createdAt   DateTime @default(now())
+
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([createdAt])
+  @@map("ai_usage")
+}
+
+model AIConfiguration {
+  id                String   @id @default(cuid())
+  userId            String   @unique
+  preferredModel    String   @default("llama-3.1-8b")
+  enableCache       Boolean  @default(true)
+  enableFallback    Boolean  @default(true)
+  maxTokensPerDay   Int      @default(50000)
+  updatedAt         DateTime @updatedAt
+
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("ai_configuration")
 }
