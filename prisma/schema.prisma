@@ -6,8 +6,9 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("V2_DATABASE_URL")
+  directUrl = env("V2_DATABASE_URL_UNPOOLED")
 }
 
 model User {
