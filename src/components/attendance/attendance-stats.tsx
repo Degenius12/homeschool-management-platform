@@ -188,83 +188,83 @@ export function AttendanceStats() {
   return (
     <div className="space-y-6">
       {/* Tennessee Compliance Alert */}
-      <div className={`p-4 rounded-lg border ${getStatusColor(stats.complianceStatus)}`}>
+      <div className={`p-6 rounded-lg border ${getStatusColor(stats.complianceStatus)}`}>
         <div className="flex items-center">
           {getStatusIcon(stats.complianceStatus)}
-          <div className="ml-3">
-            <h3 className="font-medium">Tennessee Compliance Status</h3>
-            <p className="text-sm mt-1">{getStatusMessage()}</p>
+          <div className="ml-4">
+            <h3 className="font-medium text-xl">Tennessee Compliance Status</h3>
+            <p className="text-lg mt-2">{getStatusMessage()}</p>
           </div>
         </div>
       </div>
 
       {/* Stats Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
         {/* Days Completed */}
-        <div className="bg-white rounded-lg border border-gray-200 p-4">
+        <div className="bg-white rounded-lg border border-gray-200 p-6">
           <div className="flex items-center">
-            <Calendar className="h-8 w-8 text-blue-600 mr-3" />
+            <Calendar className="h-12 w-12 text-blue-600 mr-4" />
             <div>
-              <p className="text-2xl font-bold text-gray-900">{stats.totalDays}</p>
-              <p className="text-sm text-gray-600">Days Completed</p>
-              <p className="text-xs text-gray-500">{stats.daysRemaining} remaining</p>
+              <p className="text-4xl font-bold text-gray-900">{stats.totalDays}</p>
+              <p className="text-lg text-gray-600">Days Completed</p>
+              <p className="text-base text-gray-500">{stats.daysRemaining} remaining</p>
             </div>
           </div>
         </div>
 
         {/* Total Hours */}
-        <div className="bg-white rounded-lg border border-gray-200 p-4">
+        <div className="bg-white rounded-lg border border-gray-200 p-6">
           <div className="flex items-center">
-            <Clock className="h-8 w-8 text-purple-600 mr-3" />
+            <Clock className="h-12 w-12 text-purple-600 mr-4" />
             <div>
-              <p className="text-2xl font-bold text-gray-900">{stats.totalHours}</p>
-              <p className="text-sm text-gray-600">Total Hours</p>
-              <p className="text-xs text-gray-500">{stats.averageHours} avg/day</p>
+              <p className="text-4xl font-bold text-gray-900">{stats.totalHours}</p>
+              <p className="text-lg text-gray-600">Total Hours</p>
+              <p className="text-base text-gray-500">{stats.averageHours} avg/day</p>
             </div>
           </div>
         </div>
 
         {/* Attendance Rate */}
-        <div className="bg-white rounded-lg border border-gray-200 p-4">
+        <div className="bg-white rounded-lg border border-gray-200 p-6">
           <div className="flex items-center">
-            <TrendingUp className="h-8 w-8 text-green-600 mr-3" />
+            <TrendingUp className="h-12 w-12 text-green-600 mr-4" />
             <div>
-              <p className="text-2xl font-bold text-gray-900">{stats.attendanceRate}%</p>
-              <p className="text-sm text-gray-600">Attendance Rate</p>
-              <p className="text-xs text-gray-500">All students</p>
+              <p className="text-4xl font-bold text-gray-900">{stats.attendanceRate}%</p>
+              <p className="text-lg text-gray-600">Attendance Rate</p>
+              <p className="text-base text-gray-500">All students</p>
             </div>
           </div>
         </div>
 
         {/* Progress to Goal */}
-        <div className="bg-white rounded-lg border border-gray-200 p-4">
+        <div className="bg-white rounded-lg border border-gray-200 p-6">
           <div className="flex items-center">
-            <Target className="h-8 w-8 text-orange-600 mr-3" />
+            <Target className="h-12 w-12 text-orange-600 mr-4" />
             <div>
-              <p className="text-2xl font-bold text-gray-900">{Math.round((stats.totalDays / 180) * 100)}%</p>
-              <p className="text-sm text-gray-600">To Goal</p>
-              <p className="text-xs text-gray-500">180 days required</p>
+              <p className="text-4xl font-bold text-gray-900">{Math.round((stats.totalDays / 180) * 100)}%</p>
+              <p className="text-lg text-gray-600">To Goal</p>
+              <p className="text-base text-gray-500">180 days required</p>
             </div>
           </div>
         </div>
       </div>
 
       {/* Progress Bar */}
-      <div className="bg-white rounded-lg border border-gray-200 p-4">
-        <div className="flex items-center justify-between mb-2">
-          <h3 className="font-medium text-gray-900">Progress to 180 Days</h3>
-          <span className="text-sm text-gray-600">{stats.totalDays} / 180 days</span>
+      <div className="bg-white rounded-lg border border-gray-200 p-6">
+        <div className="flex items-center justify-between mb-3">
+          <h3 className="font-medium text-gray-900 text-xl">Progress to 180 Days</h3>
+          <span className="text-lg text-gray-600">{stats.totalDays} / 180 days</span>
         </div>
-        <div className="w-full bg-gray-200 rounded-full h-3">
+        <div className="w-full bg-gray-200 rounded-full h-4">
           <div 
-            className={`h-3 rounded-full transition-all duration-500 ${
+            className={`h-4 rounded-full transition-all duration-500 ${
               stats.complianceStatus === 'on-track' ? 'bg-green-500' : 
               stats.complianceStatus === 'needs-attention' ? 'bg-yellow-500' : 'bg-red-500'
             }`}
             style={{ width: `${Math.min(100, (stats.totalDays / 180) * 100)}%` }}
           ></div>
         </div>
-        <div className="flex justify-between text-xs text-gray-500 mt-1">
+        <div className="flex justify-between text-base text-gray-500 mt-2">
           <span>0 days</span>
           <span>90 days (halfway)</span>
           <span>180 days (goal)</span>

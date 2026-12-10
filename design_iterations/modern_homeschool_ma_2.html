@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduTrack Pro - Professional Homeschool Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            letter-spacing: -0.01em;
+        }
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .glass {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.9);
+        }
+        .stats-grid {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        }
+        .feature-hover {
+            transition: all 0.2s ease;
+        }
+        .feature-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-900">
+    <!-- Navigation -->
+    <nav class="bg-white border-b border-gray-200 fixed w-full z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex items-center space-x-2">
+                        <div class="w-8 h-8 bg-slate-900 rounded flex items-center justify-center">
+                            <span class="text-white font-bold text-sm mono">E</span>
+                        </div>
+                        <span class="text-xl font-semibold text-gray-900">EduTrack Pro</span>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#features" class="text-gray-600 hover:text-gray-900 transition font-medium">Features</a>
+                    <a href="#compliance" class="text-gray-600 hover:text-gray-900 transition font-medium">Compliance</a>
+                    <a href="#security" class="text-gray-600 hover:text-gray-900 transition font-medium">Security</a>
+                    <a href="#" class="bg-slate-900 text-white px-5 py-2 rounded-md hover:bg-slate-800 transition font-medium">
+                        Sign Up
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h1 class="text-6xl font-bold text-gray-900 mb-6 leading-tight">
+                    Professional<br>
+                    Homeschool Management
+                </h1>
+                <p class="text-xl text-gray-600 mb-8 max-w-3xl mx-auto leading-relaxed">
+                    Advanced tracking, analytics, and compliance tools designed for serious homeschool educators. 
+                    Built for Tennessee requirements with enterprise-grade security.
+                </p>
+                <div class="flex justify-center space-x-4">
+                    <button class="bg-slate-900 text-white px-8 py-3 rounded-md font-medium hover:bg-slate-800 transition">
+                        Start Free Trial
+                    </button>
+                    <button class="border border-gray-300 text-gray-700 px-8 py-3 rounded-md font-medium hover:bg-gray-50 transition">
+                        View Documentation
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dashboard Preview -->
+            <div class="max-w-5xl mx-auto">
+                <div class="glass border border-gray-200 rounded-xl p-1 shadow-2xl">
+                    <div class="bg-white rounded-lg p-8">
+                        <!-- Mock Dashboard Header -->
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="text-lg font-semibold text-gray-900">Dashboard Overview</h3>
+                            <div class="flex space-x-2">
+                                <div class="w-3 h-3 bg-red-400 rounded-full"></div>
+                                <div class="w-3 h-3 bg-yellow-400 rounded-full"></div>
+                                <div class="w-3 h-3 bg-green-400 rounded-full"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Stats Grid -->
+                        <div class="stats-grid rounded-lg p-6 mb-6">
+                            <div class="grid grid-cols-4 gap-6">
+                                <div class="text-center">
+                                    <div class="text-3xl font-bold text-slate-900 mono">147</div>
+                                    <div class="text-sm text-gray-600">Days Completed</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="text-3xl font-bold text-slate-900 mono">97%</div>
+                                    <div class="text-sm text-gray-600">Compliance Rate</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="text-3xl font-bold text-slate-900 mono">4</div>
+                                    <div class="text-sm text-gray-600">Active Students</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="text-3xl font-bold text-slate-900 mono">8.2</div>
+                                    <div class="text-sm text-gray-600">Avg GPA</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Progress Bars -->
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-sm font-medium text-gray-700">Math Progress</span>
+                                    <span class="text-sm text-gray-500 mono">87%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                    <div class="bg-slate-900 h-2 rounded-full" style="width: 87%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-sm font-medium text-gray-700">Science Progress</span>
+                                    <span class="text-sm text-gray-500 mono">92%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                    <div class="bg-slate-900 h-2 rounded-full" style="width: 92%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Enterprise-Grade Features</h2>
+                <p class="text-xl text-gray-600">Built for serious educators who demand precision and reliability</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="feature-hover bg-white p-6 rounded-lg border border-gray-200">
+                    <div class="w-12 h-12 bg-slate-100 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">Advanced Analytics</h3>
+                    <p class="text-gray-600 text-sm">Comprehensive reporting with data visualization and performance insights</p>
+                </div>
+
+                <div class="feature-hover bg-white p-6 rounded-lg border border-gray-200">
+                    <div class="w-12 h-12 bg-slate-100 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">Data Security</h3>
+                    <p class="text-gray-600 text-sm">Bank-level encryption with automated backups and compliance monitoring</p>
+                </div>
+
+                <div class="feature-hover bg-white p-6 rounded-lg border border-gray-200">
+                    <div class="w-12 h-12 bg-slate-100 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">API Integration</h3>
+                    <p class="text-gray-600 text-sm">Connect with 50+ educational tools and platforms seamlessly</p>
+                </div>
+
+                <div class="feature-hover bg-white p-6 rounded-lg border border-gray-200">
+                    <div class="w-12 h-12 bg-slate-100 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">Smart Scheduling</h3>
+                    <p class="text-gray-600 text-sm">AI-powered curriculum planning with automated compliance tracking</p>
+                </div>
+
+                <div class="feature-hover bg-white p-6 rounded-lg border border-gray-200">
+                    <div class="w-12 h-12 bg-slate-100 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">Compliance Automation</h3>
+                    <p class="text-gray-600 text-sm">Automated Tennessee state reporting with real-time compliance monitoring</p>
+                </div>
+
+                <div class="feature-hover bg-white p-6 rounded-lg border border-gray-200">
+                    <div class="w-12 h-12 bg-slate-100 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">Multi-Student Support</h3>
+                    <p class="text-gray-600 text-sm">Manage unlimited students with individual progress tracking and portfolios</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Compliance Section -->
+    <section id="compliance" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white border border-gray-200 rounded-xl p-8 lg:p-12">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h2 class="text-4xl font-bold text-gray-900 mb-6">
+                            Tennessee Compliance<br>
+                            <span class="text-slate-600">Automated & Verified</span>
+                        </h2>
+                        <div class="space-y-4 mb-8">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-5 h-5 bg-green-100 rounded-full flex items-center justify-center">
+                                    <svg class="w-3 h-3 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                    </svg>
+                                </div>
+                                <span class="text-gray-700">Automated 180-day tracking with verification</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-5 h-5 bg-green-100 rounded-full flex items-center justify-center">
+                                    <svg class="w-3 h-3 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                    </svg>
+                                </div>
+                                <span class="text-gray-700">Real-time state requirement monitoring</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-5 h-5 bg-green-100 rounded-full flex items-center justify-center">
+                                    <svg class="w-3 h-3 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                    </svg>
+                                </div>
+                                <span class="text-gray-700">Professional portfolio generation</span>
+                            </div>
+                        </div>
+                        <button class="bg-slate-900 text-white px-6 py-3 rounded-md font-medium hover:bg-slate-800 transition">
+                            Download Compliance Guide
+                        </button>
+                    </div>
+                    <div class="bg-gray-50 rounded-lg p-8">
+                        <div class="mono text-sm text-gray-600 mb-4">// Compliance Status</div>
+                        <div class="space-y-6">
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="font-medium text-gray-900">School Year 2023-24</span>
+                                    <span class="mono text-sm text-green-600">COMPLIANT</span>
+                                </div>
+                                <div class="bg-gray-200 rounded-full h-2">
+                                    <div class="bg-green-500 h-2 rounded-full" style="width: 82%"></div>
+                                </div>
+                                <div class="flex justify-between mt-1 text-sm text-gray-600">
+                                    <span>147/180 days</span>
+                                    <span>33 days remaining</span>
+                                </div>
+                            </div>
+                            
+                            <div class="grid grid-cols-2 gap-4 pt-4 border-t border-gray-200">
+                                <div>
+                                    <div class="text-2xl font-bold text-gray-900 mono">100%</div>
+                                    <div class="text-sm text-gray-600">Attendance Rate</div>
+                                </div>
+                                <div>
+                                    <div class="text-2xl font-bold text-gray-900 mono">4.2</div>
+                                    <div class="text-sm text-gray-600">Hours/Day Avg</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-slate-900">
+        <div class="max-w-4xl mx-auto text-center px-4">
+            <h2 class="text-4xl font-bold text-white mb-6">
+                Ready for Professional Homeschool Management?
+            </h2>
+            <p class="text-xl text-slate-300 mb-8">
+                Join educators who trust EduTrack Pro for serious homeschool management
+            </p>
+            <div class="flex justify-center space-x-4">
+                <button class="bg-white text-slate-900 px-8 py-3 rounded-md font-medium hover:bg-gray-100 transition">
+                    Start Free 14-Day Trial
+                </button>
+                <button class="border border-slate-600 text-white px-8 py-3 rounded-md font-medium hover:bg-slate-800 transition">
+                    Request Demo
+                </button>
+            </div>
+            <p class="mt-4 text-slate-400 text-sm">Enterprise plans available • 24/7 support included</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 py-12">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <div class="flex items-center justify-center space-x-2 mb-4">
+                <div class="w-6 h-6 bg-slate-900 rounded flex items-center justify-center">
+                    <span class="text-white font-bold text-xs mono">E</span>
+                </div>
+                <span class="font-semibold text-gray-900">EduTrack Pro</span>
+            </div>
+            <p class="text-gray-600">&copy; 2024 EduTrack Pro. Professional homeschool management for Tennessee families.</p>
+        </div>
+    </footer>
+</body>
+</html>

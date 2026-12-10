@@ -51,11 +51,11 @@ export function Navigation() {
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <div className="flex-shrink-0">
-            <Link href="/" className="flex items-center space-x-2">
-              <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-sm">HM</span>
+            <Link href="/" className="flex items-center space-x-3">
+              <div className="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center">
+                <span className="text-white font-bold text-lg">HM</span>
               </div>
-              <span className="font-semibold text-gray-900">Homeschool Manager</span>
+              <span className="font-semibold text-gray-900 text-xl">Homeschool Manager</span>
             </Link>
           </div>
 
@@ -68,13 +68,13 @@ export function Navigation() {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`flex items-center space-x-2 px-3 py-2 rounded-md text-sm font-medium transition-colors ${
+                    className={`flex items-center space-x-3 px-4 py-3 rounded-md text-lg font-medium transition-colors ${
                       isActive
                         ? 'bg-blue-100 text-blue-700'
                         : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'
                     }`}
                   >
-                    <item.icon className="h-4 w-4" />
+                    <item.icon className="h-6 w-6" />
                     <span>{item.label}</span>
                   </Link>
                 )
@@ -103,13 +103,13 @@ export function Navigation() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`flex items-center space-x-2 px-3 py-2 rounded-md text-base font-medium transition-colors ${
+                  className={`flex items-center space-x-3 px-4 py-3 rounded-md text-xl font-medium transition-colors ${
                     isActive
                       ? 'bg-blue-100 text-blue-700'
                       : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'
                   }`}
                 >
-                  <item.icon className="h-5 w-5" />
+                  <item.icon className="h-7 w-7" />
                   <span>{item.label}</span>
                 </Link>
               )

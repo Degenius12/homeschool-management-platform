@@ -30,13 +30,13 @@ export function ComplianceStatus() {
   const getStatusIcon = (status: string) => {
     switch (status) {
       case 'completed':
-        return <CheckCircle className="h-5 w-5 text-green-500" />
+        return <CheckCircle className="h-7 w-7 text-green-500" />
       case 'on-track':
-        return <Clock className="h-5 w-5 text-blue-500" />
+        return <Clock className="h-7 w-7 text-blue-500" />
       case 'upcoming':
-        return <AlertTriangle className="h-5 w-5 text-yellow-500" />
+        return <AlertTriangle className="h-7 w-7 text-yellow-500" />
       default:
-        return <AlertTriangle className="h-5 w-5 text-red-500" />
+        return <AlertTriangle className="h-7 w-7 text-red-500" />
     }
   }
 
@@ -54,18 +54,29 @@ export function ComplianceStatus() {
   }
 
   return (
-    <div className={`rounded-lg border p-4 ${getStatusColor('on-track')}`}>
-      <div className="flex items-center mb-3">
-        <FileText className="h-5 w-5 text-blue-600 mr-2" />
-        <h3 className="font-semibold text-blue-900">Tennessee Compliance Status</h3>
+    <div className={`rounded-lg border p-6 ${getStatusColor('on-track')}`}>
+      <div className="flex items-center mb-4">
+        <FileText className="h-7 w-7 text-blue-600 mr-3" />
+        <h3 className="text-2xl font-semibold text-blue-900">Tennessee Compliance Status</h3>
       </div>
-      <div className="grid gap-3 md:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-3">
         {complianceItems.map((item, index) => (
-          <div key={index} className="flex items-center space-x-3">
+          <div key={index} className="flex items-center space-x-4">
             {getStatusIcon(item.status)}
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium text-gray-900">{item.title}</p>
-              <p className="text-xs text-gray-600">{item.description}</p>
+              <p className="text-lg font-medium text-gray-900">{item.title}</p>
+              <p className="text-base text-gray-600">{item.description}</p>
+              {item.progress > 0 && item.progress < 100 && (
+                <div className="mt-2">
+                  <div className="w-full bg-gray-200 rounded-full h-2.5">
+                    <div 
+                      className="bg-blue-600 h-2.5 rounded-full progress-bar" 
+                      style={{ width: `${item.progress}%` }}
+                    ></div>
+                  </div>
+                  <p className="text-sm text-gray-500 mt-1">{item.progress}% complete</p>
+                </div>
+              )}
             </div>
           </div>
         ))}

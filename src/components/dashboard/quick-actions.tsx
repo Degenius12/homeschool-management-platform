@@ -93,32 +93,32 @@ export function QuickActions() {
         </div>
       )}
 
-      <div className="p-6 border-b border-gray-200 bg-gradient-to-r from-blue-50 to-indigo-50">
-        <h3 className="text-xl font-bold text-gray-900">Daily Actions</h3>
-        <p className="text-sm text-gray-600 mt-1">Quick access to your most common tasks</p>
+      <div className="p-8 border-b border-gray-200 bg-gradient-to-r from-blue-50 to-indigo-50">
+        <h3 className="text-3xl font-bold text-gray-900">Daily Actions</h3>
+        <p className="text-lg text-gray-600 mt-2">Quick access to your most common tasks</p>
       </div>
-      <div className="p-6">
-        <div className="grid grid-cols-2 gap-4">
+      <div className="p-8">
+        <div className="grid grid-cols-2 gap-6">
           {actions.map((action, index) => (
             <button
               key={index}
               onClick={() => handleAction(action.title)}
-              className={`${action.color} text-white p-5 rounded-xl text-left transition-all duration-200 cursor-pointer transform hover:scale-105 hover:shadow-lg`}
+              className={`${action.color} text-white p-8 rounded-xl text-left transition-all duration-200 cursor-pointer transform hover:scale-105 hover:shadow-lg`}
             >
-              <action.icon className="h-7 w-7 mb-3" />
-              <h4 className="font-semibold text-sm mb-1">{action.title}</h4>
-              <p className="text-xs opacity-90 leading-relaxed">{action.description}</p>
+              <action.icon className="h-10 w-10 mb-4" />
+              <h4 className="font-semibold text-xl mb-2">{action.title}</h4>
+              <p className="text-lg opacity-90 leading-relaxed">{action.description}</p>
             </button>
           ))}
         </div>
         
-        <div className="mt-4 pt-4 border-t border-gray-200">
+        <div className="mt-6 pt-6 border-t border-gray-200">
           <button 
             onClick={() => handleAction('Settings')}
-            className="w-full flex items-center justify-center space-x-2 py-2 text-gray-600 hover:text-gray-800 transition-colors cursor-pointer"
+            className="w-full flex items-center justify-center space-x-3 py-3 text-gray-600 hover:text-gray-800 transition-colors cursor-pointer"
           >
-            <Settings className="h-4 w-4" />
-            <span className="text-sm">More Options</span>
+            <Settings className="h-6 w-6" />
+            <span className="text-lg">More Options</span>
           </button>
         </div>
       </div>

@@ -1,14 +1,10 @@
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
 import './globals.css'
-import { Navigation } from '@/components/layout/navigation'
-
-const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  title: 'Homeschool Management Platform',
-  description: 'A comprehensive digital solution for homeschool families using The Good and the Beautiful curriculum. Features Tennessee compliance tracking, lesson planning, and multi-child management.',
-  keywords: ['homeschool', 'education', 'Tennessee', 'TGTB', 'curriculum', 'compliance'],
+  title: 'LearnJoy Academy - Fun Homeschool Management',
+  description: 'Transform your homeschool journey into an exciting adventure! Track progress, celebrate achievements, and stay Tennessee-compliant with our fun, family-friendly platform.',
+  keywords: ['homeschool', 'education', 'Tennessee', 'TGTB', 'curriculum', 'compliance', 'learning', 'family'],
 }
 
 export default function RootLayout({
@@ -18,13 +14,13 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={inter.className}>
-        <div className="min-h-screen bg-gray-50">
-          <Navigation />
-          <main className="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-            {children}
-          </main>
-        </div>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+      </head>
+      <body className="font-quicksand">
+        {children}
       </body>
     </html>
   )

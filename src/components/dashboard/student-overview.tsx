@@ -153,48 +153,48 @@ export function StudentOverview() {
         </div>
       )}
 
-      <div className="p-6 border-b border-gray-200 bg-gradient-to-r from-emerald-50 to-teal-50">
-        <h3 className="text-xl font-bold text-gray-900">Your Students</h3>
-        <p className="text-sm text-gray-600 mt-1">Individual progress and recent activity ({students.length} students)</p>
+      <div className="p-8 border-b border-gray-200 bg-gradient-to-r from-emerald-50 to-teal-50">
+        <h3 className="text-3xl font-bold text-gray-900">Your Students</h3>
+        <p className="text-lg text-gray-600 mt-2">Individual progress and recent activity ({students.length} students)</p>
       </div>
-      <div className="p-6">
+      <div className="p-8">
         {students.length === 0 ? (
           <div className="text-center py-12">
-            <User className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-            <p className="text-gray-500">No students found. Add students to get started!</p>
+            <User className="h-16 w-16 text-gray-400 mx-auto mb-6" />
+            <p className="text-gray-500 text-xl">No students found. Add students to get started!</p>
           </div>
         ) : (
-          <div className="space-y-4">
+          <div className="space-y-6">
             {students.map((student, index) => (
               <Link 
                 key={student.id} 
                 href={`/students/${student.id}`}
-                className="block border border-gray-200 rounded-xl p-5 cursor-pointer hover:bg-gradient-to-r hover:from-blue-50 hover:to-indigo-50 hover:border-blue-300 transition-all duration-200 hover:shadow-md"
+                className="block border border-gray-200 rounded-xl p-6 cursor-pointer hover:bg-gradient-to-r hover:from-blue-50 hover:to-indigo-50 hover:border-blue-300 transition-all duration-200 hover:shadow-md"
               >
-                <div className="flex items-center mb-4">
-                  <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-full flex items-center justify-center mr-4 shadow-sm">
-                    <span className="text-white font-bold text-lg">{student.avatar}</span>
+                <div className="flex items-center mb-6">
+                  <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-full flex items-center justify-center mr-6 shadow-sm">
+                    <span className="text-white font-bold text-2xl">{student.avatar}</span>
                   </div>
                   <div className="flex-1">
-                    <h4 className="font-bold text-gray-900 text-lg">{student.name}</h4>
-                    <p className="text-sm text-gray-600 font-medium">{student.grade}</p>
+                    <h4 className="font-bold text-gray-900 text-2xl">{student.name}</h4>
+                    <p className="text-lg text-gray-600 font-medium">{student.grade}</p>
                   </div>
                   <div className="text-right">
-                    <div className="text-xs text-gray-500 uppercase tracking-wide font-semibold">View Details</div>
-                    <div className="text-blue-600">→</div>
+                    <div className="text-sm text-gray-500 uppercase tracking-wide font-semibold">View Details</div>
+                    <div className="text-blue-600 text-2xl">→</div>
                   </div>
                 </div>
               
-                <div className="grid grid-cols-2 gap-4 mb-4">
+                <div className="grid grid-cols-2 gap-6 mb-6">
                   {Object.entries(student.progress).map(([subject, progress]) => (
                     <div key={subject}>
-                      <div className="flex justify-between text-sm mb-1">
-                        <span className="capitalize text-gray-700">{subject}</span>
+                      <div className="flex justify-between text-lg mb-2">
+                        <span className="capitalize text-gray-700 font-medium">{subject}</span>
                         <span className="text-gray-500">{progress}%</span>
                       </div>
-                      <div className="w-full bg-gray-200 rounded-full h-2">
+                      <div className="w-full bg-gray-200 rounded-full h-3">
                         <div 
-                          className="bg-blue-500 h-2 rounded-full transition-all progress-bar"
+                          className="bg-blue-500 h-3 rounded-full transition-all progress-bar"
                           style={{ width: `${progress}%` }}
                         ></div>
                       </div>
@@ -202,8 +202,8 @@ export function StudentOverview() {
                   ))}
                 </div>
                 
-                <div className="flex items-center text-sm text-gray-600">
-                  <Clock className="h-4 w-4 mr-1" />
+                <div className="flex items-center text-lg text-gray-600">
+                  <Clock className="h-6 w-6 mr-2" />
                   <span>{student.recentActivity} • {student.timeAgo}</span>
                 </div>
               </Link>

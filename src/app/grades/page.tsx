@@ -193,27 +193,27 @@ export default function GradesPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="bg-white rounded-lg shadow-sm border p-6">
-        <h1 className="text-2xl font-bold text-gray-900">
+      <div className="bg-white rounded-lg shadow-sm border p-8">
+        <h1 className="text-4xl font-bold text-gray-900">
           Grades & Testing
         </h1>
-        <p className="text-gray-600 mt-2">
+        <p className="text-gray-600 mt-3 text-xl">
           Manage student grades, test scores, and generate report cards
         </p>
       </div>
 
       {/* Student Selection */}
-      <div className="bg-white rounded-lg shadow-sm border p-6">
+      <div className="bg-white rounded-lg shadow-sm border p-8">
         <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-4">
-            <label htmlFor="student-select" className="text-sm font-medium text-gray-700">
+          <div className="flex items-center space-x-6">
+            <label htmlFor="student-select" className="text-lg font-medium text-gray-700">
               Select Student:
             </label>
             <select
               id="student-select"
               value={selectedStudent}
               onChange={(e) => setSelectedStudent(e.target.value)}
-              className="border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              className="border border-gray-300 rounded-md px-4 py-3 text-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
             >
               <option value="">All Students</option>
               {students.map((student) => (
@@ -225,38 +225,38 @@ export default function GradesPage() {
           </div>
 
           {/* Tab Navigation */}
-          <div className="flex space-x-1 bg-gray-100 p-1 rounded-lg">
+          <div className="flex space-x-2 bg-gray-100 p-2 rounded-lg">
             <button
               onClick={() => setActiveTab('grades')}
-              className={`px-4 py-2 text-sm font-medium rounded-md transition-colors ${
+              className={`px-6 py-3 text-lg font-medium rounded-md transition-colors ${
                 activeTab === 'grades'
                   ? 'bg-white text-blue-600 shadow-sm'
                   : 'text-gray-600 hover:text-gray-900'
               }`}
             >
-              <BookOpen className="h-4 w-4 inline mr-2" />
+              <BookOpen className="h-6 w-6 inline mr-3" />
               Grades
             </button>
             <button
               onClick={() => setActiveTab('assessments')}
-              className={`px-4 py-2 text-sm font-medium rounded-md transition-colors ${
+              className={`px-6 py-3 text-lg font-medium rounded-md transition-colors ${
                 activeTab === 'assessments'
                   ? 'bg-white text-blue-600 shadow-sm'
                   : 'text-gray-600 hover:text-gray-900'
               }`}
             >
-              <FileCheck className="h-4 w-4 inline mr-2" />
+              <FileCheck className="h-6 w-6 inline mr-3" />
               Tests
             </button>
             <button
               onClick={() => setActiveTab('reports')}
-              className={`px-4 py-2 text-sm font-medium rounded-md transition-colors ${
+              className={`px-6 py-3 text-lg font-medium rounded-md transition-colors ${
                 activeTab === 'reports'
                   ? 'bg-white text-blue-600 shadow-sm'
                   : 'text-gray-600 hover:text-gray-900'
               }`}
             >
-              <Trophy className="h-4 w-4 inline mr-2" />
+              <Trophy className="h-6 w-6 inline mr-3" />
               Report Cards
             </button>
           </div>
@@ -267,13 +267,13 @@ export default function GradesPage() {
       {activeTab === 'grades' && (
         <div className="space-y-6">
           <div className="bg-white rounded-lg shadow-sm border p-6">
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="text-lg font-semibold text-gray-900">Assignment Grades</h2>
+            <div className="flex items-center justify-between mb-6">
+              <h2 className="text-2xl font-semibold text-gray-900">Assignment Grades</h2>
               <button
                 onClick={() => setShowGradeForm(true)}
-                className="flex items-center space-x-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                className="flex items-center space-x-3 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-lg"
               >
-                <Plus className="h-4 w-4" />
+                <Plus className="h-6 w-6" />
                 <span>Add Grade</span>
               </button>
             </div>
@@ -301,13 +301,13 @@ export default function GradesPage() {
       {activeTab === 'assessments' && (
         <div className="space-y-6">
           <div className="bg-white rounded-lg shadow-sm border p-6">
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="text-lg font-semibold text-gray-900">Test Scores & Assessments</h2>
+            <div className="flex items-center justify-between mb-6">
+              <h2 className="text-2xl font-semibold text-gray-900">Test Scores & Assessments</h2>
               <button
                 onClick={() => setShowAssessmentForm(true)}
-                className="flex items-center space-x-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                className="flex items-center space-x-3 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-lg"
               >
-                <Plus className="h-4 w-4" />
+                <Plus className="h-6 w-6" />
                 <span>Add Test Score</span>
               </button>
             </div>

@@ -130,11 +130,11 @@ export default function CurriculumPage() {
     <div className="space-y-6">
       {/* Header */}
       <div className="bg-gradient-to-r from-green-600 to-teal-700 rounded-xl shadow-lg border p-8 text-white">
-        <h1 className="text-3xl font-bold mb-3">Curriculum Management</h1>
-        <p className="text-green-100 text-lg">
+        <h1 className="text-5xl font-bold mb-4">Curriculum Management</h1>
+        <p className="text-green-100 text-2xl">
           Plan lessons, track progress, and manage educational resources organized by grade level
         </p>
-        <p className="text-green-200 text-sm mt-2">
+        <p className="text-green-200 text-lg mt-3">
           💡 A setup wizard for student information and preferences can declutter this view.
         </p>
       </div>

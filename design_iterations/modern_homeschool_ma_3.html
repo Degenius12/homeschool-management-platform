@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnJoy Academy - Fun Homeschool Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+        }
+        .fredoka {
+            font-family: 'Fredoka', sans-serif;
+        }
+        .bounce-in {
+            animation: bounceIn 0.6s ease-out;
+        }
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .wiggle {
+            animation: wiggle 2s ease-in-out infinite;
+        }
+        @keyframes wiggle {
+            0%, 7% { transform: rotateZ(0); }
+            15% { transform: rotateZ(-15deg); }
+            20% { transform: rotateZ(10deg); }
+            25% { transform: rotateZ(-10deg); }
+            30% { transform: rotateZ(6deg); }
+            35% { transform: rotateZ(-4deg); }
+            40%, 100% { transform: rotateZ(0); }
+        }
+        .float-slow {
+            animation: float-slow 4s ease-in-out infinite;
+        }
+        @keyframes float-slow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .gradient-fun {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .gradient-orange {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+        }
+        .gradient-green {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+        }
+        .gradient-yellow {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-purple-50 via-pink-50 to-yellow-50">
+    <!-- Navigation -->
+    <nav class="bg-white/90 backdrop-blur-sm shadow-lg fixed w-full z-50 border-b-4 border-yellow-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex items-center space-x-2">
+                        <div class="w-10 h-10 bg-gradient-to-r from-pink-400 to-purple-500 rounded-full flex items-center justify-center wiggle">
+                            <span class="text-white font-bold text-lg fredoka">🎓</span>
+                        </div>
+                        <span class="text-2xl font-bold text-gray-800 fredoka">LearnJoy Academy</span>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#features" class="text-gray-700 hover:text-purple-600 transition font-semibold">Fun Features</a>
+                    <a href="#learning" class="text-gray-700 hover:text-purple-600 transition font-semibold">Learning</a>
+                    <a href="#family" class="text-gray-700 hover:text-purple-600 transition font-semibold">For Families</a>
+                    <a href="#" class="bg-gradient-to-r from-pink-400 to-purple-500 text-white px-6 py-2 rounded-full hover:from-pink-500 hover:to-purple-600 transition font-semibold fredoka">
+                        Join the Fun! 🚀
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row items-center">
+                <div class="lg:w-1/2 text-center lg:text-left">
+                    <h1 class="text-6xl font-bold text-gray-800 mb-6 leading-tight fredoka">
+                        Make Learning
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500">
+                            Magical! ✨
+                        </span>
+                    </h1>
+                    <p class="text-xl text-gray-600 mb-8 leading-relaxed">
+                        Transform your homeschool journey into an exciting adventure! Track progress, celebrate achievements, 
+                        and stay Tennessee-compliant with our fun, family-friendly platform.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <button class="bg-gradient-to-r from-pink-400 to-purple-500 text-white px-8 py-4 rounded-full font-bold text-lg hover:from-pink-500 hover:to-purple-600 transition transform hover:scale-105 fredoka">
+                            Start Your Adventure! 🌟
+                        </button>
+                        <button class="bg-white/80 backdrop-blur text-purple-600 border-2 border-purple-300 px-8 py-4 rounded-full font-bold text-lg hover:bg-purple-50 transition fredoka">
+                            Watch Magic Demo ✨
+                        </button>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 mt-10 lg:mt-0 relative">
+                    <!-- Floating Elements -->
+                    <div class="absolute top-10 left-10 w-16 h-16 bg-yellow-300 rounded-full flex items-center justify-center float-slow">
+                        <span class="text-2xl">📚</span>
+                    </div>
+                    <div class="absolute top-20 right-20 w-12 h-12 bg-pink-300 rounded-full flex items-center justify-center float-slow" style="animation-delay: 1s;">
+                        <span class="text-xl">⭐</span>
+                    </div>
+                    <div class="absolute bottom-20 left-16 w-14 h-14 bg-purple-300 rounded-full flex items-center justify-center float-slow" style="animation-delay: 2s;">
+                        <span class="text-xl">🎨</span>
+                    </div>
+                    
+                    <!-- Main Image -->
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1544717297-fa95b6ee9643?w=600&h=400&fit=crop" 
+                             alt="Happy children learning" 
+                             class="rounded-3xl shadow-2xl bounce-in">
+                        <div class="absolute -bottom-6 -right-6 w-24 h-24 bg-gradient-to-r from-yellow-400 to-orange-400 rounded-full flex items-center justify-center shadow-lg">
+                            <span class="text-3xl">🏆</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-bold text-gray-800 mb-4 fredoka">Super Fun Features! 🎉</h2>
+                <p class="text-xl text-gray-600">Everything your family needs for an amazing homeschool experience</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-white rounded-3xl p-8 shadow-xl hover:shadow-2xl transition-all transform hover:-translate-y-2">
+                    <div class="gradient-fun w-20 h-20 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <span class="text-3xl">📅</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center fredoka">Attendance Tracker</h3>
+                    <p class="text-gray-600 text-center">Turn daily attendance into a fun streak game! Watch your progress grow with colorful charts and exciting milestones.</p>
+                    <div class="mt-6 bg-purple-50 rounded-2xl p-4">
+                        <div class="flex justify-between text-sm text-purple-600 font-semibold">
+                            <span>Learning Streak</span>
+                            <span>🔥 47 days!</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="bg-white rounded-3xl p-8 shadow-xl hover:shadow-2xl transition-all transform hover:-translate-y-2">
+                    <div class="gradient-orange w-20 h-20 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <span class="text-3xl">🌟</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center fredoka">Achievement Badges</h3>
+                    <p class="text-gray-600 text-center">Earn cool badges and rewards as you complete lessons, projects, and reach learning goals!</p>
+                    <div class="mt-6 flex justify-center space-x-2">
+                        <div class="w-8 h-8 bg-yellow-400 rounded-full flex items-center justify-center">🏅</div>
+                        <div class="w-8 h-8 bg-green-400 rounded-full flex items-center justify-center">🎯</div>
+                        <div class="w-8 h-8 bg-blue-400 rounded-full flex items-center justify-center">📖</div>
+                        <div class="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">🔒</div>
+                    </div>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="bg-white rounded-3xl p-8 shadow-xl hover:shadow-2xl transition-all transform hover:-translate-y-2">
+                    <div class="gradient-green w-20 h-20 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <span class="text-3xl">📊</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center fredoka">Grade Adventures</h3>
+                    <p class="text-gray-600 text-center">Transform grades into exciting progress maps! Watch your knowledge grow across all subjects.</p>
+                    <div class="mt-6 space-y-2">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm font-medium text-gray-700">Math Quest</span>
+                            <span class="text-sm font-bold text-green-600">Level 8 🧮</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-gradient-to-r from-green-400 to-blue-500 h-2 rounded-full" style="width: 80%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="bg-white rounded-3xl p-8 shadow-xl hover:shadow-2xl transition-all transform hover:-translate-y-2">
+                    <div class="gradient-yellow w-20 h-20 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <span class="text-3xl">👨‍👩‍👧‍👦</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center fredoka">Family Dashboard</h3>
+                    <p class="text-gray-600 text-center">A beautiful family command center where everyone can see progress, upcoming activities, and celebrate wins together!</p>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="bg-white rounded-3xl p-8 shadow-xl hover:shadow-2xl transition-all transform hover:-translate-y-2">
+                    <div class="gradient-fun w-20 h-20 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <span class="text-3xl">🎨</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center fredoka">Creative Projects</h3>
+                    <p class="text-gray-600 text-center">Showcase amazing projects with our digital portfolio! Share artwork, science experiments, and creative writing.</p>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="bg-white rounded-3xl p-8 shadow-xl hover:shadow-2xl transition-all transform hover:-translate-y-2">
+                    <div class="gradient-orange w-20 h-20 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <span class="text-3xl">✅</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center fredoka">Tennessee Ready</h3>
+                    <p class="text-gray-600 text-center">Stay compliant without the worry! We handle all Tennessee requirements automatically while you focus on the fun.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Learning Journey Section -->
+    <section id="learning" class="py-20 bg-white/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="lg:w-1/2">
+                    <h2 class="text-5xl font-bold text-gray-800 mb-6 fredoka">
+                        Every Day is a<br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-green-500 to-blue-500">
+                            New Adventure! 🚀
+                        </span>
+                    </h2>
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-gradient-to-r from-pink-400 to-purple-500 rounded-full flex items-center justify-center flex-shrink-0">
+                                <span class="text-white font-bold">1</span>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-gray-800 fredoka">Start Your Day with Joy</h4>
+                                <p class="text-gray-600">Log in to see your personalized learning dashboard with today's fun activities!</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-gradient-to-r from-green-400 to-blue-500 rounded-full flex items-center justify-center flex-shrink-0">
+                                <span class="text-white font-bold">2</span>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-gray-800 fredoka">Learn & Explore</h4>
+                                <p class="text-gray-600">Complete lessons, work on projects, and discover new topics that spark curiosity!</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full flex items-center justify-center flex-shrink-0">
+                                <span class="text-white font-bold">3</span>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-gray-800 fredoka">Celebrate Success</h4>
+                                <p class="text-gray-600">Earn badges, unlock achievements, and share your progress with family!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:w-1/2">
+                    <div class="relative">
+                        <div class="bg-white rounded-3xl p-8 shadow-2xl">
+                            <div class="flex items-center justify-between mb-6">
+                                <h3 class="text-2xl font-bold text-gray-800 fredoka">Today's Learning Quest 🗺️</h3>
+                                <div class="flex space-x-2">
+                                    <div class="w-4 h-4 bg-red-400 rounded-full"></div>
+                                    <div class="w-4 h-4 bg-yellow-400 rounded-full"></div>
+                                    <div class="w-4 h-4 bg-green-400 rounded-full"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-4">
+                                <div class="bg-gradient-to-r from-purple-100 to-pink-100 rounded-2xl p-4">
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center space-x-3">
+                                            <span class="text-2xl">📖</span>
+                                            <span class="font-semibold text-gray-800">Reading Adventure</span>
+                                        </div>
+                                        <span class="bg-green-400 text-white px-3 py-1 rounded-full text-sm font-bold">Complete! ✨</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-gradient-to-r from-blue-100 to-green-100 rounded-2xl p-4">
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center space-x-3">
+                                            <span class="text-2xl">🧮</span>
+                                            <span class="font-semibold text-gray-800">Math Mission</span>
+                                        </div>
+                                        <span class="bg-yellow-400 text-white px-3 py-1 rounded-full text-sm font-bold">In Progress 🚀</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-gradient-to-r from-yellow-100 to-orange-100 rounded-2xl p-4">
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center space-x-3">
+                                            <span class="text-2xl">🔬</span>
+                                            <span class="font-semibold text-gray-800">Science Exploration</span>
+                                        </div>
+                                        <span class="bg-gray-300 text-gray-600 px-3 py-1 rounded-full text-sm font-bold">Coming Up! 🔮</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-6 bg-gradient-to-r from-purple-50 to-pink-50 rounded-2xl p-4">
+                                <div class="text-center">
+                                    <div class="text-3xl font-bold text-purple-600 fredoka">87%</div>
+                                    <div class="text-sm text-gray-600">Weekly Progress</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Floating Achievement -->
+                        <div class="absolute -top-4 -right-4 bg-gradient-to-r from-yellow-400 to-orange-400 rounded-full w-16 h-16 flex items-center justify-center shadow-lg wiggle">
+                            <span class="text-2xl">🏆</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Family Testimonial -->
+    <section id="family" class="py-20">
+        <div class="max-w-4xl mx-auto text-center px-4">
+            <div class="bg-white rounded-3xl p-12 shadow-2xl">
+                <div class="mb-8">
+                    <img src="https://images.unsplash.com/photo-1581579438747-1dc8d17bbce4?w=120&h=120&fit=crop&crop=face" 
+                         alt="Happy family" 
+                         class="w-24 h-24 rounded-full mx-auto mb-4 border-4 border-yellow-300">
+                    <div class="flex justify-center space-x-1 mb-4">
+                        <span class="text-yellow-400 text-2xl">⭐</span>
+                        <span class="text-yellow-400 text-2xl">⭐</span>
+                        <span class="text-yellow-400 text-2xl">⭐</span>
+                        <span class="text-yellow-400 text-2xl">⭐</span>
+                        <span class="text-yellow-400 text-2xl">⭐</span>
+                    </div>
+                </div>
+                <blockquote class="text-2xl text-gray-800 mb-6 fredoka leading-relaxed">
+                    "LearnJoy Academy turned our homeschool chaos into organized fun! My kids actually ask to do their 'learning quests' every morning. The Tennessee compliance tracking gives me peace of mind while the kids focus on the adventure!"
+                </blockquote>
+                <cite class="text-lg font-semibold text-gray-600">
+                    — Sarah Johnson, Homeschool Mom of 3 🌟
+                </cite>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 gradient-fun">
+        <div class="max-w-4xl mx-auto text-center px-4">
+            <h2 class="text-5xl font-bold text-white mb-6 fredoka">
+                Ready to Start the Fun? 🎉
+            </h2>
+            <p class="text-xl text-purple-100 mb-8">
+                Join thousands of happy families making homeschool magical!
+            </p>
+            <button class="bg-white text-purple-600 px-12 py-4 rounded-full font-bold text-xl hover:bg-yellow-100 transition transform hover:scale-105 fredoka shadow-2xl">
+                Begin Your Adventure Today! ✨
+            </button>
+            <p class="mt-4 text-purple-200">Free for 30 days • No boring setup • Pure learning joy!</p>
+            
+            <!-- Fun floating elements -->
+            <div class="mt-8 flex justify-center space-x-8">
+                <div class="float-slow">
+                    <span class="text-4xl">🌟</span>
+                </div>
+                <div class="float-slow" style="animation-delay: 0.5s;">
+                    <span class="text-4xl">🚀</span>
+                </div>
+                <div class="float-slow" style="animation-delay: 1s;">
+                    <span class="text-4xl">🎨</span>
+                </div>
+                <div class="float-slow" style="animation-delay: 1.5s;">
+                    <span class="text-4xl">📚</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white py-12">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <div class="flex items-center justify-center space-x-3 mb-4">
+                <div class="w-10 h-10 bg-gradient-to-r from-pink-400 to-purple-500 rounded-full flex items-center justify-center">
+                    <span class="text-white font-bold text-lg">🎓</span>
+                </div>
+                <span class="text-2xl font-bold text-gray-800 fredoka">LearnJoy Academy</span>
+            </div>
+            <p class="text-gray-600">Making homeschool magical for Tennessee families since 2024! ✨</p>
+        </div>
+    </footer>
+</body>
+</html>
