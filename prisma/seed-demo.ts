@@ -162,10 +162,10 @@ async function main() {
           subject,
           currentLevel: getGradeLevel(student.grade),
           percentage: Math.floor(Math.random() * 20) + 75, // 75-95%
-          achievements: JSON.stringify([
+          achievements: [
             `Completed ${Math.floor(Math.random() * 10) + 15} lessons`,
             `Mastered ${Math.floor(Math.random() * 5) + 3} skills`,
-          ]),
+          ],
           studentId: student.id,
         }
       })

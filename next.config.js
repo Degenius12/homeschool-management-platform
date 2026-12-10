@@ -13,9 +13,6 @@ const nextConfig = {
       },
     ],
   },
-  experimental: {
-    appDir: false, // Using pages router
-  },
   env: {
     CUSTOM_KEY: process.env.CUSTOM_KEY,
   },

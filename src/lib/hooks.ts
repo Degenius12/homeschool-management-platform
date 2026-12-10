@@ -6,7 +6,7 @@ import toast from 'react-hot-toast'
 // Custom hook for students data
 export function useStudents() {
   const { data: session } = useSession()
-  const [students, setStudents] = useState([])
+  const [students, setStudents] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
@@ -79,7 +79,7 @@ export function useStudents() {
 // Custom hook for lessons data
 export function useLessons(filters?: { studentId?: string; date?: string }) {
   const { data: session } = useSession()
-  const [lessons, setLessons] = useState([])
+  const [lessons, setLessons] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
@@ -151,7 +151,7 @@ export function useLessons(filters?: { studentId?: string; date?: string }) {
 // Custom hook for attendance data
 export function useAttendance(filters?: { studentId?: string; month?: number; year?: number }) {
   const { data: session } = useSession()
-  const [attendance, setAttendance] = useState([])
+  const [attendance, setAttendance] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
@@ -221,7 +221,7 @@ export function useAttendance(filters?: { studentId?: string; month?: number; ye
 // Custom hook for progress data
 export function useProgress(studentId?: string) {
   const { data: session } = useSession()
-  const [progress, setProgress] = useState([])
+  const [progress, setProgress] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
@@ -277,7 +277,7 @@ export function useProgress(studentId?: string) {
 // Custom hook for portfolio data
 export function usePortfolio(studentId?: string) {
   const { data: session } = useSession()
-  const [portfolio, setPortfolio] = useState([])
+  const [portfolio, setPortfolio] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
@@ -350,7 +350,7 @@ export function usePortfolio(studentId?: string) {
 // Custom hook for compliance reports
 export function useCompliance(filters?: { studentId?: string; year?: number }) {
   const { data: session } = useSession()
-  const [compliance, setCompliance] = useState(null)
+  const [compliance, setCompliance] = useState<any>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 

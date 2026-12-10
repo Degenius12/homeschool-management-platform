@@ -416,7 +416,7 @@ export default function ProgressPage() {
                         cx="50%"
                         cy="50%"
                         labelLine={false}
-                        label={(entry) => `${entry.subject}: ${entry.count}`}
+                        label={(entry: any) => `${entry.subject}: ${entry.count}`}
                         outerRadius={120}
                         fill="#8884d8"
                         dataKey="count"

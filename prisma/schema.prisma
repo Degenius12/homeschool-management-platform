@@ -6,7 +6,7 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
@@ -116,7 +116,7 @@ model Progress {
   id           String   @id @default(cuid())
   subject      String
   currentLevel String
-  achievements String   @default("[]") // JSON string array
+  achievements String[] @default([])
   percentage   Float    @default(0)
   lastUpdated  DateTime @default(now())
   studentId    String

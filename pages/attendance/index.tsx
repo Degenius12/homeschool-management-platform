@@ -297,7 +297,7 @@ export default function AttendancePage() {
         <AttendanceCalendar
           records={filteredAttendance}
           onDateClick={handleDateClick}
-          selectedStudent={selectedStudent}
+          selectedStudent={selectedStudent ?? undefined}
         />
       )}
 

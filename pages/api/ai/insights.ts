@@ -124,7 +124,7 @@ export default async function handler(
         subject: p.subject,
         currentLevel: p.currentLevel,
         percentage: p.percentage,
-        achievements: JSON.parse(p.achievements),
+        achievements: p.achievements,
       })),
       attendanceSummary,
       complianceStatus,
