@@ -47,6 +47,23 @@ export function subjectStyle(subject?: string | null): SubjectStyle {
   return SUBJECTS.other
 }
 
+/**
+ * Quest card colors for the kid view, taken from the kid mockup. History has
+ * no card in the mockup; it gets pink so it does not look like Reading.
+ */
+const KID_COLORS: Record<string, string> = {
+  math: '#3b82f6',
+  reading: '#a855f7',
+  science: '#10b981',
+  art: '#f97316',
+  history: '#ec4899',
+  other: '#64748b',
+}
+
+export function kidSubjectColor(subject?: string | null): string {
+  return KID_COLORS[subjectStyle(subject).key]
+}
+
 export function subjectColor(subject?: string | null): string {
   return subjectStyle(subject).color
 }

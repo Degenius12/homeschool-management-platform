@@ -6,7 +6,7 @@ import { useSession } from 'next-auth/react'
 import toast from 'react-hot-toast'
 import { KidShell } from '@/components/kid/kid-shell'
 import { kidApi } from '@/lib/api'
-import { subjectStyle } from '@/lib/subjects'
+import { kidSubjectColor, subjectStyle } from '@/lib/subjects'
 
 interface KidLesson {
   id: string
@@ -180,7 +180,7 @@ export default function KidDayPage() {
       ) : (
         <div className="grid gap-4" style={{ gridTemplateColumns: 'repeat(auto-fill,minmax(210px,1fr))' }}>
           {data.lessons.map((lesson) => {
-            const style = subjectStyle(lesson.subject)
+            const style = { ...subjectStyle(lesson.subject), color: kidSubjectColor(lesson.subject) }
             return (
               <div
                 key={lesson.id}
