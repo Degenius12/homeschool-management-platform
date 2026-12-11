@@ -27,16 +27,23 @@ export function parseCurriculumPath(relativePath: string): ParsedCurriculumFile 
   const subject = /book stud/i.test(haystack) ? 'Book Studies' : 'Language Arts'
 
   const name = fileName.replace(/\.pdf$/i, '')
+  const kindText = name.replace(/[-_]/g, ' ')
   let kind: CurriculumKind = 'Reader'
-  if (/course book/i.test(name)) kind = 'Course Book'
-  else if (/answer key/i.test(name)) kind = 'Answer Key'
-  else if (/book study/i.test(name)) kind = 'Book Study'
+  if (/course book/i.test(kindText)) kind = 'Course Book'
+  else if (/answer key/i.test(kindText)) kind = 'Answer Key'
+  else if (/book study/i.test(kindText)) kind = 'Book Study'
 
-  const title = name
-    .replace(/[\s_]+v?\d+(\.\d+)+$/i, '') // trailing version like "_3.1" or " 2.3"
-    .replace(/\s*_\s*/g, ': ')
-    .replace(/\s{2,}/g, ' ')
-    .trim()
+  // "Language Arts_Level 5_Course Book_4.1_Part 1" -> "Level 5 Course Book Part 1"
+  // "LA-6-Answer-Key_2.0_" -> "Level 6 Answer Key"; "Eighty-Pesos_1.0" -> "Eighty Pesos"
+  const spaced = /\s/.test(name) ? name : name.replace(/-/g, ' ')
+  const segments = spaced
+    .split('_')
+    .map((seg) => seg.replace(/\s+v?\d+(\.\d+)+\s*$/i, '').replace(/\s+\d+(\.\d+)*\s*$/, (m) => (/\./.test(m) ? '' : m)).trim())
+    .filter((seg) => seg && !/^v?\d+(\.\d+)+$/i.test(seg))
+    .filter((seg, _i, all) => !(all.length > 1 && /^language arts$/i.test(seg)))
+    .map((seg) => seg.replace(/^LA\s+(\d+)\b/i, 'Level $1'))
+  const title = segments
+    .reduce((acc, seg) => (acc ? `${acc}${/^The\s/.test(seg) ? ': ' : ' '}${seg}` : seg), '').replace(/\s{2,}/g, ' ').trim()
 
   return { title: title || name, level, subject, kind }
 }
