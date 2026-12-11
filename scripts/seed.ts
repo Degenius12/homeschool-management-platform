@@ -3,10 +3,15 @@ import { hash } from 'bcryptjs'
 
 const prisma = new PrismaClient()
 
+/**
+ * Seeds a demo family for reviewing the screens: 2 kids, last week and this
+ * week of lessons, and attendance since the start of the school year.
+ * Sign in with demo@homeschool.com / demo123. Safe to run again: it replaces
+ * the demo family's lessons and attendance and touches no other account.
+ */
 async function main() {
-  console.log('🌱 Starting database seed...')
+  console.log('🌱 Seeding the demo family...')
 
-  // Create a demo user
   const demoUser = await prisma.user.upsert({
     where: { email: 'demo@homeschool.com' },
     update: {},
@@ -17,112 +22,113 @@ async function main() {
     },
   })
 
-  console.log('✅ Created demo user:', demoUser.email)
+  const kids = [
+    { id: 'demo-student-1', name: 'Emma', grade: '5', dateOfBirth: new Date('2015-03-15'), avatar: '🦊' },
+    { id: 'demo-student-2', name: 'Noah', grade: '3', dateOfBirth: new Date('2017-08-22'), avatar: '🦖' },
+  ]
 
-  // Create demo students
-  const students = await Promise.all([
-    prisma.student.upsert({
-      where: { id: 'demo-student-1' },
-      update: {},
-      create: {
-        id: 'demo-student-1',
-        name: 'Emma Johnson',
-        grade: '5th Grade',
-        dateOfBirth: new Date('2013-03-15'),
-        userId: demoUser.id,
-      },
-    }),
-    prisma.student.upsert({
-      where: { id: 'demo-student-2' },
-      update: {},
-      create: {
-        id: 'demo-student-2',
-        name: 'Noah Johnson',
-        grade: '3rd Grade',
-        dateOfBirth: new Date('2015-08-22'),
-        userId: demoUser.id,
-      },
-    }),
-  ])
+  for (const kid of kids) {
+    const { avatar, ...data } = kid
+    await prisma.student.upsert({
+      where: { id: kid.id },
+      update: { name: kid.name, grade: kid.grade },
+      create: { ...data, userId: demoUser.id },
+    })
+    await prisma.studentReward.upsert({
+      where: { studentId: kid.id },
+      update: { avatar },
+      create: { studentId: kid.id, avatar },
+    })
+  }
+  const ids = kids.map((k) => k.id)
 
-  console.log('✅ Created demo students:', students.map(s => s.name))
+  // School year: August 1 to May 31 around today
+  const now = new Date()
+  const startYear = now.getMonth() >= 6 ? now.getFullYear() : now.getFullYear() - 1
+  const schoolYearStart = new Date(Date.UTC(startYear, 7, 1))
+  const schoolYearEnd = new Date(Date.UTC(startYear + 1, 4, 31))
+  const subjects = ['Math', 'Reading', 'Language Arts', 'Science', 'History', 'Art']
+  await prisma.familySettings.upsert({
+    where: { userId: demoUser.id },
+    update: { schoolYearStart, schoolYearEnd, targetDays: 180, subjects },
+    create: { userId: demoUser.id, schoolYearStart, schoolYearEnd, targetDays: 180, subjects },
+  })
 
-  // Create some demo lessons
-  const lessons = await Promise.all([
-    prisma.lesson.create({
-      data: {
-        title: 'Introduction to Fractions',
-        subject: 'Mathematics',
-        description: 'Learning basic fraction concepts',
-        date: new Date(),
-        duration: 45,
-        completed: true,
-        studentId: students[0].id,
-      },
-    }),
-    prisma.lesson.create({
-      data: {
-        title: 'Reading Comprehension',
-        subject: 'English Language Arts',
-        description: 'Practice reading skills',
-        date: new Date(),
-        duration: 30,
-        completed: false,
-        studentId: students[1].id,
-      },
-    }),
-  ])
+  await prisma.lesson.deleteMany({ where: { studentId: { in: ids } } })
+  await prisma.attendance.deleteMany({ where: { studentId: { in: ids } } })
+  await prisma.progress.deleteMany({ where: { studentId: { in: ids } } })
 
-  console.log('✅ Created demo lessons:', lessons.length)
+  // Lessons: Monday to Friday of last week and this week
+  const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate())
+  monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7))
+  const plan: Record<string, Array<[string, string, number]>> = {
+    'demo-student-1': [
+      ['Math', 'Fractions practice', 45],
+      ['Language Arts', 'Level 5 lesson', 45],
+      ['Science', 'The water cycle', 40],
+      ['History', 'Tennessee statehood', 30],
+    ],
+    'demo-student-2': [
+      ['Math', 'Multiplication facts', 30],
+      ['Reading', 'Read-aloud chapter', 30],
+      ['Art', 'Watercolor leaves', 40],
+    ],
+  }
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate())
+  const lessons: Array<{ studentId: string; subject: string; title: string; duration: number; date: Date; completed: boolean }> = []
+  for (let offset = -7; offset < 5; offset++) {
+    if (offset >= -2 && offset < 0) continue // skip last weekend
+    const day = new Date(monday)
+    day.setDate(monday.getDate() + offset)
+    if (day.getDay() === 0 || day.getDay() === 6) continue
+    for (const studentId of ids) {
+      plan[studentId].forEach(([subject, title], index) => {
+        const date = new Date(day)
+        date.setHours(9 + index, 0, 0, 0)
+        lessons.push({
+          studentId,
+          subject,
+          title,
+          duration: plan[studentId][index][2],
+          date,
+          // Past days are done; today is half done; later days are open
+          completed: day < today || (day.getTime() === today.getTime() && index < 2),
+        })
+      })
+    }
+  }
+  await prisma.lesson.createMany({ data: lessons })
 
-  // Create demo attendance records
-  const today = new Date()
-  const attendance = await Promise.all([
-    prisma.attendance.create({
-      data: {
-        date: today,
-        hoursCompleted: 6.5,
-        notes: 'Great progress today!',
-        studentId: students[0].id,
-      },
-    }),
-    prisma.attendance.create({
-      data: {
-        date: today,
-        hoursCompleted: 4.5,
-        notes: 'Focused well during reading time',
-        studentId: students[1].id,
-      },
-    }),
-  ])
+  // Attendance: a full day for each weekday since the school year began,
+  // with Noah a little behind pace so both statuses can be seen
+  const attendance: Array<{ studentId: string; date: Date; hoursCompleted: number }> = []
+  const cursor = new Date(schoolYearStart)
+  const todayUtc = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()))
+  let dayNumber = 0
+  while (cursor < todayUtc) {
+    const weekday = cursor.getUTCDay()
+    if (weekday !== 0 && weekday !== 6) {
+      dayNumber += 1
+      if (dayNumber % 9 !== 0) {
+        attendance.push({ studentId: ids[0], date: new Date(cursor), hoursCompleted: 4.5 })
+      }
+      if (dayNumber % 4 !== 0) {
+        attendance.push({ studentId: ids[1], date: new Date(cursor), hoursCompleted: 4 })
+      }
+    }
+    cursor.setUTCDate(cursor.getUTCDate() + 1)
+  }
+  await prisma.attendance.createMany({ data: attendance })
 
-  console.log('✅ Created demo attendance records:', attendance.length)
+  await prisma.progress.createMany({
+    data: [
+      { studentId: ids[0], subject: 'Math', currentLevel: 'Grade 5', achievements: ['Finished the fractions unit'], percentage: 75 },
+      { studentId: ids[1], subject: 'Reading', currentLevel: 'Grade 3', achievements: ['Read a first chapter book'], percentage: 68 },
+    ],
+  })
 
-  // Create demo progress records
-  const progress = await Promise.all([
-    prisma.progress.create({
-      data: {
-        subject: 'Mathematics',
-        currentLevel: 'Grade 5.2',
-        achievements: ['Completed fractions unit', 'Mastered basic multiplication'],
-        percentage: 75,
-        studentId: students[0].id,
-      },
-    }),
-    prisma.progress.create({
-      data: {
-        subject: 'Reading',
-        currentLevel: 'Grade 3.1',
-        achievements: ['Read first chapter book', 'Improved comprehension'],
-        percentage: 68,
-        studentId: students[1].id,
-      },
-    }),
-  ])
-
-  console.log('✅ Created demo progress records:', progress.length)
-
-  console.log('🎉 Database seeding completed successfully!')
+  console.log(`✅ Demo family ready: ${kids.length} kids, ${lessons.length} lessons, ${attendance.length} attendance days`)
+  console.log('   Sign in with demo@homeschool.com / demo123')
 }
 
 main()
