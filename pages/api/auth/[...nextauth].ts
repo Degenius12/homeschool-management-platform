@@ -23,40 +23,22 @@ export const authOptions: NextAuthOptions = {
       async authorize(credentials) {
         try {
           if (!credentials?.email || !credentials?.password) {
-            console.log('Missing credentials')
             return null
           }
-
-          console.log('Looking for user:', credentials.email)
-          console.log('About to call prisma.user.findUnique')
 
           const user = await prisma.user.findUnique({
             where: { email: credentials.email }
           })
 
-          console.log('User lookup completed')
-          console.log('User lookup result:', user ? 'FOUND' : 'NOT FOUND')
-          console.log('User data:', JSON.stringify(user, null, 2))
-
           if (!user) {
-            console.log('User not found')
             return null
           }
-
-          console.log('User found, checking password')
-          console.log('Password from DB length:', user.password?.length)
-          console.log('Password from input length:', credentials.password?.length)
 
           const isPasswordValid = await compare(credentials.password, user.password)
 
-          console.log('Password valid:', isPasswordValid)
-
           if (!isPasswordValid) {
-            console.log('Password invalid - authentication failed')
             return null
           }
-
-          console.log('Authentication successful!')
           return {
             id: user.id,
             email: user.email,
