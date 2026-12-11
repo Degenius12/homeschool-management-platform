@@ -1,6 +1,5 @@
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/router'
-import Layout from '@/components/layout'
 import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 
@@ -10,14 +9,14 @@ export default function Settings() {
 
   if (status === 'loading') {
     return (
-      <Layout>
+      <>
         <div className="flex items-center justify-center min-h-screen">
           <div className="text-center">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600 mx-auto"></div>
             <p className="mt-4 text-gray-600">Loading...</p>
           </div>
         </div>
-      </Layout>
+      </>
     )
   }
 
@@ -27,7 +26,7 @@ export default function Settings() {
   }
 
   return (
-    <Layout>
+    <>
       <div className="container mx-auto px-4 py-8 max-w-4xl">
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-gray-900">Settings</h1>
@@ -173,6 +172,6 @@ export default function Settings() {
           </div>
         </div>
       </div>
-    </Layout>
+    </>
   )
 }

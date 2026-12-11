@@ -3,7 +3,6 @@ import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/router'
 import { upload } from '@vercel/blob/client'
 import { BookOpen, FileText, FolderUp, KeyRound, Library, Trash2, Upload } from 'lucide-react'
-import Layout from '@/components/layout'
 import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -191,11 +190,11 @@ export default function Curriculum() {
 
   if (status === 'loading') {
     return (
-      <Layout>
+      <>
         <div className="flex items-center justify-center min-h-screen">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600" />
         </div>
-      </Layout>
+      </>
     )
   }
 
@@ -209,7 +208,7 @@ export default function Curriculum() {
   const failed = queue.filter((i) => i.status === 'failed').length
 
   return (
-    <Layout>
+    <>
       <div className="container mx-auto px-4 py-8">
         <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
@@ -393,6 +392,6 @@ export default function Curriculum() {
           </>
         )}
       </div>
-    </Layout>
+    </>
   )
 }
