@@ -1,271 +1,319 @@
-import { useSession } from 'next-auth/react'
-import { useRouter } from 'next/router'
-import { useEffect, useState } from 'react'
-import { formatDate } from '@/lib/utils'
-import { useStudents, useLessons, useAttendance, useCompliance } from '@/lib/hooks'
-import { QuickStats } from '@/components/dashboard/quick-stats'
-import { Voyage } from '@/components/space/voyage'
-import { CrewAvatar, crewColor, subjectColor, subjectCode } from '@/components/space/art'
-import { RecentActivity } from '@/components/dashboard/recent-activity'
-import { Skeleton } from '@/components/ui/skeleton'
-import { Button } from '@/components/ui/button'
-import { Plus, Users } from 'lucide-react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
+import { useRouter } from 'next/router'
+import { useSession } from 'next-auth/react'
+import toast from 'react-hot-toast'
+import { Check, Plus } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { Skeleton } from '@/components/ui/skeleton'
+import { EmptyState } from '@/components/ui/empty-state'
+import { ComplianceMeter } from '@/components/dashboard/compliance-meter'
+import { AddLessonDialog } from '@/components/forms/add-lesson-dialog'
+import { gradeLabel } from '@/components/forms/fields'
+import { attendanceApi, familyApi, lessonApi, localDayKey, reportsApi, studentApi } from '@/lib/api'
+import { subjectStyle } from '@/lib/subjects'
+import { getInitials } from '@/lib/utils'
+import { ONBOARDING_SKIPPED_KEY } from './onboarding'
 
-export default function Dashboard() {
-  const { data: session, status } = useSession()
-  const router = useRouter()
-  const [currentDate] = useState(new Date())
+const FULL_DAY_HOURS = 4
 
-  // Data hooks
-  const { students, loading: studentsLoading } = useStudents()
-  const { lessons, loading: lessonsLoading } = useLessons({
-    date: currentDate.toISOString().split('T')[0]
-  })
-  const { attendance, loading: attendanceLoading } = useAttendance({
-    month: currentDate.getMonth() + 1,
-    year: currentDate.getFullYear()
-  })
-  const { compliance, loading: complianceLoading } = useCompliance()
-
-  // Redirect if not authenticated
-  useEffect(() => {
-    if (status === 'unauthenticated') {
-      router.push('/auth/login')
-    }
-  }, [status, router])
-
-  if (status === 'loading') {
-    return <DashboardSkeleton />
-  }
-
-  if (!session) {
-    return null
-  }
-
-  // Calculate today's stats
-  const todayLessons = lessons.filter((lesson: any) => {
-    const lessonDate = new Date(lesson.date).toDateString()
-    return lessonDate === currentDate.toDateString()
-  })
-
-  const completedLessons = todayLessons.filter((lesson: any) => lesson.completed)
-
-  const todayAttendance = attendance.find((record: any) => {
-    const recordDate = new Date(record.date).toDateString()
-    return recordDate === currentDate.toDateString()
-  })
-
-  const totalHoursToday = todayAttendance?.hoursCompleted || 0
-
-  // Calculate compliance overview
-  const overallCompliance = compliance?.students?.reduce((acc: number, student: any) =>
-    acc + student.hoursCompliance, 0
-  ) / (compliance?.students?.length || 1) || 0
-
-  // Mock recent activity data (you can replace with real API call)
-  const recentActivities = lessons
-    .filter((l: any) => l.completed)
-    .slice(0, 6)
-    .map((lesson: any) => ({
-      id: lesson.id,
-      type: 'lesson_completed' as const,
-      description: `Completed ${lesson.title}`,
-      student: lesson.student,
-      timestamp: new Date(lesson.date),
-    }))
-
-  const isLoading = studentsLoading || lessonsLoading || attendanceLoading || complianceLoading
-
-  const voyageDay = Math.max(
-    0,
-    ...(compliance?.students?.map((s: any) => s.totalDays || 0) || [0])
-  )
-  const complianceByStudent: Record<string, any> = {}
-  for (const entry of compliance?.students || []) {
-    if (entry.student?.id) complianceByStudent[entry.student.id] = entry
-  }
-  const hour = currentDate.getHours()
-  const greeting = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening'
-  const firstName = (session.user?.name || '').split(' ')[0]
-  const nextLessonId = todayLessons.find((l: any) => !l.completed)?.id
-
-  return (
-    <div className="space-y-6 animate-fade-in">
-      {/* Welcome Header */}
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="text-sm font-semibold uppercase tracking-widest text-primary">
-            {formatDate(currentDate, 'long')}
-            {voyageDay > 0 && ` · School day ${voyageDay} of 180`}
-          </p>
-          <h1 className="mt-1 text-3xl md:text-4xl font-bold tracking-tight">
-            {greeting}, Commander{firstName ? ` ${firstName}` : ''}
-          </h1>
-        </div>
-        <div className="flex flex-wrap gap-3">
-          <Link href="/attendance">
-            <Button variant="outline" className="h-11 bg-card">Mark attendance</Button>
-          </Link>
-          <Link href="/planner">
-            <Button variant="destructive" className="h-11 font-semibold">
-              <Plus className="mr-1 h-4 w-4" />
-              New mission
-            </Button>
-          </Link>
-        </div>
-      </div>
-
-      {/* 180-day voyage */}
-      {isLoading ? <Skeleton className="h-48" /> : <Voyage day={voyageDay} />}
-
-      {/* Quick Stats */}
-      {isLoading ? (
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-          {[...Array(4)].map((_, i) => (
-            <Skeleton key={i} className="h-32" />
-          ))}
-        </div>
-      ) : (
-        <QuickStats
-          todayLessons={todayLessons.length}
-          completedLessons={completedLessons.length}
-          totalHours={totalHoursToday}
-          complianceRate={overallCompliance}
-        />
-      )}
-
-      <div className="grid gap-6 lg:grid-cols-5">
-        {/* Today's missions */}
-        <section aria-label="Today's missions" className="lg:col-span-3 rounded-2xl border bg-card p-6 space-y-3">
-          <h2 className="text-xl font-bold">Today&apos;s missions</h2>
-          {isLoading ? (
-            <Skeleton className="h-64" />
-          ) : todayLessons.length === 0 ? (
-            <div className="rounded-xl bg-muted p-6 text-center">
-              <p className="font-semibold">No missions planned for today</p>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Add lessons in the Flight Plan and they will show up here.
-              </p>
-              <Link href="/planner">
-                <Button className="mt-4">Open the Flight Plan</Button>
-              </Link>
-            </div>
-          ) : (
-            <>
-              {todayLessons.slice(0, 5).map((lesson: any) => {
-                const isNext = lesson.id === nextLessonId
-                return (
-                  <div
-                    key={lesson.id}
-                    className={`flex items-center gap-4 rounded-xl bg-muted p-3.5 ${isNext ? 'border border-warning' : ''}`}
-                  >
-                    <span
-                      className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl font-bold text-primary-foreground"
-                      style={{ background: subjectColor(lesson.subject) }}
-                    >
-                      {subjectCode(lesson.subject)}
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate font-semibold">{lesson.title}</p>
-                      <p className="text-sm text-muted-foreground">
-                        {lesson.student?.name} · {lesson.subject} · {lesson.duration} min
-                      </p>
-                    </div>
-                    <span
-                      className={`text-sm font-semibold ${
-                        lesson.completed ? 'text-success' : isNext ? 'text-warning' : 'text-muted-foreground'
-                      }`}
-                    >
-                      {lesson.completed ? 'Landed' : isNext ? 'Up next' : 'Ready'}
-                    </span>
-                  </div>
-                )
-              })}
-              <Link href="/planner" className="inline-block py-2 font-semibold text-primary hover:underline">
-                See all {todayLessons.length} in the Flight Plan
-              </Link>
-            </>
-          )}
-        </section>
-
-        {/* Crew */}
-        <section aria-label="Crew" className="lg:col-span-2 rounded-2xl border bg-card p-6 space-y-4">
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="text-xl font-bold">Your crew</h2>
-            <Link href="/students">
-              <Button variant="ghost" size="sm">
-                <Plus className="mr-1 h-4 w-4" />
-                Add
-              </Button>
-            </Link>
-          </div>
-          {isLoading ? (
-            <Skeleton className="h-40" />
-          ) : students.length === 0 ? (
-            <div className="rounded-xl bg-muted p-6 text-center">
-              <Users className="mx-auto mb-3 h-10 w-10 text-muted-foreground" />
-              <p className="font-semibold">No crew members yet</p>
-              <p className="mt-1 text-sm text-muted-foreground">Add your first student to begin the voyage.</p>
-              <Link href="/students">
-                <Button className="mt-4">Add your first student</Button>
-              </Link>
-            </div>
-          ) : (
-            students.map((student: any, index: number) => {
-              const stats = complianceByStudent[student.id]
-              const days = stats?.totalDays || 0
-              return (
-                <Link
-                  key={student.id}
-                  href={`/students/${student.id}`}
-                  className="flex items-center gap-4 rounded-xl p-2 -m-2 hover:bg-accent/50 transition-colors"
-                >
-                  <CrewAvatar color={crewColor(index)} />
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate font-semibold">
-                      {student.name} · Grade {student.grade}
-                    </p>
-                    <div className="my-2 h-2 rounded-full bg-accent">
-                      <div
-                        className="h-2 rounded-full"
-                        style={{ width: `${Math.min(100, (days / 180) * 100)}%`, background: crewColor(index) }}
-                      />
-                    </div>
-                    <p className="text-sm text-muted-foreground">
-                      {days} of 180 days · {Math.round(stats?.totalHours || 0)} hours logged
-                    </p>
-                  </div>
-                </Link>
-              )
-            })
-          )}
-        </section>
-      </div>
-
-      {/* Recent Activity */}
-      {!isLoading && recentActivities.length > 0 && <RecentActivity activities={recentActivities} />}
-    </div>
-  )
+function sameDay(a: Date, b: Date) {
+  return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate()
 }
 
-function DashboardSkeleton() {
+export default function Today() {
+  const { data: session, status } = useSession()
+  const router = useRouter()
+  const [today] = useState(() => new Date())
+  const [loading, setLoading] = useState(true)
+  const [students, setStudents] = useState<any[]>([])
+  const [lessons, setLessons] = useState<any[]>([])
+  const [compliance, setCompliance] = useState<any>(null)
+  const [subjects, setSubjects] = useState<string[]>([])
+  const [hoursToday, setHoursToday] = useState<Record<string, number>>({})
+  const [savingId, setSavingId] = useState<string | null>(null)
+  const [addFor, setAddFor] = useState<string | null>(null)
+
+  const todayKey = localDayKey(today)
+
+  const loadCompliance = useCallback(async () => {
+    const report = await reportsApi.getCompliance()
+    setCompliance(report)
+    const hours: Record<string, number> = {}
+    for (const entry of report.students || []) {
+      const record = (entry.records || []).find((r: any) => String(r.date).slice(0, 10) === todayKey)
+      hours[entry.student.id] = record?.hoursCompleted || 0
+    }
+    setHoursToday(hours)
+  }, [todayKey])
+
+  useEffect(() => {
+    if (status === 'unauthenticated') router.push('/auth/login')
+    if (status !== 'authenticated') return
+    let cancelled = false
+    ;(async () => {
+      try {
+        const studentList = await studentApi.getAll()
+        if (cancelled) return
+        // A brand-new family goes to the setup wizard first
+        if (studentList.length === 0 && !window.localStorage.getItem(ONBOARDING_SKIPPED_KEY)) {
+          router.replace('/onboarding')
+          return
+        }
+        setStudents(studentList)
+        const [lessonList, settings] = await Promise.all([
+          lessonApi.getAll(),
+          familyApi.get().catch(() => null),
+        ])
+        if (cancelled) return
+        setLessons(lessonList)
+        setSubjects(settings?.subjects || [])
+        await loadCompliance()
+      } catch {
+        toast.error('Could not load today. Please refresh.')
+      } finally {
+        if (!cancelled) setLoading(false)
+      }
+    })()
+    return () => {
+      cancelled = true
+    }
+  }, [status, router, loadCompliance])
+
+  // Monday to Sunday of this week
+  const weekDays = useMemo(() => {
+    const start = new Date(today.getFullYear(), today.getMonth(), today.getDate())
+    start.setDate(start.getDate() - ((start.getDay() + 6) % 7))
+    return Array.from({ length: 7 }, (_, i) => {
+      const d = new Date(start)
+      d.setDate(start.getDate() + i)
+      return d
+    })
+  }, [today])
+
+  if (status !== 'authenticated') return null
+
+  const todayLessons = lessons.filter((l) => sameDay(new Date(l.date), today))
+  const doneCount = todayLessons.filter((l) => l.completed).length
+  const hour = today.getHours()
+  const greeting = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening'
+  const firstName = (session?.user?.name || '').split(' ')[0]
+  const avatars: Record<string, string | null> = {}
+  for (const s of students) avatars[s.id] = s.avatar
+
+  async function toggleLesson(lesson: any) {
+    setSavingId(lesson.id)
+    const completed = !lesson.completed
+    setLessons((prev) => prev.map((l) => (l.id === lesson.id ? { ...l, completed } : l)))
+    try {
+      const result = await lessonApi.setCompleted(lesson.id, completed, today)
+      setHoursToday((prev) => ({ ...prev, [lesson.studentId]: result.hoursToday }))
+      if (completed) toast.success('Nice work! Attendance updated.')
+      loadCompliance().catch(() => {})
+    } catch {
+      setLessons((prev) => prev.map((l) => (l.id === lesson.id ? { ...l, completed: !completed } : l)))
+      toast.error('Could not save. Please try again.')
+    } finally {
+      setSavingId(null)
+    }
+  }
+
+  async function logFullDay(studentId: string) {
+    try {
+      await attendanceApi.create({ studentId, date: todayKey, hoursCompleted: FULL_DAY_HOURS })
+      toast.success('Full day logged')
+      await loadCompliance()
+    } catch {
+      toast.error('Could not log the day')
+    }
+  }
+
   return (
-    <div className="space-y-6">
-      <div>
-        <Skeleton className="h-8 w-64" />
-        <Skeleton className="h-4 w-48 mt-2" />
+    <div className="mx-auto max-w-6xl space-y-6 animate-fade-in">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="text-sm font-semibold text-primary">
+            {today.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}
+          </p>
+          <h1 className="text-3xl font-extrabold tracking-tight">
+            {greeting}{firstName ? `, ${firstName}` : ''}
+          </h1>
+          {!loading && todayLessons.length > 0 && (
+            <p className="mt-1 text-muted-foreground">
+              {doneCount} of {todayLessons.length} lessons done today
+            </p>
+          )}
+        </div>
+        {students.length > 0 && (
+          <Button className="h-11" onClick={() => setAddFor(students[0].id)}>
+            <Plus className="mr-1 h-5 w-5" />
+            Add lesson
+          </Button>
+        )}
       </div>
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        {[...Array(4)].map((_, i) => (
-          <Skeleton key={i} className="h-32" />
-        ))}
-      </div>
-      <div className="grid gap-6 md:grid-cols-2">
-        <Skeleton className="h-[400px]" />
-        <Skeleton className="h-[400px]" />
-      </div>
-      <Skeleton className="h-[300px]" />
+
+      {loading ? (
+        <div className="grid gap-6 lg:grid-cols-2">
+          <Skeleton className="h-64" />
+          <Skeleton className="h-64" />
+        </div>
+      ) : students.length === 0 ? (
+        <EmptyState
+          emoji="👋"
+          title="Let's set up your homeschool"
+          description="Add your first child and plan a lesson. It takes about two minutes."
+          action={{ label: 'Start setup', onClick: () => router.push('/onboarding') }}
+        />
+      ) : (
+        <>
+          {/* One card per child */}
+          <div className="grid gap-6 lg:grid-cols-2">
+            {students.map((student) => {
+              const mine = todayLessons.filter((l) => l.studentId === student.id)
+              const mineDone = mine.filter((l) => l.completed).length
+              const hours = hoursToday[student.id] || 0
+              return (
+                <section key={student.id} aria-label={`${student.name} today`} className="rounded-2xl border bg-card p-5 sm:p-6">
+                  <div className="flex items-center gap-4">
+                    <span className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-2xl bg-accent text-3xl font-bold text-accent-foreground" aria-hidden="true">
+                      {student.avatar || <span className="text-lg">{getInitials(student.name)}</span>}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <h2 className="truncate text-xl font-extrabold">
+                        <Link href={`/students/${student.id}`} className="hover:underline">{student.name}</Link>
+                      </h2>
+                      <p className="text-sm text-muted-foreground">
+                        {gradeLabel(student.grade)}
+                        {student.streak > 0 && ` · 🔥 ${student.streak}-day streak`}
+                      </p>
+                    </div>
+                    {mine.length > 0 && (
+                      <span className="rounded-full bg-muted px-3 py-1 text-sm font-bold">
+                        {mineDone}/{mine.length}
+                      </span>
+                    )}
+                  </div>
+
+                  {mine.length === 0 ? (
+                    <div className="mt-4 rounded-xl bg-muted p-5 text-center">
+                      <p className="text-3xl" aria-hidden="true">🌤️</p>
+                      <p className="mt-1 font-semibold">Nothing planned for today</p>
+                      <Button variant="outline" className="mt-3 h-11 bg-card" onClick={() => setAddFor(student.id)}>
+                        <Plus className="mr-1 h-4 w-4" />
+                        Add a lesson
+                      </Button>
+                    </div>
+                  ) : (
+                    <ul className="mt-4 space-y-2">
+                      {mine.map((lesson) => {
+                        const style = subjectStyle(lesson.subject)
+                        return (
+                          <li key={lesson.id}>
+                            <label
+                              className={`flex min-h-[56px] cursor-pointer items-center gap-3 rounded-xl border p-3 transition-colors ${
+                                lesson.completed ? 'bg-muted' : 'bg-card hover:bg-muted/60'
+                              }`}
+                              style={{ borderLeftWidth: 6, borderLeftColor: style.color }}
+                            >
+                              <input
+                                type="checkbox"
+                                className="peer sr-only"
+                                checked={lesson.completed}
+                                disabled={savingId === lesson.id}
+                                onChange={() => toggleLesson(lesson)}
+                              />
+                              <span
+                                className={`flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-lg border-2 peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 ${
+                                  lesson.completed ? 'border-success bg-success text-success-foreground' : 'border-input bg-card'
+                                }`}
+                                aria-hidden="true"
+                              >
+                                {lesson.completed && <Check className="h-5 w-5" strokeWidth={3} />}
+                              </span>
+                              <span className="min-w-0 flex-1">
+                                <span className={`block truncate font-semibold ${lesson.completed ? 'text-muted-foreground line-through' : ''}`}>
+                                  {lesson.title}
+                                </span>
+                                <span className="flex items-center gap-1.5 text-sm text-muted-foreground">
+                                  <span className="h-2.5 w-2.5 rounded-full" style={{ background: style.color }} />
+                                  {lesson.subject} · {lesson.duration} min
+                                </span>
+                              </span>
+                            </label>
+                          </li>
+                        )
+                      })}
+                    </ul>
+                  )}
+
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t pt-4">
+                    <p className="text-sm">
+                      <span className="font-bold">{hours % 1 === 0 ? hours : hours.toFixed(1)}</span> of {FULL_DAY_HOURS} hours logged today
+                      {hours >= FULL_DAY_HOURS && <span className="ml-1 font-semibold text-success">· counts as a school day</span>}
+                    </p>
+                    {hours < FULL_DAY_HOURS && (
+                      <Button variant="outline" size="sm" className="h-10 bg-card" onClick={() => logFullDay(student.id)}>
+                        Log a full day
+                      </Button>
+                    )}
+                  </div>
+                </section>
+              )
+            })}
+          </div>
+
+          {/* This week */}
+          <section aria-label="This week" className="rounded-2xl border bg-card p-5 sm:p-6">
+            <div className="mb-3 flex items-center justify-between gap-2">
+              <h2 className="text-lg font-extrabold">This week</h2>
+              <Link href="/planner" className="text-sm font-semibold text-primary underline-offset-4 hover:underline">
+                Open planner
+              </Link>
+            </div>
+            <ol className="grid grid-cols-7 gap-1.5 sm:gap-3">
+              {weekDays.map((day) => {
+                const dayLessons = lessons.filter((l) => sameDay(new Date(l.date), day))
+                const done = dayLessons.filter((l) => l.completed).length
+                const isToday = sameDay(day, today)
+                const allDone = dayLessons.length > 0 && done === dayLessons.length
+                return (
+                  <li
+                    key={day.toISOString()}
+                    className={`rounded-xl border p-2 text-center ${isToday ? 'border-2 border-primary bg-accent' : 'bg-card'}`}
+                    aria-current={isToday ? 'date' : undefined}
+                  >
+                    <p className="text-xs font-semibold uppercase text-muted-foreground">
+                      {day.toLocaleDateString('en-US', { weekday: 'short' })}
+                    </p>
+                    <p className="text-lg font-extrabold">{day.getDate()}</p>
+                    <p className={`text-xs font-semibold ${allDone ? 'text-success' : 'text-muted-foreground'}`}>
+                      {dayLessons.length === 0 ? '–' : allDone ? '✓ done' : `${done}/${dayLessons.length}`}
+                    </p>
+                  </li>
+                )
+              })}
+            </ol>
+          </section>
+
+          {compliance && (
+            <ComplianceMeter
+              students={compliance.students || []}
+              schoolYearEnd={compliance.schoolYearEnd}
+              avatars={avatars}
+            />
+          )}
+        </>
+      )}
+
+      <AddLessonDialog
+        open={addFor !== null}
+        onOpenChange={(open) => !open && setAddFor(null)}
+        students={students}
+        subjects={subjects}
+        defaultDate={today}
+        defaultStudentId={addFor || undefined}
+        onCreated={(lesson) => setLessons((prev) => [...prev, lesson])}
+      />
     </div>
   )
 }
