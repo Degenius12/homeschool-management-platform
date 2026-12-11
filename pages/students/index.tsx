@@ -20,13 +20,15 @@ import {
   Trash2,
   Eye
 } from 'lucide-react'
-import Link from 'next/link'
+import { AddStudentDialog } from '@/components/forms/add-student-dialog'
+import { gradeLabel } from '@/components/forms/fields'
 import { getInitials } from '@/src/lib/utils'
 
 export default function StudentsPage() {
   const { data: session, status } = useSession()
   const router = useRouter()
-  const { students, loading, deleteStudent } = useStudents()
+  const { students, loading, deleteStudent, refetch } = useStudents()
+  const [adding, setAdding] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
   const [filterGrade, setFilterGrade] = useState<string | null>(null)
 
@@ -70,12 +72,11 @@ export default function StudentsPage() {
             Manage your homeschool students
           </p>
         </div>
-        <Link href="/students/new">
-          <Button size="lg">
-            <Plus className="mr-2 h-5 w-5" />
-            Add Student
-          </Button>
-        </Link>
+        <Button size="lg" onClick={() => setAdding(true)}>
+          <Plus className="mr-2 h-5 w-5" />
+          Add Student
+        </Button>
+        <AddStudentDialog open={adding} onOpenChange={setAdding} onCreated={() => refetch()} />
       </div>
 
       {/* Search and Filters */}
@@ -104,7 +105,7 @@ export default function StudentsPage() {
                   variant={filterGrade === grade ? 'default' : 'outline'}
                   onClick={() => setFilterGrade(grade)}
                 >
-                  Grade {grade}
+                  {gradeLabel(grade as string)}
                 </Button>
               ))}
             </div>
@@ -116,17 +117,17 @@ export default function StudentsPage() {
       {filteredStudents.length === 0 ? (
         students.length === 0 ? (
           <EmptyState
-            icon={Users}
+            emoji="🎒"
             title="No students yet"
             description="Get started by adding your first student to begin tracking their homeschool journey"
             action={{
               label: 'Add Your First Student',
-              onClick: () => router.push('/students/new'),
+              onClick: () => setAdding(true),
             }}
           />
         ) : (
           <EmptyState
-            icon={Search}
+            emoji="🔍"
             title="No students found"
             description={`No students match your search criteria "${searchQuery}"`}
           />
@@ -163,11 +164,8 @@ function StudentCard({ student, onDelete }: StudentCardProps) {
   const router = useRouter()
   const [showMenu, setShowMenu] = useState(false)
 
-  // Mock progress data (replace with real data from API)
-  const progressPercentage = 85
-  const completedLessons = 124
-  const totalLessons = 146
-  const currentStreak = 7
+  const weekProgress = student.weekProgress || 0
+  const streak = student.streak || 0
 
   return (
     <Card className="group hover:shadow-lg transition-all duration-200 cursor-pointer">
@@ -178,15 +176,15 @@ function StudentCard({ student, onDelete }: StudentCardProps) {
             onClick={() => router.push(`/students/${student.id}`)}
           >
             {/* Avatar */}
-            <div className="h-16 w-16 rounded-full bg-primary flex items-center justify-center text-primary-foreground text-xl font-bold shadow-md">
-              {getInitials(student.name)}
+            <div className="h-16 w-16 flex-shrink-0 rounded-2xl bg-accent flex items-center justify-center text-accent-foreground text-xl font-bold" aria-hidden="true">
+              {student.avatar ? <span className="text-4xl">{student.avatar}</span> : getInitials(student.name)}
             </div>
 
             {/* Info */}
             <div className="flex-1 min-w-0">
               <CardTitle className="text-xl truncate">{student.name}</CardTitle>
               <CardDescription className="flex items-center gap-2 mt-1">
-                <Badge variant="outline">Grade {student.grade}</Badge>
+                <Badge variant="outline">{gradeLabel(student.grade)}</Badge>
                 {student.dateOfBirth && (
                   <span className="text-xs">
                     Age {calculateAge(student.dateOfBirth)}
@@ -205,7 +203,7 @@ function StudentCard({ student, onDelete }: StudentCardProps) {
                 e.stopPropagation()
                 setShowMenu(!showMenu)
               }}
-              className="opacity-0 group-hover:opacity-100 transition-opacity"
+              aria-label={`Actions for ${student.name}`}
             >
               <MoreVertical className="h-4 w-4" />
             </Button>
@@ -233,19 +231,6 @@ function StudentCard({ student, onDelete }: StudentCardProps) {
                   <Button
                     variant="ghost"
                     size="sm"
-                    className="w-full justify-start"
-                    onClick={(e) => {
-                      e.stopPropagation()
-                      router.push(`/students/${student.id}/edit`)
-                      setShowMenu(false)
-                    }}
-                  >
-                    <Edit className="mr-2 h-4 w-4" />
-                    Edit
-                  </Button>
-                  <Button
-                    variant="ghost"
-                    size="sm"
                     className="w-full justify-start text-destructive hover:text-destructive"
                     onClick={(e) => {
                       e.stopPropagation()
@@ -267,29 +252,32 @@ function StudentCard({ student, onDelete }: StudentCardProps) {
         className="space-y-4"
         onClick={() => router.push(`/students/${student.id}`)}
       >
-        {/* Progress */}
+        {/* This week's progress */}
         <div className="space-y-2">
           <div className="flex items-center justify-between text-sm">
-            <span className="text-muted-foreground">Overall Progress</span>
-            <span className="font-semibold">{progressPercentage}%</span>
+            <span className="text-muted-foreground">This week</span>
+            <span className="font-semibold">
+              {student.weekTotal > 0
+                ? `${student.weekDone} of ${student.weekTotal} lessons · ${weekProgress}%`
+                : 'No lessons planned'}
+            </span>
           </div>
-          <Progress value={progressPercentage} variant="success" />
+          <Progress value={weekProgress} variant="success" />
         </div>
 
-        {/* Stats Grid */}
-        <div className="grid grid-cols-3 gap-4 pt-2 border-t">
-          <div className="text-center">
-            <div className="text-2xl font-bold text-primary">{completedLessons}</div>
-            <div className="text-xs text-muted-foreground">Lessons Done</div>
-          </div>
-          <div className="text-center border-l">
-            <div className="text-2xl font-bold text-secondary">{currentStreak}</div>
-            <div className="text-xs text-muted-foreground">Day Streak</div>
-          </div>
-          <div className="text-center border-l">
-            <div className="text-2xl font-bold text-accent">{totalLessons - completedLessons}</div>
-            <div className="text-xs text-muted-foreground">Remaining</div>
-          </div>
+        {/* Streak */}
+        <div className="flex items-center gap-3 border-t pt-3">
+          <span className="text-2xl" aria-hidden="true">{streak > 0 ? '🔥' : '🌱'}</span>
+          <p className="text-sm">
+            {streak > 0 ? (
+              <>
+                <span className="font-bold">{streak}-day streak</span>
+                <span className="text-muted-foreground"> · school days in a row with a finished lesson</span>
+              </>
+            ) : (
+              <span className="text-muted-foreground">Finish a lesson today to start a streak</span>
+            )}
+          </p>
         </div>
 
         {/* Subjects */}
