@@ -36,10 +36,11 @@ npm install
 cp .env.example .env.local
 
 # Edit .env.local with your database and auth settings
-# For local development, you can use SQLite:
-DATABASE_URL="file:./dev.db"
+# For PostgreSQL (recommended):
+V2_DATABASE_URL="postgresql://user:password@localhost:5432/homeschool"
+V2_DATABASE_URL_UNPOOLED="postgresql://user:password@localhost:5432/homeschool"
 NEXTAUTH_URL="http://localhost:3000"
-NEXTAUTH_SECRET="your-secret-key-here"
+NEXTAUTH_SECRET="your-secret-key-here"  # Generate with: openssl rand -base64 32
 ```
 
 3. **Database Setup**
@@ -88,12 +89,15 @@ vercel --prod
 
 ### Environment Variables for Production
 ```bash
-DATABASE_URL="your-production-database-url"
+V2_DATABASE_URL="your-neon-postgres-pooled-url"
+V2_DATABASE_URL_UNPOOLED="your-neon-postgres-direct-url"
 NEXTAUTH_URL="https://your-domain.com"
 NEXTAUTH_SECRET="your-production-secret"
 GOOGLE_CLIENT_ID="your-google-client-id"
 GOOGLE_CLIENT_SECRET="your-google-client-secret"
 ```
+
+**Note**: The Vercel Neon integration automatically sets these variables.
 
 ## 🧪 Testing
 

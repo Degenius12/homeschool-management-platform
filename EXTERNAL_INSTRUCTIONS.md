@@ -241,9 +241,11 @@ npm install -g vercel
 vercel --prod
 
 # Set environment variables in Vercel dashboard:
-# - DATABASE_URL (PostgreSQL connection)
-# - CLERK_SECRET_KEY (authentication)
+# - V2_DATABASE_URL (Neon PostgreSQL - auto-set by Neon integration)
+# - V2_DATABASE_URL_UNPOOLED (Neon direct connection)
 # - NEXTAUTH_SECRET (session security)
+# - GOOGLE_CLIENT_ID (optional, for Google OAuth)
+# - GOOGLE_CLIENT_SECRET (optional, for Google OAuth)
 ```
 
 ---

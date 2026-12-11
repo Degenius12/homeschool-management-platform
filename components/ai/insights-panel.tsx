@@ -114,13 +114,17 @@ export function InsightsPanel({ studentId, studentName }: InsightsPanelProps) {
 
       <CardContent>
         {error && (
-          <div className="rounded-lg bg-destructive/10 border border-destructive/20 p-4 text-destructive">
-            <p className="font-semibold">Error generating insights</p>
-            <p className="text-sm mt-1">{error}</p>
-            {error.includes('Ollama') && (
-              <p className="text-sm mt-2">
-                Make sure Ollama is running locally or check your cloud GPU connection.
-              </p>
+          <div className="rounded-lg bg-muted border p-4">
+            <p className="font-semibold text-foreground">AI Insights Unavailable</p>
+            <p className="text-sm mt-1 text-muted-foreground">{error}</p>
+            {(error.includes('Ollama') || error.includes('All AI providers failed') || error.includes('unavailable')) && (
+              <div className="text-sm mt-3 p-3 rounded bg-background border">
+                <p className="font-medium text-foreground">This feature is optional</p>
+                <p className="text-muted-foreground mt-1">
+                  All other platform features work without AI. To enable AI insights,
+                  install Ollama locally or configure a cloud GPU. See AI_SETUP.md for details.
+                </p>
+              </div>
             )}
           </div>
         )}
