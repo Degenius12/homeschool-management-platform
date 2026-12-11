@@ -10,10 +10,11 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
   try {
     const validatedData = registerSchema.parse(req.body)
+    validatedData.email = validatedData.email.trim().toLowerCase()
     
     // Check if user already exists
-    const existingUser = await prisma.user.findUnique({
-      where: { email: validatedData.email }
+    const existingUser = await prisma.user.findFirst({
+      where: { email: { equals: validatedData.email, mode: 'insensitive' } }
     })
     
     if (existingUser) {

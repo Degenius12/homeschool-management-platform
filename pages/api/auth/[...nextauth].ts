@@ -26,17 +26,20 @@ export const authOptions: NextAuthOptions = {
             return null
           }
 
-          const user = await prisma.user.findUnique({
-            where: { email: credentials.email }
+          const email = credentials.email.trim().toLowerCase()
+          const user = await prisma.user.findFirst({
+            where: { email: { equals: email, mode: 'insensitive' } }
           })
 
           if (!user) {
+            console.warn('Sign-in failed: no account for that email')
             return null
           }
 
           const isPasswordValid = await compare(credentials.password, user.password)
 
           if (!isPasswordValid) {
+            console.warn('Sign-in failed: wrong password')
             return null
           }
           return {
