@@ -12,19 +12,20 @@ datasource db {
 }
 
 model User {
-  id            String    @id @default(cuid())
-  email         String    @unique
-  name          String?
-  password      String
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   // Relations
-  students      Student[]
-  accounts      Account[]
-  sessions      Session[]
-  aiUsage       AIUsage[]
-  aiConfiguration AIConfiguration?
+  students            Student[]
+  accounts            Account[]
+  sessions            Session[]
+  aiUsage             AIUsage[]
+  aiConfiguration     AIConfiguration?
+  curriculumResources CurriculumResource[]
 
   @@map("users")
 }
@@ -58,6 +59,7 @@ model Session {
 
   @@map("sessions")
 }
+
 model Student {
   id             String   @id @default(cuid())
   name           String
@@ -67,15 +69,15 @@ model Student {
   userId         String
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
-  
+
   // Relations
-  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
-  lessons        Lesson[]
-  attendance     Attendance[]
-  progress       Progress[]
-  portfolio      Portfolio[]
-  schedules      Schedule[]
-  
+  user       User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lessons    Lesson[]
+  attendance Attendance[]
+  progress   Progress[]
+  portfolio  Portfolio[]
+  schedules  Schedule[]
+
   @@map("students")
 }
 
@@ -85,16 +87,16 @@ model Lesson {
   subject     String
   description String?
   date        DateTime
-  duration    Int      // in minutes
+  duration    Int // in minutes
   completed   Boolean  @default(false)
   studentId   String
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
-  
+
   // Relations
-  student     Student    @relation(fields: [studentId], references: [id], onDelete: Cascade)
-  schedules   Schedule[]
-  
+  student   Student    @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  schedules Schedule[]
+
   @@map("lessons")
 }
 
@@ -106,13 +108,14 @@ model Attendance {
   studentId      String
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
-  
+
   // Relations
-  student        Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
-  
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
   @@unique([studentId, date])
   @@map("attendance")
 }
+
 model Progress {
   id           String   @id @default(cuid())
   subject      String
@@ -125,7 +128,7 @@ model Progress {
   updatedAt    DateTime @updatedAt
 
   // Relations
-  student      Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
 
   @@unique([studentId, subject])
   @@map("progress")
@@ -144,17 +147,17 @@ model Portfolio {
   studentId   String
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
-  
+
   // Relations
-  student     Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
-  
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
   @@map("portfolio")
 }
 
 model Schedule {
-  id        String  @id @default(cuid())
-  dayOfWeek Int     // 0 = Sunday, 1 = Monday, etc.
-  timeSlot  String  // e.g., "09:00-10:00"
+  id        String   @id @default(cuid())
+  dayOfWeek Int // 0 = Sunday, 1 = Monday, etc.
+  timeSlot  String // e.g., "09:00-10:00"
   subject   String
   studentId String
   lessonId  String?
@@ -162,21 +165,21 @@ model Schedule {
   updatedAt DateTime @updatedAt
 
   // Relations
-  student   Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
-  lesson    Lesson? @relation(fields: [lessonId], references: [id], onDelete: SetNull)
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  lesson  Lesson? @relation(fields: [lessonId], references: [id], onDelete: SetNull)
 
   @@map("schedules")
 }
 
 // AI Models
 model AICache {
-  id          String   @id @default(cuid())
-  key         String   @unique  // Hash of request params
-  response    String   // JSON response
-  modelUsed   String
-  createdAt   DateTime @default(now())
-  expiresAt   DateTime
-  hitCount    Int      @default(0)
+  id        String   @id @default(cuid())
+  key       String   @unique // Hash of request params
+  response  String // JSON response
+  modelUsed String
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+  hitCount  Int      @default(0)
 
   @@index([key])
   @@index([expiresAt])
@@ -184,18 +187,18 @@ model AICache {
 }
 
 model AIUsage {
-  id          String   @id @default(cuid())
-  userId      String
-  feature     String   // insights, recommendations, generate, assistant
-  modelUsed   String
-  tokensIn    Int
-  tokensOut   Int
-  cost        Float?
-  latencyMs   Int
-  success     Boolean
-  createdAt   DateTime @default(now())
+  id        String   @id @default(cuid())
+  userId    String
+  feature   String // insights, recommendations, generate, assistant
+  modelUsed String
+  tokensIn  Int
+  tokensOut Int
+  cost      Float?
+  latencyMs Int
+  success   Boolean
+  createdAt DateTime @default(now())
 
-  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
   @@index([createdAt])
@@ -203,15 +206,35 @@ model AIUsage {
 }
 
 model AIConfiguration {
-  id                String   @id @default(cuid())
-  userId            String   @unique
-  preferredModel    String   @default("llama-3.1-8b")
-  enableCache       Boolean  @default(true)
-  enableFallback    Boolean  @default(true)
-  maxTokensPerDay   Int      @default(50000)
-  updatedAt         DateTime @updatedAt
+  id              String   @id @default(cuid())
+  userId          String   @unique
+  preferredModel  String   @default("llama-3.1-8b")
+  enableCache     Boolean  @default(true)
+  enableFallback  Boolean  @default(true)
+  maxTokensPerDay Int      @default(50000)
+  updatedAt       DateTime @updatedAt
 
-  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@map("ai_configuration")
+}
+
+model CurriculumResource {
+  id          String   @id @default(cuid())
+  userId      String
+  title       String
+  subject     String   @default("Language Arts")
+  level       String?
+  kind        String   @default("Other")
+  fileName    String
+  pathname    String   @unique
+  url         String
+  size        Int
+  contentType String   @default("application/pdf")
+  createdAt   DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("curriculum_resources")
 }
