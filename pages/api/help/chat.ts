@@ -22,7 +22,7 @@ const HELP_MODEL = process.env.HELP_CHAT_MODEL || 'anthropic/claude-haiku-5.5'
 
 /**
  * POST /api/help/chat
- * Answers a help question as Comet. Uses the Vercel AI Gateway when it is
+ * Answers a help question as Sunny, the help guide. Uses the Vercel AI Gateway when it is
  * reachable and falls back to the built-in guide answers when it is not.
  */
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {

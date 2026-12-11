@@ -7,24 +7,23 @@ interface ChatMessage {
   content: string
 }
 
-function CometFace({ size = 36 }: { size?: number }) {
+function GuideFace({ size = 36 }: { size?: number }) {
   return (
     <svg aria-hidden="true" width={size} height={size} viewBox="0 0 36 36" className="flex-shrink-0">
-      <path d="M2 6 L20 14 L12 22 Z" fill="#FFD23F" />
-      <circle cx="21" cy="21" r="13" fill="#4DE2F0" />
-      <circle cx="17" cy="19" r="2.2" fill="#0B1026" />
-      <circle cx="26" cy="19" r="2.2" fill="#0B1026" />
-      <path d="M17 25 Q21.5 29 26 25" stroke="#0B1026" strokeWidth="2" fill="none" strokeLinecap="round" />
+      <circle cx="18" cy="18" r="17" fill="#fde68a" />
+      <circle cx="12.5" cy="15" r="2.2" fill="#1e293b" />
+      <circle cx="23.5" cy="15" r="2.2" fill="#1e293b" />
+      <path d="M11.5 21.5 Q18 28 24.5 21.5" stroke="#1e293b" strokeWidth="2.2" fill="none" strokeLinecap="round" />
     </svg>
   )
 }
 
-/** Comet, the floating help guide. */
-export function CometHelp({ audience }: { audience: Audience }) {
+/** The floating help guide. */
+export function HelpGuide({ audience }: { audience: Audience }) {
   const greeting =
     audience === 'kid'
-      ? 'Hi pilot, I am Comet. Ask me how missions and stars work.'
-      : 'Hi, I am Comet, your help guide. Ask me how to do anything in the app.'
+      ? 'Hi! I am Sunny. Ask me how your day and your stars work.'
+      : 'Hi, I am Sunny, your help guide. Ask me how to do anything in the app.'
   const [open, setOpen] = useState(false)
   const [messages, setMessages] = useState<ChatMessage[]>([])
   const [input, setInput] = useState('')
@@ -61,7 +60,7 @@ export function CometHelp({ audience }: { audience: Audience }) {
     } catch {
       setMessages([
         ...next,
-        { role: 'assistant', content: 'I lost my signal for a moment. Please try again.' },
+        { role: 'assistant', content: 'Something went wrong. Please try again.' },
       ])
     } finally {
       setSending(false)
@@ -81,20 +80,20 @@ export function CometHelp({ audience }: { audience: Audience }) {
         className="no-print fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-full bg-primary px-5 py-3.5 font-semibold text-primary-foreground shadow-lg hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
       >
         <MessageCircle className="h-5 w-5" aria-hidden="true" />
-        Ask Comet
+        Help
       </button>
     )
   }
 
   return (
     <section
-      aria-label="Comet help guide"
+      aria-label="Help guide"
       className="no-print fixed bottom-5 right-5 z-50 flex max-h-[min(560px,calc(100vh-40px))] w-[min(380px,calc(100vw-24px))] flex-col overflow-hidden rounded-2xl border bg-card shadow-2xl"
     >
       <header className="flex items-center gap-3 border-b bg-muted px-4 py-3">
-        <CometFace />
+        <GuideFace />
         <div className="flex-1">
-          <p className="font-display font-bold leading-tight">Comet</p>
+          <p className="font-display font-bold leading-tight">Sunny</p>
           <p className="text-xs text-muted-foreground">Your help guide</p>
         </div>
         <button
@@ -137,14 +136,14 @@ export function CometHelp({ audience }: { audience: Audience }) {
         ))}
         {sending && (
           <p className="max-w-[85%] rounded-2xl rounded-tl-sm bg-muted px-4 py-3 text-sm text-muted-foreground">
-            Comet is thinking…
+            Sunny is thinking…
           </p>
         )}
       </div>
 
       <form onSubmit={onSubmit} className="flex items-center gap-2 border-t p-3">
         <label htmlFor="comet-question" className="sr-only">
-          Ask Comet a question
+          Ask the help guide a question
         </label>
         <input
           id="comet-question"

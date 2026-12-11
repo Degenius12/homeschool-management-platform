@@ -1,5 +1,5 @@
 /**
- * What Comet, the help guide, knows about the app.
+ * What Sunny, the help guide, knows about the app.
  * Used two ways: as background for the AI model, and as built-in answers
  * when no AI model is reachable.
  */
@@ -18,17 +18,17 @@ export const HELP_TOPICS: HelpTopic[] = [
   {
     id: 'add-student',
     question: 'How do I add a student?',
-    keywords: ['add', 'student', 'child', 'crew', 'new student', 'enroll'],
+    keywords: ['add', 'student', 'child', 'new student', 'enroll'],
     answer:
-      'Open Crew (Students) in the left menu and press Add Student. Enter the name, grade and date of birth, then save. The new crew member appears on Mission Control right away.',
+      'Open Students in the left menu and press Add Student. Enter the name, grade and birthday, then save. Your child then appears on the Today page with their own card.',
     audience: 'parent',
   },
   {
     id: 'plan-lesson',
     question: 'How do I plan a lesson?',
-    keywords: ['plan', 'lesson', 'mission', 'schedule', 'planner', 'flight plan', 'create', 'new mission', 'move', 'drag'],
+    keywords: ['plan', 'lesson', 'schedule', 'planner', 'create', 'move', 'drag'],
     answer:
-      'Open Flight Plan (Planner). Pick a day, press the add button, then choose the student, subject, title and how long it takes. You can drag a lesson to another day to reschedule it.',
+      'Open the Planner. Press Add under a day, or Add Lesson at the top, then choose the student, subject, title and how long it takes. Drag a lesson to another day to reschedule it, and use Copy last week to repeat a week.',
     audience: 'parent',
   },
   {
@@ -36,7 +36,7 @@ export const HELP_TOPICS: HelpTopic[] = [
     question: 'How do I mark attendance?',
     keywords: ['attendance', 'hours', 'log', 'mark', 'day', 'present'],
     answer:
-      'Press Mark attendance on Mission Control, or open a student and choose the Attendance tab. Pick the date and enter the hours. A day counts toward the 180 when it has 4 hours or more.',
+      'On the Today page, checking off a lesson logs that time as attendance for the day. Press Log a full day on a child\'s card to record 4 hours. A day counts toward the 180 when it has 4 hours or more.',
     audience: 'parent',
   },
   {
@@ -44,7 +44,7 @@ export const HELP_TOPICS: HelpTopic[] = [
     question: 'What does Tennessee require?',
     keywords: ['tennessee', 'compliance', '180', 'require', 'law', 'state', 'testing', 'test', 'legal', 'voyage'],
     answer:
-      'Tennessee independent homeschools need 180 days of instruction with at least 4 hours each day, and standardized testing in grades 5, 7 and 9. The 180-day voyage on Mission Control fills in as you log attendance. This is a summary and not legal advice, so check with your local school district or umbrella school for your situation.',
+      'Tennessee independent homeschools need 180 days of instruction with at least 4 hours each day, and standardized testing in grades 5, 7 and 9. The compliance meter on the Today page fills in as you log attendance, and tells you if you are on track for your school year dates. This is a summary and not legal advice, so check with your local school district or umbrella school for your situation.',
     audience: 'parent',
   },
   {
@@ -52,7 +52,7 @@ export const HELP_TOPICS: HelpTopic[] = [
     question: 'Where are the curriculum PDFs?',
     keywords: ['curriculum', 'pdf', 'library', 'book', 'good and the beautiful', 'tgtb', 'upload', 'course', 'star library'],
     answer:
-      'Open Star Library (Curriculum). Your uploaded The Good and the Beautiful files are grouped by level. Press a file to open it, or use Upload to add more PDFs.',
+      'Open Curriculum. Your uploaded The Good and the Beautiful files are grouped by level. Press a file to open it, or use Upload to add more PDFs.',
     audience: 'parent',
   },
   {
@@ -60,23 +60,23 @@ export const HELP_TOPICS: HelpTopic[] = [
     question: 'How do I get a report?',
     keywords: ['report', 'print', 'export', 'log', 'summary', 'records', 'transcript'],
     answer:
-      "Open Ship's Log (Reports). Choose the attendance or progress report, pick the student and dates, then print or save it as a PDF from your browser.",
+      "Open Reports. The compliance report shows each child's days and hours for the school year. Press Print report to print it or save it as a PDF.",
     audience: 'parent',
   },
   {
-    id: 'kid-mode',
-    question: 'What is kid mode?',
-    keywords: ['kid', 'kid mode', 'child view', 'tablet', 'hand over'],
+    id: 'school-year',
+    question: 'How do I set my school year?',
+    keywords: ['school year', 'start', 'end', 'dates', 'target', 'year'],
     answer:
-      "Kid mode is a simple full-screen view for your child. It shows only today's missions with big buttons, and has no settings. Press Launch kid mode in the left menu, pick the pilot, and hand over the tablet. Exit returns to Mission Control.",
+      'Open Settings and find School year. Set the first and last day and your day target, which is 180 in Tennessee. The Today page uses these dates to tell you if you are on track.',
     audience: 'parent',
   },
   {
     id: 'insights',
-    question: 'What are the co-pilot tips?',
-    keywords: ['insight', 'tip', 'ai', 'co-pilot', 'copilot', 'suggest'],
+    question: 'What are AI Insights?',
+    keywords: ['insight', 'tip', 'ai', 'suggest'],
     answer:
-      'Open a student and look for AI Insights. The co-pilot reads recent lessons and attendance and suggests what to celebrate and what to adjust. Treat the tips as ideas, you stay the teacher.',
+      'Open a student and look for AI Insights. The assistant reads recent lessons and attendance and suggests what to celebrate and what to adjust. Treat the tips as ideas, you stay the teacher.',
     audience: 'parent',
   },
   {
@@ -89,10 +89,10 @@ export const HELP_TOPICS: HelpTopic[] = [
   },
   {
     id: 'kid-start',
-    question: 'How do I start a mission?',
-    keywords: ['start', 'mission', 'begin', 'next', 'lesson', 'what do i do', 'how'],
+    question: 'How do I start a lesson?',
+    keywords: ['start', 'begin', 'next', 'lesson', 'what do i do', 'how'],
     answer:
-      'Find the big card that says Next mission and press Start mission. Do your lesson, then press Mission complete to land it and earn your stars.',
+      'Look at your list for today and pick a lesson. When you finish it, press Done to earn your points.',
     audience: 'kid',
   },
   {
@@ -100,7 +100,7 @@ export const HELP_TOPICS: HelpTopic[] = [
     question: 'How do I earn stars?',
     keywords: ['star', 'stars', 'points', 'earn', 'fuel', 'badge', 'reward'],
     answer:
-      'Every mission you finish gives you 20 stars and fills one part of your fuel bar. Finish all of today\'s missions to fill the whole bar.',
+      'Every lesson you finish gives you 10 points. Keep learning every day to grow your streak.',
     audience: 'kid',
   },
   {
@@ -108,7 +108,7 @@ export const HELP_TOPICS: HelpTopic[] = [
     question: 'I am stuck on my lesson',
     keywords: ['stuck', 'hard', 'help', 'confused', "don't understand", 'dont understand', 'answer'],
     answer:
-      'Good pilots ask for help. Read the question again slowly, try one small step, and then ask your parent to look at it with you.',
+      'Asking for help is smart. Read the question again slowly, try one small step, and then ask your parent to look at it with you.',
     audience: 'kid',
   },
 ]
@@ -134,8 +134,8 @@ export function builtInAnswer(question: string, audience: Audience): string {
   }
   if (best) return best.answer
   return audience === 'kid'
-    ? 'I can help with starting missions and earning stars. For anything else, ask your parent.'
-    : 'I can help with students, the planner, attendance, the Tennessee requirements, the curriculum library, reports and kid mode. Try one of the suggested questions, or ask in a different way.'
+    ? 'I can help with your lessons list and your points. For anything else, ask your parent.'
+    : 'I can help with students, the planner, attendance, the Tennessee requirements, the curriculum library and reports. Try one of the suggested questions, or ask in a different way.'
 }
 
 export function systemPrompt(audience: Audience): string {
@@ -146,11 +146,11 @@ export function systemPrompt(audience: Audience): string {
     audience === 'kid'
       ? 'You are talking with a child aged about 8 to 14. Use short, warm, simple sentences. Do not give answers to schoolwork: encourage them and tell them to ask their parent. Never ask for personal details. If they raise anything worrying or unrelated to the app, tell them kindly to talk to their parent.'
       : 'You are talking with a homeschooling parent. Be brief, friendly and practical.'
-  return `You are Comet, the help guide inside HomeschoolHub, a homeschool management app with a space theme ("Mission Control") for Tennessee families using The Good and the Beautiful curriculum. ${voice}
+  return `You are Sunny, the help guide inside HomeschoolHub, a homeschool management app for Tennessee families using The Good and the Beautiful curriculum. ${voice}
 
 Answer only questions about using this app and homeschool record keeping. Base answers on the guide below. If the guide does not cover it, say you are not sure and point to the closest page. Do not invent features. You are not a lawyer: for legal questions give the summary below and suggest checking with the local school district. Reply in plain text, 2 to 4 sentences, no markdown.
 
-Menu names: Mission Control (Dashboard), Crew (Students), Flight Plan (Planner), Star Library (Curriculum), Ship's Log (Reports), Settings, and Kid mode.
+Menu: Today, Students, Planner, Curriculum, Reports, Settings.
 
 GUIDE
 ${guide}`

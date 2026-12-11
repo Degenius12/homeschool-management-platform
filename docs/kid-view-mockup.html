@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HomeschoolHub – Kid View Mockup</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Nunito,system-ui,sans-serif;background:linear-gradient(180deg,#e0f2fe,#fef9c3);color:#1e293b;min-height:100vh}
+.wrap{max-width:960px;margin:auto;padding:20px}
+header{display:flex;align-items:center;gap:14px;background:#fff;border-radius:24px;padding:14px 20px;box-shadow:0 6px 0 #cbd5e1}
+.avatar{width:64px;height:64px;border-radius:50%;background:#fde68a;display:grid;place-items:center;font-size:38px;border:4px solid #f59e0b}
+h1{margin:0;font-size:28px;font-weight:900}.sub{color:#64748b;font-weight:700}
+.chips{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+.chip{background:#f1f5f9;border-radius:999px;padding:8px 14px;font-weight:900;font-size:18px}
+.lvl{margin-top:16px;background:#fff;border-radius:20px;padding:14px 20px;box-shadow:0 6px 0 #cbd5e1}
+.bar{height:22px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;width:65%;background:linear-gradient(90deg,#22c55e,#84cc16);border-radius:999px;transition:width .5s}
+h2{font-size:24px;font-weight:900;margin:24px 4px 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.card{border-radius:24px;padding:18px;color:#fff;box-shadow:0 7px 0 rgba(0,0,0,.18);display:flex;flex-direction:column;gap:8px;min-height:190px;transition:transform .15s}
+.card:hover{transform:translateY(-3px)}
+.icon{font-size:42px}.card b{font-size:22px}.card small{font-weight:700;opacity:.9}
+.done{margin-top:auto;border:0;border-radius:16px;padding:12px;font:900 20px Nunito;background:#fff;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.card.finished{filter:saturate(.4);opacity:.75}.card.finished .done{background:#dcfce7;color:#166534}
+.math{background:#3b82f6}.math .done{color:#3b82f6}.read{background:#a855f7}.read .done{color:#a855f7}
+.sci{background:#10b981}.sci .done{color:#10b981}.art{background:#f97316}.art .done{color:#f97316}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:700px){.row{grid-template-columns:1fr}}
+.panel{background:#fff;border-radius:24px;padding:16px 20px;box-shadow:0 6px 0 #cbd5e1}
+.badges{display:flex;gap:10px;flex-wrap:wrap}.badge{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-size:30px;background:#fef3c7}.badge.lock{background:#f1f5f9;filter:grayscale(1);opacity:.5}
+.reward{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:2px dashed #e2e8f0;font-weight:800}
+.reward button{border:0;border-radius:12px;padding:8px 12px;background:#facc15;font:900 15px Nunito;cursor:pointer}
+.note{margin-top:24px;text-align:center;color:#64748b;font-size:14px}
+.parent{position:fixed;top:12px;right:12px;background:#334155;color:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:800}
+#confetti{position:fixed;inset:0;pointer-events:none}
+</style></head><body>
+<div class="parent">🔒 Parent (PIN)</div>
+<canvas id="confetti"></canvas>
+<div class="wrap">
+<header><div class="avatar">🦊</div><div><h1>Good morning, Emma!</h1><div class="sub">Thursday · You've got 4 quests today</div></div>
+<div class="chips"><span class="chip">🔥 5-day streak</span><span class="chip">⭐ <span id="pts">120</span> pts</span></div></header>
+<div class="lvl"><b>Level 4 · Curious Explorer</b> <span class="sub" id="lvltxt">· 65 / 100 XP to Level 5</span><div class="bar"><i id="xp"></i></div></div>
+<h2>🗺️ My Day</h2>
+<div class="grid">
+<div class="card math"><span class="icon">🔢</span><b>Math</b><small>Fractions practice · 20 min</small><button class="done">Done! ✓</button></div>
+<div class="card read"><span class="icon">📚</span><b>Reading</b><small>Charlotte's Web, Ch. 3 · 25 min</small><button class="done">Done! ✓</button></div>
+<div class="card sci"><span class="icon">🔬</span><b>Science</b><small>Plant growth journal · 15 min</small><button class="done">Done! ✓</button></div>
+<div class="card art"><span class="icon">🎨</span><b>Art</b><small>Draw your favorite animal · 30 min</small><button class="done">Done! ✓</button></div>
+</div>
+<div class="row" style="margin-top:20px">
+<div class="panel"><h2 style="margin-top:0">🏅 My Badges</h2><div class="badges">
+<div class="badge" title="First week">🌱</div><div class="badge" title="Bookworm">📖</div><div class="badge" title="5-day streak">🔥</div><div class="badge lock">🚀</div><div class="badge lock">🧠</div><div class="badge lock">👑</div></div></div>
+<div class="panel"><h2 style="margin-top:0">🎁 Rewards (set by parents)</h2>
+<div class="reward">🍦 Ice cream trip <button>150 pts</button></div>
+<div class="reward">🎮 30 min game time <button>100 pts</button></div>
+<div class="reward">🎬 Pick family movie <button>200 pts</button></div></div>
+</div>
+<p class="note">Mockup for HomeschoolHub kid view · sample data · tap "Done!" to try it</p>
+</div>
+<script>
+let pts=120,xp=65;const P=document.getElementById('pts'),X=document.getElementById('xp'),L=document.getElementById('lvltxt');
+document.querySelectorAll('.done').forEach(b=>b.onclick=()=>{const c=b.closest('.card');if(c.classList.contains('finished'))return;
+c.classList.add('finished');b.textContent='Great job! 🎉';pts+=10;xp=Math.min(100,xp+10);P.textContent=pts;X.style.width=xp+'%';L.textContent='· '+xp+' / 100 XP to Level 5';burst();});
+const cv=document.getElementById('confetti'),cx=cv.getContext('2d');let parts=[];
+function burst(){cv.width=innerWidth;cv.height=innerHeight;for(let i=0;i<120;i++)parts.push({x:innerWidth/2,y:innerHeight/2,vx:(Math.random()-.5)*14,vy:Math.random()*-14-4,c:`hsl(${Math.random()*360},90%,60%)`,l:90});if(parts.length<=120)tick();}
+function tick(){cx.clearRect(0,0,cv.width,cv.height);parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.5;p.l--;cx.fillStyle=p.c;cx.fillRect(p.x,p.y,8,8)});parts=parts.filter(p=>p.l>0);if(parts.length)requestAnimationFrame(tick);else cx.clearRect(0,0,cv.width,cv.height);}
+</script></body></html>

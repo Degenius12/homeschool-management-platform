@@ -3,7 +3,7 @@ import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/router'
 import { Sidebar } from './sidebar'
 import { Header } from './header'
-import { CometHelp } from '@/components/help/comet'
+import { HelpGuide } from '@/components/help/help-guide'
 
 interface LayoutProps {
   children: ReactNode
@@ -30,14 +30,9 @@ export function Layout({ children }: LayoutProps) {
     return <>{children}</>
   }
 
-  // Kid mode is full screen: no menu, no settings
-  if (router.pathname.startsWith('/kid')) {
-    return (
-      <>
-        {children}
-        <CometHelp audience="kid" />
-      </>
-    )
+  // The first-run wizard is full screen, without the menu
+  if (router.pathname.startsWith('/onboarding')) {
+    return <>{children}</>
   }
 
   return (
@@ -52,7 +47,7 @@ export function Layout({ children }: LayoutProps) {
           {children}
         </main>
       </div>
-      <CometHelp audience="parent" />
+      <HelpGuide audience="parent" />
     </div>
   )
 }

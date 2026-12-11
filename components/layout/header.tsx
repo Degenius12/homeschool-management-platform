@@ -8,13 +8,15 @@ import { Input } from '@/components/ui/input'
 export function Header() {
   const { data: session } = useSession()
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header className="no-print sticky top-0 z-40 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="flex h-16 items-center gap-2 px-3 md:gap-4 md:px-6">
         {/* Search */}
         <div className="flex-1 max-w-md">
           <div className="relative">
+            <label htmlFor="global-search" className="sr-only">Search students, lessons and reports</label>
             <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
+              id="global-search"
               type="search"
               placeholder="Search students, lessons, reports..."
               className="pl-10 bg-muted/50"
@@ -24,9 +26,14 @@ export function Header() {
 
         <div className="flex items-center gap-2">
           {/* Notifications */}
-          <Button variant="ghost" size="icon" className="relative" aria-label="Notifications">
+          <Button
+            variant="ghost"
+            className="relative h-11 gap-2 px-3"
+            aria-label="Alerts"
+            title="Alerts: reminders about attendance and testing"
+          >
             <Bell className="h-5 w-5" />
-            <span className="absolute right-1 top-1 h-2 w-2 rounded-full bg-destructive" />
+            <span className="hidden lg:inline">Alerts</span>
           </Button>
 
           {/* User Menu */}
@@ -46,11 +53,13 @@ export function Header() {
             </Avatar>
             <Button
               variant="ghost"
-              size="icon"
+              className="h-11 gap-2 px-3"
               aria-label="Sign out"
+              title="Sign out"
               onClick={() => signOut({ callbackUrl: '/auth/login' })}
             >
-              <LogOut className="h-4 w-4" />
+              <LogOut className="h-5 w-5" />
+              <span className="hidden lg:inline">Sign out</span>
             </Button>
           </div>
         </div>

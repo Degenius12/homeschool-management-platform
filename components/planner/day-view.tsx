@@ -3,6 +3,7 @@ import { formatDate } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
+import { subjectColor } from '@/lib/subjects'
 import { ChevronLeft, ChevronRight, Plus, CheckCircle, Circle } from 'lucide-react'
 
 interface Lesson {
@@ -231,7 +232,7 @@ export function DayView({ currentDate, events, onAddLesson, onEventClick }: DayV
                     <div
                       className="h-full rounded-lg border-l-4 bg-card shadow-sm p-2 overflow-hidden"
                       style={{
-                        borderLeftColor: subjectColors[lesson.subject] || '#6b7280',
+                        borderLeftColor: subjectColor(lesson.subject),
                       }}
                     >
                       <div className="flex items-start justify-between gap-2 mb-1">
@@ -249,9 +250,8 @@ export function DayView({ currentDate, events, onAddLesson, onEventClick }: DayV
                         variant="secondary"
                         className="text-xs"
                         style={{
-                          backgroundColor: `${subjectColors[lesson.subject] || '#6b7280'}20`,
-                          color: subjectColors[lesson.subject] || '#6b7280',
-                        }}
+                          backgroundColor: `${subjectColor(lesson.subject)}20`,
+                                                  }}
                       >
                         {lesson.subject}
                       </Badge>
