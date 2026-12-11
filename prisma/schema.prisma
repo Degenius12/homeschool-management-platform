@@ -26,6 +26,7 @@ model User {
   aiUsage             AIUsage[]
   aiConfiguration     AIConfiguration?
   curriculumResources CurriculumResource[]
+  familySettings      FamilySettings?
 
   @@map("users")
 }
@@ -77,6 +78,7 @@ model Student {
   progress   Progress[]
   portfolio  Portfolio[]
   schedules  Schedule[]
+  reward     StudentReward?
 
   @@map("students")
 }
@@ -237,4 +239,38 @@ model CurriculumResource {
 
   @@index([userId])
   @@map("curriculum_resources")
+}
+
+
+// Per-family setup from the first-run wizard: school year and subjects
+model FamilySettings {
+  id              String    @id @default(cuid())
+  userId          String    @unique
+  schoolYearStart DateTime?
+  schoolYearEnd   DateTime?
+  targetDays      Int       @default(180)
+  subjects        String[]  @default([])
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("family_settings")
+}
+
+// A child's avatar now; points, streak and level are for the kid view (Phase 2)
+model StudentReward {
+  id             String    @id @default(cuid())
+  studentId      String    @unique
+  avatar         String?
+  points         Int       @default(0)
+  streak         Int       @default(0)
+  level          Int       @default(1)
+  lastActiveDate DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@map("student_rewards")
 }

@@ -2,6 +2,7 @@ import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/router'
 import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
+import { SchoolYearCard } from '@/components/forms/school-year-card'
 
 export default function Settings() {
   const { data: session, status } = useSession()
@@ -66,40 +67,7 @@ export default function Settings() {
             </div>
           </Card>
 
-          {/* Compliance Settings */}
-          <Card className="p-6">
-            <h2 className="text-xl font-semibold mb-4">Compliance Settings</h2>
-            <div className="space-y-4">
-              <div>
-                <label className="block text-sm font-medium text-foreground mb-1">
-                  State
-                </label>
-                <select
-                  disabled
-                  className="w-full px-4 py-2 border border-input rounded-lg bg-muted text-muted-foreground"
-                >
-                  <option>Tennessee (TN)</option>
-                </select>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  Your state determines compliance requirements and reporting formats
-                </p>
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-foreground mb-1">
-                  School Year Start
-                </label>
-                <select
-                  disabled
-                  className="w-full px-4 py-2 border border-input rounded-lg bg-muted text-muted-foreground"
-                >
-                  <option>August</option>
-                </select>
-              </div>
-              <Button variant="secondary" disabled>
-                Update Compliance Settings
-              </Button>
-            </div>
-          </Card>
+          <SchoolYearCard />
 
           {/* Notification Settings */}
           <Card className="p-6">
