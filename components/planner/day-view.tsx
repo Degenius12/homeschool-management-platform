@@ -291,8 +291,8 @@ export function DayView({ currentDate, events, onAddLesson, onEventClick }: DayV
                     style={{ top: `${topOffset}px` }}
                   >
                     <div className="flex items-center">
-                      <div className="w-2 h-2 rounded-full bg-red-500 -ml-1" />
-                      <div className="flex-1 h-0.5 bg-red-500" />
+                      <div className="w-2 h-2 rounded-full bg-destructive/100 -ml-1" />
+                      <div className="flex-1 h-0.5 bg-destructive/100" />
                     </div>
                   </div>
                 )

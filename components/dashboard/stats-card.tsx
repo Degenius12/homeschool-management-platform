@@ -24,26 +24,26 @@ export function StatsCard({
 }: StatsCardProps) {
   const variantStyles = {
     default: 'bg-card',
-    primary: 'bg-primary/10 border-primary/20',
-    success: 'bg-success/10 border-success/20',
-    warning: 'bg-warning/10 border-warning/20',
+    primary: 'bg-card',
+    success: 'bg-card',
+    warning: 'bg-card',
   }
 
   const iconStyles = {
-    default: 'text-muted-foreground',
-    primary: 'text-primary',
+    default: 'text-primary',
+    primary: 'text-warning',
     success: 'text-success',
     warning: 'text-warning',
   }
 
   return (
-    <Card className={cn(variantStyles[variant], 'transition-all hover:shadow-md')}>
+    <Card className={cn(variantStyles[variant], 'rounded-2xl transition-all hover:shadow-md')}>
       <CardContent className="p-6">
         <div className="flex items-center justify-between space-x-4">
           <div className="flex-1">
             <p className="text-sm font-medium text-muted-foreground">{title}</p>
             <div className="flex items-baseline space-x-2">
-              <h2 className="text-3xl font-bold tracking-tight">{value}</h2>
+              <h2 className={cn('text-4xl font-bold tracking-tight', iconStyles[variant])}>{value}</h2>
               {trend && (
                 <span
                   className={cn(

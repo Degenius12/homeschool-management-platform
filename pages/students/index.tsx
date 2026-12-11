@@ -178,7 +178,7 @@ function StudentCard({ student, onDelete }: StudentCardProps) {
             onClick={() => router.push(`/students/${student.id}`)}
           >
             {/* Avatar */}
-            <div className="h-16 w-16 rounded-full bg-gradient-to-br from-primary to-primary/60 flex items-center justify-center text-white text-xl font-bold shadow-md">
+            <div className="h-16 w-16 rounded-full bg-primary flex items-center justify-center text-primary-foreground text-xl font-bold shadow-md">
               {getInitials(student.name)}
             </div>
 

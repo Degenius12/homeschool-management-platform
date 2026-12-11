@@ -17,31 +17,31 @@ export function QuickStats({
   return (
     <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
       <StatsCard
-        title="Today's Lessons"
+        title="Missions today"
         value={todayLessons}
         icon={BookOpen}
         description={`${completedLessons} completed`}
         variant="default"
       />
       <StatsCard
-        title="Completed Today"
+        title="Landed"
         value={completedLessons}
         icon={CheckCircle}
         description={`${todayLessons > 0 ? Math.round((completedLessons / todayLessons) * 100) : 0}% completion rate`}
         variant="success"
       />
       <StatsCard
-        title="Hours Logged"
+        title="Hours logged"
         value={totalHours.toFixed(1)}
         icon={Clock}
         description="Today's learning time"
         variant="primary"
       />
       <StatsCard
-        title="Compliance"
+        title="State compliance"
         value={`${Math.round(complianceRate)}%`}
         icon={TrendingUp}
-        description="On track for this year"
+        description="Of the 720 hours Tennessee requires"
         variant={complianceRate >= 80 ? 'success' : 'warning'}
       />
     </div>

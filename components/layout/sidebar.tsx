@@ -1,18 +1,9 @@
 import Link from 'next/link'
 import { useRouter } from 'next/router'
 import { cn } from '@/lib/utils'
-import {
-  Home,
-  Users,
-  Calendar,
-  BookOpen,
-  BarChart3,
-  Settings,
-  ChevronLeft,
-  GraduationCap,
-} from 'lucide-react'
+import { ChevronLeft, Rocket as RocketIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Separator } from '@/components/ui/separator'
+import { PlanetLogo } from '@/components/space/art'
 
 interface SidebarProps {
   collapsed?: boolean
@@ -20,12 +11,12 @@ interface SidebarProps {
 }
 
 const navigation = [
-  { name: 'Dashboard', href: '/dashboard', icon: Home },
-  { name: 'Students', href: '/students', icon: Users },
-  { name: 'Planner', href: '/planner', icon: Calendar },
-  { name: 'Curriculum', href: '/curriculum', icon: BookOpen },
-  { name: 'Reports', href: '/reports', icon: BarChart3 },
-  { name: 'Settings', href: '/settings', icon: Settings },
+  { name: 'Mission Control', plain: 'Dashboard', href: '/dashboard', dot: '#4DE2F0' },
+  { name: 'Crew', plain: 'Students', href: '/students', dot: '#FFD23F' },
+  { name: 'Flight Plan', plain: 'Planner', href: '/planner', dot: '#FF7A66' },
+  { name: 'Star Library', plain: 'Curriculum', href: '/curriculum', dot: '#5BE49B' },
+  { name: "Ship's Log", plain: 'Reports', href: '/reports', dot: '#A78BFA' },
+  { name: 'Settings', plain: '', href: '/settings', dot: '#8A93C9' },
 ]
 
 export function Sidebar({ collapsed = false, onCollapse }: SidebarProps) {
@@ -34,7 +25,7 @@ export function Sidebar({ collapsed = false, onCollapse }: SidebarProps) {
   return (
     <div
       className={cn(
-        'flex h-screen flex-col border-r bg-card transition-all duration-300',
+        'flex h-screen flex-col border-r bg-muted transition-all duration-300',
         collapsed ? 'w-16' : 'w-64'
       )}
     >
@@ -42,67 +33,93 @@ export function Sidebar({ collapsed = false, onCollapse }: SidebarProps) {
       <div className="flex h-16 items-center justify-between px-4 border-b">
         {!collapsed && (
           <div className="flex items-center gap-2">
-            <GraduationCap className="h-6 w-6 text-primary" />
-            <span className="text-lg font-bold">HomeschoolHub</span>
+            <PlanetLogo size={30} />
+            <span className="font-display text-lg font-bold">HomeschoolHub</span>
           </div>
         )}
-        {collapsed && <GraduationCap className="h-6 w-6 text-primary mx-auto" />}
-        {onCollapse && (
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={onCollapse}
-            className={cn(collapsed && 'mx-auto')}
-          >
-            <ChevronLeft
-              className={cn(
-                'h-4 w-4 transition-transform',
-                collapsed && 'rotate-180'
-              )}
-            />
+        {collapsed && (
+          <span className="mx-auto">
+            <PlanetLogo size={26} />
+          </span>
+        )}
+        {onCollapse && !collapsed && (
+          <Button variant="ghost" size="icon" onClick={onCollapse} aria-label="Collapse menu">
+            <ChevronLeft className="h-4 w-4" />
           </Button>
         )}
       </div>
+      {onCollapse && collapsed && (
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={onCollapse}
+          aria-label="Expand menu"
+          className="mx-auto mt-2"
+        >
+          <ChevronLeft className="h-4 w-4 rotate-180" />
+        </Button>
+      )}
 
       {/* Navigation */}
-      <nav className="flex-1 space-y-1 p-2 overflow-y-auto">
+      <nav aria-label="Main" className="flex-1 space-y-1 p-2 overflow-y-auto">
         {navigation.map((item) => {
           const isActive = router.pathname.startsWith(item.href)
           return (
             <Link
-              key={item.name}
+              key={item.href}
               href={item.href}
+              title={item.plain || item.name}
               className={cn(
-                'flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
+                'flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition-colors',
                 isActive
-                  ? 'bg-primary text-primary-foreground'
+                  ? 'bg-primary text-primary-foreground font-semibold'
                   : 'text-muted-foreground hover:bg-accent hover:text-accent-foreground',
                 collapsed && 'justify-center'
               )}
             >
-              <item.icon className="h-5 w-5 flex-shrink-0" />
-              {!collapsed && <span>{item.name}</span>}
+              <span
+                className="h-2.5 w-2.5 flex-shrink-0 rounded-full"
+                style={{ background: isActive ? '#0B1026' : item.dot }}
+              />
+              {!collapsed && (
+                <span>
+                  {item.name}
+                  {item.plain && (
+                    <span className={cn('ml-1 font-normal', isActive ? 'opacity-80' : 'opacity-70')}>
+                      ({item.plain})
+                    </span>
+                  )}
+                </span>
+              )}
             </Link>
           )
         })}
       </nav>
 
-      {/* Footer */}
-      <div className="p-4 border-t">
-        <div
-          className={cn(
-            'text-xs text-muted-foreground',
-            collapsed ? 'text-center' : ''
-          )}
-        >
-          {!collapsed && (
-            <>
-              <p className="font-medium">Version 2.0</p>
-              <p className="mt-1">Modernized Platform</p>
-            </>
-          )}
-          {collapsed && <p>v2</p>}
-        </div>
+      {/* Kid mode */}
+      <div className="p-3">
+        {collapsed ? (
+          <Link
+            href="/kid"
+            aria-label="Launch kid mode"
+            className="flex h-10 w-10 items-center justify-center rounded-xl bg-warning text-warning-foreground"
+          >
+            <RocketIcon className="h-5 w-5" />
+          </Link>
+        ) : (
+          <div className="rounded-2xl border bg-card p-4 space-y-2">
+            <p className="font-semibold">Hand the tablet over</p>
+            <p className="text-xs text-muted-foreground">
+              Kid mode shows only today&apos;s missions, with big buttons and no settings.
+            </p>
+            <Link
+              href="/kid"
+              className="block rounded-xl bg-warning py-2.5 text-center text-sm font-semibold text-warning-foreground hover:bg-warning/90"
+            >
+              Launch kid mode
+            </Link>
+          </div>
+        )}
       </div>
     </div>
   )

@@ -64,33 +64,33 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50">
+    <div className="min-h-screen bg-background">
       <div className="flex min-h-screen">
         {/* Left Side - Registration Form */}
         <div className="flex-1 flex items-center justify-center p-8">
           <div className="max-w-md w-full space-y-8">
             <div className="text-center">
-              <BookOpen className="mx-auto h-12 w-12 text-blue-600" />
-              <h2 className="mt-6 text-3xl font-bold text-gray-900">
+              <BookOpen className="mx-auto h-12 w-12 text-primary" />
+              <h2 className="mt-6 text-3xl font-bold text-foreground">
                 Create your account
               </h2>
-              <p className="mt-2 text-sm text-gray-600">
+              <p className="mt-2 text-sm text-muted-foreground">
                 Already have an account?{' '}
-                <Link href="/auth/login" className="font-medium text-blue-600 hover:text-blue-500">
+                <Link href="/auth/login" className="font-medium text-primary hover:text-primary">
                   Sign in here
                 </Link>
               </p>
             </div>
             <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
               {error && (
-                <div className="bg-red-50 border border-red-200 text-red-600 px-4 py-3 rounded-lg text-sm">
+                <div className="bg-destructive/10 border border-destructive/40 text-destructive px-4 py-3 rounded-lg text-sm">
                   {error}
                 </div>
               )}
 
               <div className="space-y-4">
                 <div>
-                  <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
+                  <label htmlFor="name" className="block text-sm font-medium text-foreground mb-1">
                     Full Name
                   </label>
                   <input
@@ -99,7 +99,7 @@ export default function RegisterPage() {
                     type="text"
                     autoComplete="name"
                     required
-                    className="appearance-none relative block w-full px-3 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:z-10 sm:text-sm"
+                    className="appearance-none relative block w-full px-3 py-3 border border-input placeholder:text-muted-foreground text-foreground rounded-lg focus:outline-none focus:ring-2 focus:ring-ring focus:border-primary focus:z-10 sm:text-sm"
                     placeholder="Enter your full name"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -107,7 +107,7 @@ export default function RegisterPage() {
                 </div>
 
                 <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
+                  <label htmlFor="email" className="block text-sm font-medium text-foreground mb-1">
                     Email address
                   </label>
                   <input
@@ -116,7 +116,7 @@ export default function RegisterPage() {
                     type="email"
                     autoComplete="email"
                     required
-                    className="appearance-none relative block w-full px-3 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:z-10 sm:text-sm"
+                    className="appearance-none relative block w-full px-3 py-3 border border-input placeholder:text-muted-foreground text-foreground rounded-lg focus:outline-none focus:ring-2 focus:ring-ring focus:border-primary focus:z-10 sm:text-sm"
                     placeholder="Enter your email"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -124,7 +124,7 @@ export default function RegisterPage() {
                 </div>
 
                 <div>
-                  <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1">
+                  <label htmlFor="password" className="block text-sm font-medium text-foreground mb-1">
                     Password
                   </label>
                   <div className="relative">
@@ -134,7 +134,7 @@ export default function RegisterPage() {
                       type={showPassword ? 'text' : 'password'}
                       autoComplete="new-password"
                       required
-                      className="appearance-none relative block w-full px-3 py-3 pr-10 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:z-10 sm:text-sm"
+                      className="appearance-none relative block w-full px-3 py-3 pr-10 border border-input placeholder:text-muted-foreground text-foreground rounded-lg focus:outline-none focus:ring-2 focus:ring-ring focus:border-primary focus:z-10 sm:text-sm"
                       placeholder="Create a password"
                       value={formData.password}
                       onChange={(e) => setFormData({ ...formData, password: e.target.value })}
@@ -145,17 +145,17 @@ export default function RegisterPage() {
                       onClick={() => setShowPassword(!showPassword)}
                     >
                       {showPassword ? (
-                        <EyeOff className="h-5 w-5 text-gray-400" />
+                        <EyeOff className="h-5 w-5 text-muted-foreground" />
                       ) : (
-                        <Eye className="h-5 w-5 text-gray-400" />
+                        <Eye className="h-5 w-5 text-muted-foreground" />
                       )}
                     </button>
                   </div>
-                  <p className="mt-1 text-xs text-gray-500">Must be at least 6 characters</p>
+                  <p className="mt-1 text-xs text-muted-foreground">Must be at least 6 characters</p>
                 </div>
 
                 <div>
-                  <label htmlFor="confirmPassword" className="block text-sm font-medium text-gray-700 mb-1">
+                  <label htmlFor="confirmPassword" className="block text-sm font-medium text-foreground mb-1">
                     Confirm Password
                   </label>
                   <div className="relative">
@@ -165,7 +165,7 @@ export default function RegisterPage() {
                       type={showConfirmPassword ? 'text' : 'password'}
                       autoComplete="new-password"
                       required
-                      className="appearance-none relative block w-full px-3 py-3 pr-10 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:z-10 sm:text-sm"
+                      className="appearance-none relative block w-full px-3 py-3 pr-10 border border-input placeholder:text-muted-foreground text-foreground rounded-lg focus:outline-none focus:ring-2 focus:ring-ring focus:border-primary focus:z-10 sm:text-sm"
                       placeholder="Confirm your password"
                       value={formData.confirmPassword}
                       onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
@@ -176,9 +176,9 @@ export default function RegisterPage() {
                       onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                     >
                       {showConfirmPassword ? (
-                        <EyeOff className="h-5 w-5 text-gray-400" />
+                        <EyeOff className="h-5 w-5 text-muted-foreground" />
                       ) : (
-                        <Eye className="h-5 w-5 text-gray-400" />
+                        <Eye className="h-5 w-5 text-muted-foreground" />
                       )}
                     </button>
                   </div>
@@ -189,10 +189,10 @@ export default function RegisterPage() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-lg text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                  className="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-lg text-primary-foreground bg-primary hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-ring disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                 >
                   {loading ? (
-                    <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
+                    <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-primary-foreground"></div>
                   ) : (
                     'Create Account'
                   )}
@@ -202,59 +202,59 @@ export default function RegisterPage() {
           </div>
         </div>
         {/* Right Side - Features */}
-        <div className="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-green-600 to-emerald-700 p-12 text-white">
+        <div className="hidden lg:flex lg:w-1/2 bg-card border-l border-border p-12 text-foreground">
           <div className="flex flex-col justify-center max-w-md mx-auto">
             <div className="mb-8">
               <h1 className="text-4xl font-bold mb-4">Start Your Homeschool Journey</h1>
-              <p className="text-xl text-green-100 mb-8">
+              <p className="text-xl text-muted-foreground mb-8">
                 Join thousands of families managing their homeschool education with confidence.
               </p>
             </div>
             
             <div className="space-y-6">
               <div className="flex items-start space-x-4">
-                <CheckCircle className="h-6 w-6 text-green-200 mt-1 flex-shrink-0" />
+                <CheckCircle className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
                 <div>
                   <h3 className="font-semibold">Tennessee Compliance</h3>
-                  <p className="text-green-100 text-sm">Automatically track the 180-day and 4-hour requirements</p>
+                  <p className="text-muted-foreground text-sm">Automatically track the 180-day and 4-hour requirements</p>
                 </div>
               </div>
               
               <div className="flex items-start space-x-4">
-                <CheckCircle className="h-6 w-6 text-green-200 mt-1 flex-shrink-0" />
+                <CheckCircle className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
                 <div>
                   <h3 className="font-semibold">Portfolio Management</h3>
-                  <p className="text-green-100 text-sm">Upload and organize student work samples with ease</p>
+                  <p className="text-muted-foreground text-sm">Upload and organize student work samples with ease</p>
                 </div>
               </div>
               
               <div className="flex items-start space-x-4">
-                <CheckCircle className="h-6 w-6 text-green-200 mt-1 flex-shrink-0" />
+                <CheckCircle className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
                 <div>
                   <h3 className="font-semibold">Progress Tracking</h3>
-                  <p className="text-green-100 text-sm">Monitor academic achievements and growth over time</p>
+                  <p className="text-muted-foreground text-sm">Monitor academic achievements and growth over time</p>
                 </div>
               </div>
               
               <div className="flex items-start space-x-4">
-                <CheckCircle className="h-6 w-6 text-green-200 mt-1 flex-shrink-0" />
+                <CheckCircle className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
                 <div>
                   <h3 className="font-semibold">Multi-Student Support</h3>
-                  <p className="text-green-100 text-sm">Manage multiple children in one convenient dashboard</p>
+                  <p className="text-muted-foreground text-sm">Manage multiple children in one convenient dashboard</p>
                 </div>
               </div>
               
               <div className="flex items-start space-x-4">
-                <CheckCircle className="h-6 w-6 text-green-200 mt-1 flex-shrink-0" />
+                <CheckCircle className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
                 <div>
                   <h3 className="font-semibold">Lesson Planning</h3>
-                  <p className="text-green-100 text-sm">Create and schedule lessons with built-in time tracking</p>
+                  <p className="text-muted-foreground text-sm">Create and schedule lessons with built-in time tracking</p>
                 </div>
               </div>
             </div>
             
-            <div className="mt-8 p-4 bg-green-800 bg-opacity-50 rounded-lg">
-              <p className="text-sm text-green-100">
+            <div className="mt-8 p-4 bg-muted rounded-lg">
+              <p className="text-sm text-muted-foreground">
                 <strong>Free to start:</strong> Create your account and begin organizing your homeschool today.
               </p>
             </div>

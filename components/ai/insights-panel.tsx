@@ -56,12 +56,12 @@ export function InsightsPanel({ studentId, studentName }: InsightsPanelProps) {
   const getTrendIcon = (trend: string) => {
     const lowerTrend = trend.toLowerCase()
     if (lowerTrend.includes('improving') || lowerTrend.includes('strong')) {
-      return <TrendingUp className="h-4 w-4 text-green-500" />
+      return <TrendingUp className="h-4 w-4 text-success" />
     }
     if (lowerTrend.includes('declining') || lowerTrend.includes('struggling')) {
-      return <TrendingDown className="h-4 w-4 text-red-500" />
+      return <TrendingDown className="h-4 w-4 text-destructive" />
     }
-    return <Minus className="h-4 w-4 text-yellow-500" />
+    return <Minus className="h-4 w-4 text-warning" />
   }
 
   return (
@@ -166,13 +166,13 @@ export function InsightsPanel({ studentId, studentName }: InsightsPanelProps) {
             {insights.strengths.length > 0 && (
               <div>
                 <h3 className="font-semibold text-lg mb-2 flex items-center gap-2">
-                  <TrendingUp className="h-5 w-5 text-green-500" />
+                  <TrendingUp className="h-5 w-5 text-success" />
                   Strengths
                 </h3>
                 <ul className="space-y-2">
                   {insights.strengths.map((strength, i) => (
                     <li key={i} className="flex items-start gap-2">
-                      <span className="text-green-500 mt-1">✓</span>
+                      <span className="text-success mt-1">✓</span>
                       <span>{strength}</span>
                     </li>
                   ))}
@@ -184,13 +184,13 @@ export function InsightsPanel({ studentId, studentName }: InsightsPanelProps) {
             {insights.growthAreas.length > 0 && (
               <div>
                 <h3 className="font-semibold text-lg mb-2 flex items-center gap-2">
-                  <TrendingUp className="h-5 w-5 text-blue-500" />
+                  <TrendingUp className="h-5 w-5 text-primary" />
                   Growth Opportunities
                 </h3>
                 <ul className="space-y-2">
                   {insights.growthAreas.map((area, i) => (
                     <li key={i} className="flex items-start gap-2">
-                      <span className="text-blue-500 mt-1">→</span>
+                      <span className="text-primary mt-1">→</span>
                       <span>{area}</span>
                     </li>
                   ))}

@@ -128,7 +128,7 @@ export default function StudentDetailPage() {
           <div className="flex items-start gap-6">
             {/* Avatar */}
             <Avatar className="h-24 w-24">
-              <AvatarFallback className="text-3xl bg-gradient-to-br from-primary to-primary/60 text-white">
+              <AvatarFallback className="text-3xl bg-primary text-primary-foreground">
                 {getInitials(student.name)}
               </AvatarFallback>
             </Avatar>
