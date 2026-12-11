@@ -43,7 +43,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     } catch (error) {
       console.error('[family settings] save failed:', error)
       return res.status(503).json({
-        error: 'Settings could not be saved yet. The database needs the Phase 1 tables.',
+        error: 'Settings could not be saved yet. The database needs the redesign tables (docs/redesign-tables.sql).',
       })
     }
     return res.status(200).json(await getFamilySettings(userId))

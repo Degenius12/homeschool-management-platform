@@ -3,6 +3,8 @@ import { useRouter } from 'next/router'
 import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { SchoolYearCard } from '@/components/forms/school-year-card'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { RewardsTab } from '@/components/settings/rewards-tab'
 
 export default function Settings() {
   const { data: session, status } = useSession()
@@ -34,6 +36,15 @@ export default function Settings() {
           <p className="mt-2 text-muted-foreground">Manage your account and preferences</p>
         </div>
 
+        <Tabs defaultValue={router.query.tab === 'rewards' ? 'rewards' : 'general'} key={String(router.query.tab)}>
+          <TabsList className="mb-6">
+            <TabsTrigger value="general">General</TabsTrigger>
+            <TabsTrigger value="rewards">Rewards</TabsTrigger>
+          </TabsList>
+          <TabsContent value="rewards">
+            <RewardsTab />
+          </TabsContent>
+          <TabsContent value="general">
         <div className="space-y-6">
           {/* Account Settings */}
           <Card className="p-6">
@@ -139,6 +150,8 @@ export default function Settings() {
             </div>
           </div>
         </div>
+          </TabsContent>
+        </Tabs>
       </div>
     </>
   )

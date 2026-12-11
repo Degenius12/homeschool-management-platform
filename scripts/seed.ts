@@ -120,6 +120,30 @@ async function main() {
   }
   await prisma.attendance.createMany({ data: attendance })
 
+  // Kid view: points, a few rewards and one request waiting for a parent
+  const totals: Record<string, { points: number; xp: number }> = {
+    'demo-student-1': { points: 120, xp: 365 },
+    'demo-student-2': { points: 110, xp: 140 },
+  }
+  for (const id of ids) {
+    await prisma.studentReward.update({
+      where: { studentId: id },
+      data: { ...totals[id], level: Math.floor(totals[id].xp / 100) + 1 },
+    })
+  }
+  await prisma.rewardItem.deleteMany({ where: { userId: demoUser.id } })
+  await prisma.rewardItem.createMany({
+    data: [
+      { id: 'demo-reward-1', userId: demoUser.id, name: '30 min game time', emoji: '🎮', cost: 100 },
+      { id: 'demo-reward-2', userId: demoUser.id, name: 'Ice cream trip', emoji: '🍦', cost: 150 },
+      { id: 'demo-reward-3', userId: demoUser.id, name: 'Pick family movie', emoji: '🎬', cost: 200 },
+    ],
+  })
+  await prisma.rewardRequest.create({
+    data: { studentId: ids[1], rewardItemId: 'demo-reward-1', cost: 100 },
+  })
+  await prisma.badge.deleteMany({ where: { studentId: { in: ids } } })
+
   await prisma.progress.createMany({
     data: [
       { studentId: ids[0], subject: 'Math', currentLevel: 'Grade 5', achievements: ['Finished the fractions unit'], percentage: 75 },

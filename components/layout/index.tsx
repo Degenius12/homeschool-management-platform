@@ -4,6 +4,7 @@ import { useRouter } from 'next/router'
 import { Sidebar } from './sidebar'
 import { Header } from './header'
 import { HelpGuide } from '@/components/help/help-guide'
+import { KID_LOCK_KEY } from '@/components/kid/kid-shell'
 
 interface LayoutProps {
   children: ReactNode
@@ -19,6 +20,13 @@ export function Layout({ children }: LayoutProps) {
     if (window.innerWidth < 768) setSidebarCollapsed(true)
   }, [])
 
+  // While a PIN-protected kid view is open, parent pages send you back to it
+  const isKidPage = router.pathname.startsWith('/kid')
+  useEffect(() => {
+    if (status !== 'authenticated' || isKidPage || router.pathname.startsWith('/auth')) return
+    if (localStorage.getItem(KID_LOCK_KEY)) router.replace('/kid')
+  }, [status, isKidPage, router])
+
   // Don't show layout on auth pages
   const isAuthPage = router.pathname.startsWith('/auth')
 
@@ -30,8 +38,8 @@ export function Layout({ children }: LayoutProps) {
     return <>{children}</>
   }
 
-  // The first-run wizard is full screen, without the menu
-  if (router.pathname.startsWith('/onboarding')) {
+  // The first-run wizard and the kid view are full screen, without the menu
+  if (router.pathname.startsWith('/onboarding') || isKidPage) {
     return <>{children}</>
   }
 

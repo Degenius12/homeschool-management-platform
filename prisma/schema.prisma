@@ -27,6 +27,7 @@ model User {
   aiConfiguration     AIConfiguration?
   curriculumResources CurriculumResource[]
   familySettings      FamilySettings?
+  rewardItems         RewardItem[]
 
   @@map("users")
 }
@@ -79,6 +80,8 @@ model Student {
   portfolio  Portfolio[]
   schedules  Schedule[]
   reward     StudentReward?
+  rewardRequests RewardRequest[]
+  badges     Badge[]
 
   @@map("students")
 }
@@ -250,6 +253,7 @@ model FamilySettings {
   schoolYearEnd   DateTime?
   targetDays      Int       @default(180)
   subjects        String[]  @default([])
+  kidPinHash      String? // bcrypt hash of the 4-digit parent PIN for the kid view
   createdAt       DateTime  @default(now())
   updatedAt       DateTime  @updatedAt
 
@@ -258,12 +262,13 @@ model FamilySettings {
   @@map("family_settings")
 }
 
-// A child's avatar now; points, streak and level are for the kid view (Phase 2)
+// A child's avatar and kid-view totals. points can be spent; xp only grows.
 model StudentReward {
   id             String    @id @default(cuid())
   studentId      String    @unique
   avatar         String?
   points         Int       @default(0)
+  xp             Int       @default(0)
   streak         Int       @default(0)
   level          Int       @default(1)
   lastActiveDate DateTime?
@@ -273,4 +278,51 @@ model StudentReward {
   student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
 
   @@map("student_rewards")
+}
+
+// A reward a parent offers, e.g. "Ice cream trip" for 150 points
+model RewardItem {
+  id        String   @id @default(cuid())
+  userId    String
+  name      String
+  emoji     String   @default("🎁")
+  cost      Int
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  user     User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  requests RewardRequest[]
+
+  @@index([userId])
+  @@map("reward_items")
+}
+
+// A child asking for a reward. Points are taken when a parent approves.
+model RewardRequest {
+  id           String    @id @default(cuid())
+  studentId    String
+  rewardItemId String
+  cost         Int
+  status       String    @default("pending") // pending | approved | denied
+  createdAt    DateTime  @default(now())
+  resolvedAt   DateTime?
+
+  student    Student    @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  rewardItem RewardItem @relation(fields: [rewardItemId], references: [id], onDelete: Cascade)
+
+  @@index([studentId])
+  @@map("reward_requests")
+}
+
+// A badge a child has earned. Badge definitions live in src/lib/kid.ts
+model Badge {
+  id        String   @id @default(cuid())
+  studentId String
+  key       String
+  earnedAt  DateTime @default(now())
+
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([studentId, key])
+  @@map("badges")
 }

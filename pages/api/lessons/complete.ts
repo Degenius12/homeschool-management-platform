@@ -2,6 +2,7 @@ import type { NextApiRequest, NextApiResponse } from 'next'
 import { getServerSession } from 'next-auth'
 import { z } from 'zod'
 import { prisma } from '@/lib/prisma'
+import { logAttendanceFromLessons } from '@/lib/attendance'
 import { authOptions } from '../auth/[...nextauth]'
 
 const bodySchema = z.object({
@@ -43,29 +44,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       include: { student: { select: { id: true, name: true } } },
     })
 
-    const doneToday = await prisma.lesson.findMany({
-      where: {
-        studentId: lesson.studentId,
-        completed: true,
-        date: { gte: new Date(dayStart), lt: new Date(dayEnd) },
-      },
-      select: { duration: true },
-    })
-    const lessonHours = Math.round((doneToday.reduce((sum, l) => sum + l.duration, 0) / 60) * 100) / 100
+    const hoursToday = await logAttendanceFromLessons(lesson.studentId, day, dayStart, dayEnd)
 
-    const date = new Date(`${day}T00:00:00.000Z`)
-    const key = { studentId_date: { studentId: lesson.studentId, date } }
-    const current = await prisma.attendance.findUnique({ where: key })
-    let attendance = current
-    if (lessonHours > (current?.hoursCompleted || 0)) {
-      attendance = await prisma.attendance.upsert({
-        where: key,
-        update: { hoursCompleted: lessonHours },
-        create: { studentId: lesson.studentId, date, hoursCompleted: lessonHours, notes: 'Logged from completed lessons' },
-      })
-    }
-
-    return res.status(200).json({ lesson, hoursToday: attendance?.hoursCompleted || 0 })
+    return res.status(200).json({ lesson, hoursToday })
   } catch (error) {
     console.error('[lesson complete] failed:', error)
     return res.status(500).json({ error: 'Failed to update lesson' })

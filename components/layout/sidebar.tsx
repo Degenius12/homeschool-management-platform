@@ -10,6 +10,7 @@ import {
   Settings,
   ChevronLeft,
   GraduationCap,
+  Smile,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
@@ -22,6 +23,7 @@ const navigation = [
   { name: 'Today', href: '/dashboard', icon: Sun },
   { name: 'Students', href: '/students', icon: Users },
   { name: 'Planner', href: '/planner', icon: Calendar },
+  { name: 'Kid view', href: '/kid', icon: Smile },
   { name: 'Curriculum', href: '/curriculum', icon: BookOpen },
   { name: 'Reports', href: '/reports', icon: BarChart3 },
   { name: 'Settings', href: '/settings', icon: Settings },

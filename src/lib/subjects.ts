@@ -9,7 +9,7 @@ export interface SubjectStyle {
 
 export const SUBJECTS: Record<string, SubjectStyle> = {
   math: { key: 'math', label: 'Math', color: '#3b82f6', emoji: '🔢' },
-  reading: { key: 'reading', label: 'Reading', color: '#ec4899', emoji: '📖' },
+  reading: { key: 'reading', label: 'Reading', color: '#ec4899', emoji: '📚' },
   science: { key: 'science', label: 'Science', color: '#22c55e', emoji: '🔬' },
   art: { key: 'art', label: 'Art', color: '#f59e0b', emoji: '🎨' },
   history: { key: 'history', label: 'History', color: '#8b5cf6', emoji: '🏛️' },
