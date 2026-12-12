@@ -1,148 +1,149 @@
-import { useSession } from 'next-auth/react'
+import { useEffect, useState } from 'react'
+import Link from 'next/link'
 import { useRouter } from 'next/router'
-import { Card } from '@/components/ui/card'
+import { useSession } from 'next-auth/react'
+import { Printer, ShieldCheck, TrendingUp } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { Skeleton } from '@/components/ui/skeleton'
+import { EmptyState } from '@/components/ui/empty-state'
+import { progressApi, reportsApi } from '@/lib/api'
+
+function formatDay(iso?: string) {
+  if (!iso) return ''
+  return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
+}
 
 export default function Reports() {
   const { data: session, status } = useSession()
   const router = useRouter()
+  const [report, setReport] = useState<any>(null)
+  const [hasProgress, setHasProgress] = useState(false)
+  const [loading, setLoading] = useState(true)
 
-  if (status === 'loading') {
-    return (
-      <>
-        <div className="flex items-center justify-center min-h-screen">
-          <div className="text-center">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600 mx-auto"></div>
-            <p className="mt-4 text-gray-600">Loading...</p>
-          </div>
-        </div>
-      </>
-    )
-  }
+  useEffect(() => {
+    if (status === 'unauthenticated') router.push('/auth/login')
+    if (status !== 'authenticated') return
+    Promise.all([
+      reportsApi.getCompliance().catch(() => null),
+      progressApi.getAll().catch(() => []),
+    ]).then(([compliance, progress]) => {
+      setReport(compliance)
+      setHasProgress(Array.isArray(progress) && progress.length > 0)
+      setLoading(false)
+    })
+  }, [status, router])
 
-  if (status === 'unauthenticated') {
-    router.push('/auth/login')
-    return null
-  }
+  if (status !== 'authenticated') return null
+
+  const students: any[] = report?.students || []
 
   return (
-    <>
-      <div className="container mx-auto px-4 py-8">
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900">Reports & Analytics</h1>
-          <p className="mt-2 text-gray-600">Generate compliance reports and analyze student progress</p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {/* Compliance Report */}
-          <Card className="p-6">
-            <div className="flex items-center mb-4">
-              <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
-                <svg className="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                </svg>
-              </div>
-            </div>
-            <h3 className="text-lg font-semibold text-gray-900 mb-2">Compliance Report</h3>
-            <p className="text-sm text-gray-600 mb-4">
-              Generate state-mandated attendance and progress reports
-            </p>
-            <Button variant="default" size="sm" onClick={() => router.push('/dashboard')}>
-              View Report
-            </Button>
-          </Card>
-
-          {/* Progress Report */}
-          <Card className="p-6">
-            <div className="flex items-center mb-4">
-              <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
-                <svg className="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-                </svg>
-              </div>
-            </div>
-            <h3 className="text-lg font-semibold text-gray-900 mb-2">Progress Report</h3>
-            <p className="text-sm text-gray-600 mb-4">
-              Track student learning progress across all subjects
-            </p>
-            <Button variant="secondary" size="sm" disabled>
-              Coming Soon
-            </Button>
-          </Card>
-
-          {/* Transcript */}
-          <Card className="p-6">
-            <div className="flex items-center mb-4">
-              <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
-                <svg className="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-                </svg>
-              </div>
-            </div>
-            <h3 className="text-lg font-semibold text-gray-900 mb-2">Transcript</h3>
-            <p className="text-sm text-gray-600 mb-4">
-              Official academic transcript for high school students
-            </p>
-            <Button variant="secondary" size="sm" disabled>
-              Coming Soon
-            </Button>
-          </Card>
-
-          {/* Portfolio Report */}
-          <Card className="p-6">
-            <div className="flex items-center mb-4">
-              <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center">
-                <svg className="w-6 h-6 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-                </svg>
-              </div>
-            </div>
-            <h3 className="text-lg font-semibold text-gray-900 mb-2">Portfolio Report</h3>
-            <p className="text-sm text-gray-600 mb-4">
-              Compile student work samples and achievements
-            </p>
-            <Button variant="secondary" size="sm" disabled>
-              Coming Soon
-            </Button>
-          </Card>
-
-          {/* Analytics Dashboard */}
-          <Card className="p-6">
-            <div className="flex items-center mb-4">
-              <div className="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center">
-                <svg className="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" />
-                </svg>
-              </div>
-            </div>
-            <h3 className="text-lg font-semibold text-gray-900 mb-2">Analytics</h3>
-            <p className="text-sm text-gray-600 mb-4">
-              Visual insights and learning trends over time
-            </p>
-            <Button variant="secondary" size="sm" disabled>
-              Coming Soon
-            </Button>
-          </Card>
-
-          {/* Custom Report Builder */}
-          <Card className="p-6">
-            <div className="flex items-center mb-4">
-              <div className="w-12 h-12 bg-pink-100 rounded-lg flex items-center justify-center">
-                <svg className="w-6 h-6 text-pink-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z" />
-                </svg>
-              </div>
-            </div>
-            <h3 className="text-lg font-semibold text-gray-900 mb-2">Custom Reports</h3>
-            <p className="text-sm text-gray-600 mb-4">
-              Build your own custom reports with filters
-            </p>
-            <Button variant="secondary" size="sm" disabled>
-              Coming Soon
-            </Button>
-          </Card>
+    <div className="mx-auto max-w-5xl space-y-6">
+      <div className="no-print panel flex flex-wrap items-center gap-3.5 px-5 py-3.5">
+        <span className="avatar-ring h-16 w-16 text-[34px]" aria-hidden="true">📊</span>
+        <div>
+          <h1 className="text-[28px] leading-tight">Reports</h1>
+          <p className="font-bold text-slate-500">Records you can print or save for your files.</p>
         </div>
       </div>
-    </>
+
+      {/* Compliance: the main report */}
+      <section aria-label="Compliance report" className="panel p-6 sm:p-8">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="flex items-start gap-4">
+            <span className="text-4xl leading-none" aria-hidden="true">🛡️</span>
+            <div>
+              <h2 className="text-2xl font-extrabold">Tennessee compliance report</h2>
+              <p className="mt-1 text-muted-foreground">
+                Attendance toward {report?.requirements?.totalDays || 180} days of at least{' '}
+                {report?.requirements?.hoursPerDay || 4} hours.
+                {report && ` School year ${formatDay(report.schoolYearStart)} to ${formatDay(report.schoolYearEnd)}.`}
+              </p>
+              {session?.user?.name && (
+                <p className="print-only hidden text-sm">Prepared for {session.user.name} on {formatDay(report?.reportDate)}</p>
+              )}
+            </div>
+          </div>
+          <Button size="lg" className="no-print h-12 px-6 text-base" onClick={() => window.print()} disabled={students.length === 0}>
+            <Printer className="mr-2 h-5 w-5" />
+            Print report
+          </Button>
+        </div>
+
+        <div className="mt-6">
+          {loading ? (
+            <Skeleton className="h-32" />
+          ) : students.length === 0 ? (
+            <EmptyState
+              emoji="🗂️"
+              title="No attendance to report yet"
+              description="Add a student and check off lessons on the Today page. Their days and hours show up here."
+              action={{ label: 'Go to Today', onClick: () => router.push('/dashboard') }}
+              className="min-h-[200px]"
+            />
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[520px] text-left">
+                <thead>
+                  <tr className="border-b text-sm text-muted-foreground">
+                    <th scope="col" className="py-2 pr-4 font-semibold">Student</th>
+                    <th scope="col" className="py-2 pr-4 font-semibold">Days logged</th>
+                    <th scope="col" className="py-2 pr-4 font-semibold">Hours logged</th>
+                    <th scope="col" className="py-2 font-semibold">Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {students.map((entry) => (
+                    <tr key={entry.student.id} className="border-b last:border-0">
+                      <th scope="row" className="py-3 pr-4 font-semibold">
+                        {entry.student.name}
+                        <span className="block text-sm font-normal text-muted-foreground">Grade {entry.student.grade}</span>
+                      </th>
+                      <td className="py-3 pr-4">
+                        <span className="text-lg font-bold">{entry.totalDays}</span> of {entry.requiredDays}
+                      </td>
+                      <td className="py-3 pr-4">
+                        <span className="text-lg font-bold">{Math.round(entry.totalHours * 10) / 10}</span> of {entry.requiredHours}
+                      </td>
+                      <td className="py-3">
+                        <span
+                          className={`inline-block rounded-full px-3 py-1 text-sm font-bold ${
+                            entry.isCompliant || entry.onTrack ? 'bg-success text-success-foreground' : 'bg-warning text-warning-foreground'
+                          }`}
+                        >
+                          {entry.isCompliant ? 'Complete' : entry.onTrack ? 'On track' : 'Behind pace'}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Progress: shown only when there is progress data */}
+      {hasProgress && (
+        <section aria-label="Progress report" className="no-print flex flex-wrap items-center justify-between gap-4 panel p-6">
+          <div className="flex items-center gap-4">
+            <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent text-primary">
+              <TrendingUp className="h-6 w-6" aria-hidden="true" />
+            </span>
+            <div>
+              <h2 className="text-xl font-extrabold">Progress</h2>
+              <p className="text-muted-foreground">Levels and trends by subject for each student.</p>
+            </div>
+          </div>
+          <Link href="/progress">
+            <Button variant="outline" className="h-11 bg-card">View progress</Button>
+          </Link>
+        </section>
+      )}
+
+      <p className="no-print text-sm text-muted-foreground">
+        More reports are coming: transcripts, portfolios and custom reports.
+      </p>
+    </div>
   )
 }

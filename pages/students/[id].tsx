@@ -101,15 +101,15 @@ export default function StudentDetailPage() {
   return (
     <div className="space-y-6 animate-fade-in">
       {/* Header */}
-      <div className="flex items-center gap-4">
+      <div className="panel flex flex-wrap items-center gap-3.5 px-5 py-3.5">
         <Link href="/students">
           <Button variant="ghost" size="icon">
             <ArrowLeft className="h-5 w-5" />
           </Button>
         </Link>
         <div className="flex-1">
-          <h1 className="text-3xl font-bold tracking-tight">{student.name}</h1>
-          <p className="text-muted-foreground mt-1">
+          <h1 className="text-[28px] leading-tight">{student.name}</h1>
+          <p className="font-bold text-slate-500">
             Grade {student.grade} · Age {age} · Enrolled{' '}
             {formatDate(student.enrollmentDate, 'long')}
           </p>
@@ -128,7 +128,7 @@ export default function StudentDetailPage() {
           <div className="flex items-start gap-6">
             {/* Avatar */}
             <Avatar className="h-24 w-24">
-              <AvatarFallback className="text-3xl bg-gradient-to-br from-primary to-primary/60 text-white">
+              <AvatarFallback className="text-3xl bg-primary text-primary-foreground">
                 {getInitials(student.name)}
               </AvatarFallback>
             </Avatar>
@@ -213,7 +213,7 @@ export default function StudentDetailPage() {
                   {lessons.slice(0, 5).map((lesson) => (
                     <div
                       key={lesson.id}
-                      className="flex items-center gap-3 p-3 rounded-lg border hover:bg-accent/50 transition-colors"
+                      className="flex items-center gap-3 p-3 rounded-2xl bg-slate-100 hover:bg-accent transition-colors"
                     >
                       {lesson.completed ? (
                         <CheckCircle className="h-5 w-5 text-success flex-shrink-0" />
@@ -292,7 +292,7 @@ export default function StudentDetailPage() {
                 {lessons.map((lesson) => (
                   <div
                     key={lesson.id}
-                    className="flex items-center gap-4 p-4 rounded-lg border hover:bg-accent/50 transition-colors"
+                    className="flex items-center gap-4 p-4 rounded-2xl bg-slate-100 hover:bg-accent transition-colors"
                   >
                     {lesson.completed ? (
                       <CheckCircle className="h-6 w-6 text-success flex-shrink-0" />
@@ -344,7 +344,7 @@ export default function StudentDetailPage() {
                   .map((record) => (
                     <div
                       key={record.id}
-                      className="flex items-center justify-between p-4 rounded-lg border"
+                      className="flex items-center justify-between p-4 rounded-2xl bg-slate-100"
                     >
                       <div>
                         <div className="font-medium">{formatDate(record.date, 'long')}</div>

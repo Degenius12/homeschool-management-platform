@@ -4,57 +4,34 @@
 
 /* Design System CSS Variables */
 @layer base {
+  /* One playful theme for parents and kids, taken from docs/kid-view-mockup.html */
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    --background: 204 94% 94%;
+    --foreground: 217 33% 17%;
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 217 33% 17%;
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-    --primary: 217.2 91.2% 59.8%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 142.1 76.2% 36.3%;
-    --secondary-foreground: 210 40% 98%;
-    --accent: 271.5 81.3% 55.9%;
-    --accent-foreground: 270 100% 98%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --success: 142.1 76.2% 36.3%;
-    --success-foreground: 210 40% 98%;
-    --warning: 38 92% 50%;
-    --warning-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 217.2 91.2% 59.8%;
-    --radius: 0.5rem;
-  }
-
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 217.2 91.2% 59.8%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-    --secondary: 142.1 70.6% 45.3%;
-    --secondary-foreground: 144.9 80.4% 10%;
-    --accent: 271.5 81.3% 55.9%;
-    --accent-foreground: 270 95.2% 11.6%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --success: 142.1 70.6% 45.3%;
-    --success-foreground: 144.9 80.4% 10%;
-    --warning: 38 92% 50%;
-    --warning-foreground: 26 83.3% 14.1%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 224.3 76.3% 48%;
+    --popover-foreground: 217 33% 17%;
+    --primary: 221 83% 53%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 217 33% 17%;
+    --accent: 214 95% 93%;
+    --accent-foreground: 224 76% 40%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 19% 35%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 142 72% 27%;
+    --success-foreground: 0 0% 100%;
+    --warning: 32 95% 44%;
+    --warning-foreground: 0 0% 100%;
+    --border: 214 32% 91%;
+    --input: 213 27% 84%;
+    --ring: 199 95% 60%;
+    --radius: 1.25rem;
+    --signal-violet: 258 60% 50%;
+    color-scheme: light;
   }
 
   * {
@@ -62,40 +39,67 @@
   }
 
   html {
-    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
-    font-feature-settings: 'cv11', 'ss01';
-    font-variation-settings: 'opsz' auto;
+    font-family: 'Nunito', 'Inter', ui-sans-serif, system-ui, sans-serif;
+    font-weight: 600;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Nunito', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  }
+
+  h1, h2, h3 {
+    font-weight: 900;
+  }
+
+  input, select, textarea {
+    background-color: hsl(var(--card));
+    color: hsl(var(--foreground));
   }
 
   body {
-    @apply bg-background text-foreground;
-    font-feature-settings: 'rlig' 1, 'calt' 1;
+    @apply text-foreground;
+    background: linear-gradient(180deg, #e0f2fe, #fef9c3) fixed;
+    min-height: 100vh;
   }
 }
 
 @layer components {
   .btn-primary {
-    @apply bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2;
+    @apply bg-primary hover:bg-primary/90 text-primary-foreground font-medium py-2 px-4 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2;
   }
   
   .btn-secondary {
-    @apply bg-gray-200 hover:bg-gray-300 text-gray-700 font-medium py-2 px-4 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2;
+    @apply bg-muted hover:bg-accent text-foreground font-medium py-2 px-4 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2;
   }
   
   .card {
-    @apply bg-white rounded-lg shadow-sm border border-gray-200 p-6;
+    @apply bg-card rounded-lg shadow-sm border border-border p-6;
+  }
+
+  /* Chunky white panel and pill from the kid mockup, used on every screen */
+  .panel {
+    @apply rounded-3xl bg-card;
+    box-shadow: 0 6px 0 #cbd5e1;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full bg-slate-100 px-3.5 py-1.5 font-black text-slate-800;
+  }
+
+  .avatar-ring {
+    @apply grid flex-shrink-0 place-items-center rounded-full border-4 border-amber-500 bg-amber-200 leading-none;
   }
   
   .input-field {
-    @apply w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500;
+    @apply w-full px-3 py-2 border border-input bg-card text-foreground rounded-lg focus:outline-none focus:ring-2 focus:ring-ring focus:border-primary;
   }
   
   .gradient-bg {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: hsl(var(--card));
   }
   
   .compliance-progress {
-    @apply h-2 bg-gray-200 rounded-full overflow-hidden;
+    @apply h-2 bg-accent rounded-full overflow-hidden;
   }
   
   .compliance-bar {
@@ -140,11 +144,30 @@
 
 /* Print styles for reports */
 @media print {
+  .panel {
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1;
+  }
+
+  body {
+    background: #fff !important;
+  }
+
   .no-print {
     display: none !important;
   }
   
   .print-only {
     display: block !important;
+  }
+}
+@media print {
+  .h-screen {
+    height: auto !important;
+  }
+
+  .overflow-hidden,
+  .overflow-y-auto {
+    overflow: visible !important;
   }
 }

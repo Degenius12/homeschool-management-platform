@@ -37,6 +37,7 @@ export const studentApi = {
     grade: string
     dateOfBirth: string
     enrollmentDate?: string
+    avatar?: string
   }) => fetchApi('/students', {
     method: 'POST',
     body: JSON.stringify(data),
@@ -95,6 +96,43 @@ export const lessonApi = {
   delete: (id: string) => fetchApi('/lessons', {
     method: 'DELETE',
     body: JSON.stringify({ id }),
+  }),
+
+  /** Checks a lesson off and logs the day's attendance from completed lessons. */
+  setCompleted: (id: string, completed: boolean, day: Date = new Date()) => {
+    const start = new Date(day.getFullYear(), day.getMonth(), day.getDate())
+    const end = new Date(start)
+    end.setDate(end.getDate() + 1)
+    return fetchApi('/lessons/complete', {
+      method: 'POST',
+      body: JSON.stringify({
+        id,
+        completed,
+        day: localDayKey(start),
+        dayStart: start.toISOString(),
+        dayEnd: end.toISOString(),
+      }),
+    })
+  },
+}
+
+/** YYYY-MM-DD for a date in the browser's own time zone. */
+export function localDayKey(date: Date) {
+  const pad = (n: number) => String(n).padStart(2, '0')
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`
+}
+
+// Family settings: school year, 180-day target, subjects
+export const familyApi = {
+  get: () => fetchApi('/family'),
+  update: (data: Partial<{
+    schoolYearStart: string
+    schoolYearEnd: string
+    targetDays: number
+    subjects: string[]
+  }>) => fetchApi('/family', {
+    method: 'PUT',
+    body: JSON.stringify(data),
   }),
 }
 // Attendance API functions
@@ -230,3 +268,34 @@ export const reportsApi = {
 }
 
 export { ApiError }
+function dayRange(date = new Date()) {
+  const start = new Date(date.getFullYear(), date.getMonth(), date.getDate())
+  const end = new Date(start)
+  end.setDate(end.getDate() + 1)
+  return { day: localDayKey(start), dayStart: start.toISOString(), dayEnd: end.toISOString() }
+}
+
+// Kid view: one child's day, points, badges and rewards
+export const kidApi = {
+  getDay: (studentId: string) => {
+    const { dayStart, dayEnd } = dayRange()
+    return fetchApi(`/kid/${studentId}?dayStart=${encodeURIComponent(dayStart)}&dayEnd=${encodeURIComponent(dayEnd)}`)
+  },
+  complete: (id: string) =>
+    fetchApi('/kid/complete', { method: 'POST', body: JSON.stringify({ id, ...dayRange() }) }),
+  redeem: (studentId: string, rewardItemId: string) =>
+    fetchApi('/kid/redeem', { method: 'POST', body: JSON.stringify({ studentId, rewardItemId }) }),
+  hasPin: () => fetchApi('/kid/pin'),
+  setPin: (pin: string | null) => fetchApi('/kid/pin', { method: 'PUT', body: JSON.stringify({ pin }) }),
+  checkPin: (pin: string) => fetchApi('/kid/pin', { method: 'POST', body: JSON.stringify({ pin }) }),
+}
+
+// Rewards a parent offers and the kids' requests
+export const rewardApi = {
+  getAll: () => fetchApi('/rewards'),
+  create: (data: { name: string; emoji: string; cost: number }) =>
+    fetchApi('/rewards', { method: 'POST', body: JSON.stringify(data) }),
+  remove: (id: string) => fetchApi(`/rewards?id=${id}`, { method: 'DELETE' }),
+  resolve: (id: string, action: 'approve' | 'deny') =>
+    fetchApi('/rewards/requests', { method: 'PUT', body: JSON.stringify({ id, action }) }),
+}

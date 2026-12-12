@@ -22,18 +22,23 @@ import {
   BookOpen,
   CalendarDays,
 } from 'lucide-react'
-import Link from 'next/link'
+import toast from 'react-hot-toast'
+import { lessonApi } from '@/lib/api'
+import { subjectColor } from '@/lib/subjects'
+import { AddLessonDialog } from '@/components/forms/add-lesson-dialog'
 import { formatDate, formatHours } from '@/src/lib/utils'
 
 export default function PlannerPage() {
   const { data: session, status } = useSession()
   const router = useRouter()
-  const { lessons, loading: lessonsLoading } = useLessons()
+  const { lessons, loading: lessonsLoading, refetch } = useLessons()
   const { students, loading: studentsLoading } = useStudents()
-  const [view, setView] = useState<'month' | 'week' | 'day' | 'list'>('month')
+  const [view, setView] = useState<'month' | 'week' | 'day' | 'list'>('week')
   const [selectedDate, setSelectedDate] = useState<Date>(new Date())
   const [filterStudent, setFilterStudent] = useState<string | null>(null)
   const [filterSubject, setFilterSubject] = useState<string | null>(null)
+  const [addDate, setAddDate] = useState<Date | null>(null)
+  const [copying, setCopying] = useState(false)
 
   if (status === 'unauthenticated') {
     router.push('/auth/login')
@@ -70,9 +75,72 @@ export default function PlannerPage() {
   }
 
   const handleAddLesson = (date: Date) => {
-    // Open add lesson modal with pre-filled date
-    console.log('Add lesson for date:', date)
-    router.push(`/lessons/new?date=${date.toISOString()}`)
+    setAddDate(date)
+  }
+
+  // Dragging a lesson to another day keeps its time of day
+  const handleMoveLesson = async (lesson: any, newDay: Date) => {
+    const old = new Date(lesson.date)
+    const moved = new Date(newDay.getFullYear(), newDay.getMonth(), newDay.getDate(), old.getHours(), old.getMinutes())
+    try {
+      await lessonApi.update(lesson.id, { date: moved.toISOString() })
+      toast.success(`Moved to ${moved.toLocaleDateString('en-US', { weekday: 'long' })}`)
+      await refetch()
+    } catch {
+      toast.error('Could not move the lesson')
+    }
+  }
+
+  // Copies every lesson from the week before the one on screen, shifted 7 days
+  const handleCopyLastWeek = async (weekStart: Date) => {
+    const from = new Date(weekStart)
+    from.setDate(from.getDate() - 7)
+    const source = lessons.filter((l: any) => {
+      const d = new Date(l.date)
+      return d >= from && d < weekStart
+    })
+    if (source.length === 0) {
+      toast('There are no lessons in the week before this one to copy.')
+      return
+    }
+    const weekEnd = new Date(weekStart)
+    weekEnd.setDate(weekEnd.getDate() + 7)
+    const existing = lessons.filter((l: any) => {
+      const d = new Date(l.date)
+      return d >= weekStart && d < weekEnd
+    })
+    const isDuplicate = (l: any, date: Date) =>
+      existing.some(
+        (e: any) =>
+          e.studentId === l.studentId &&
+          e.title === l.title &&
+          e.subject === l.subject &&
+          new Date(e.date).toDateString() === date.toDateString()
+      )
+    setCopying(true)
+    let copied = 0
+    try {
+      for (const l of source as any[]) {
+        const date = new Date(l.date)
+        date.setDate(date.getDate() + 7)
+        if (isDuplicate(l, date)) continue
+        await lessonApi.create({
+          title: l.title,
+          subject: l.subject,
+          description: l.description || undefined,
+          date: date.toISOString(),
+          duration: l.duration,
+          studentId: l.studentId,
+        })
+        copied += 1
+      }
+      toast.success(copied ? `Copied ${copied} ${copied === 1 ? 'lesson' : 'lessons'} from last week` : 'This week already has those lessons')
+    } catch {
+      toast.error(`Copied ${copied}, then something went wrong`)
+    } finally {
+      setCopying(false)
+      await refetch()
+    }
   }
 
   const handleDateSelect = (date: Date) => {
@@ -83,68 +151,27 @@ export default function PlannerPage() {
   return (
     <div className="space-y-6 animate-fade-in">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight">Lesson Planner</h1>
-          <p className="text-muted-foreground mt-1">
+      <div className="panel flex flex-wrap items-center gap-3.5 px-5 py-3.5">
+        <span className="avatar-ring h-16 w-16 text-[34px]" aria-hidden="true">🗓️</span>
+        <div className="mr-auto">
+          <h1 className="text-[28px] leading-tight">Lesson Planner</h1>
+          <p className="font-bold text-slate-500">
             Schedule and manage your homeschool lessons
           </p>
         </div>
-        <Link href="/lessons/new">
-          <Button size="lg">
-            <Plus className="mr-2 h-5 w-5" />
-            Add Lesson
-          </Button>
-        </Link>
+        <Button size="lg" onClick={() => setAddDate(new Date())} disabled={students.length === 0}>
+          <Plus className="mr-2 h-5 w-5" />
+          Add Lesson
+        </Button>
       </div>
 
-      {/* Stats Cards */}
-      <div className="grid gap-4 md:grid-cols-4">
-        <Card>
-          <CardHeader className="pb-3">
-            <CardDescription>Total Lessons</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="text-3xl font-bold">{totalLessons}</div>
-            <p className="text-xs text-muted-foreground mt-1">
-              {formatHours(totalHours)} total
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="pb-3">
-            <CardDescription>Completed</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="text-3xl font-bold text-success">{completedLessons}</div>
-            <p className="text-xs text-muted-foreground mt-1">
-              {totalLessons > 0 ? Math.round((completedLessons / totalLessons) * 100) : 0}%
-              completion rate
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="pb-3">
-            <CardDescription>Upcoming</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="text-3xl font-bold text-primary">{upcomingLessons.length}</div>
-            <p className="text-xs text-muted-foreground mt-1">Scheduled ahead</p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="pb-3">
-            <CardDescription>Students</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="text-3xl font-bold">{students.length}</div>
-            <p className="text-xs text-muted-foreground mt-1">Active learners</p>
-          </CardContent>
-        </Card>
-      </div>
+      {/* Summary line */}
+      <p className="text-sm text-muted-foreground">
+        <span className="font-semibold text-foreground">{totalLessons}</span> lessons ·{' '}
+        <span className="font-semibold text-foreground">{completedLessons}</span> completed ·{' '}
+        <span className="font-semibold text-foreground">{upcomingLessons.length}</span> upcoming ·{' '}
+        {formatHours(totalHours)} planned
+      </p>
 
       {/* Filters */}
       <Card>
@@ -154,7 +181,7 @@ export default function PlannerPage() {
               <span className="text-sm font-medium">Filter by:</span>
 
               {/* Student Filter */}
-              <div className="flex gap-1">
+              <div className="flex flex-wrap gap-1">
                 <Button
                   variant={filterStudent === null ? 'default' : 'outline'}
                   size="sm"
@@ -175,7 +202,7 @@ export default function PlannerPage() {
               </div>
 
               {/* Subject Filter */}
-              <div className="flex gap-1">
+              <div className="flex flex-wrap gap-1">
                 <Button
                   variant={filterSubject === null ? 'default' : 'outline'}
                   size="sm"
@@ -197,7 +224,7 @@ export default function PlannerPage() {
             </div>
 
             {/* View Switcher */}
-            <div className="flex gap-1 border rounded-md p-1">
+            <div className="flex gap-1 border rounded-xl p-1 self-start">
               <Button
                 variant={view === 'month' ? 'default' : 'ghost'}
                 size="sm"
@@ -251,6 +278,9 @@ export default function PlannerPage() {
           onEventClick={handleEventClick}
           onAddLesson={handleAddLesson}
           onDateSelect={handleDateSelect}
+          onMoveLesson={handleMoveLesson}
+          onCopyLastWeek={handleCopyLastWeek}
+          copying={copying}
         />
       )}
 
@@ -278,7 +308,7 @@ export default function PlannerPage() {
                 .map((lesson: any) => (
                   <div
                     key={lesson.id}
-                    className="flex items-center gap-4 p-4 rounded-lg border hover:bg-accent/50 transition-colors cursor-pointer"
+                    className="flex items-center gap-4 p-4 rounded-2xl bg-slate-100 hover:bg-accent transition-colors cursor-pointer"
                     onClick={() => handleEventClick(lesson)}
                   >
                     {lesson.completed ? (
@@ -298,7 +328,10 @@ export default function PlannerPage() {
                       </div>
 
                       <div className="flex items-center gap-2">
-                        <Badge variant="outline">{lesson.subject}</Badge>
+                        <Badge variant="outline" className="gap-1.5">
+                          <span className="h-2 w-2 rounded-full" style={{ background: subjectColor(lesson.subject) }} />
+                          {lesson.subject}
+                        </Badge>
                         <span className="text-sm text-muted-foreground">
                           {lesson.student.name}
                         </span>
@@ -320,18 +353,24 @@ export default function PlannerPage() {
                   <BookOpen className="mx-auto h-12 w-12 mb-4 opacity-50" />
                   <h3 className="text-lg font-semibold mb-2">No lessons found</h3>
                   <p className="text-sm mb-4">Start planning your homeschool schedule</p>
-                  <Link href="/lessons/new">
-                    <Button>
-                      <Plus className="mr-2 h-4 w-4" />
-                      Create Your First Lesson
-                    </Button>
-                  </Link>
+                  <Button onClick={() => setAddDate(new Date())} disabled={students.length === 0}>
+                    <Plus className="mr-2 h-4 w-4" />
+                    Create Your First Lesson
+                  </Button>
                 </div>
               )}
             </div>
           </CardContent>
         </Card>
       )}
+      <AddLessonDialog
+        open={addDate !== null}
+        onOpenChange={(open) => !open && setAddDate(null)}
+        students={students}
+        defaultDate={addDate || undefined}
+        defaultStudentId={filterStudent || undefined}
+        onCreated={() => refetch()}
+      />
     </div>
   )
 }
@@ -347,11 +386,7 @@ function PlannerSkeleton() {
         <Skeleton className="h-10 w-32" />
       </div>
 
-      <div className="grid gap-4 md:grid-cols-4">
-        {[...Array(4)].map((_, i) => (
-          <Skeleton key={i} className="h-24" />
-        ))}
-      </div>
+      <Skeleton className="h-5 w-72" />
 
       <Skeleton className="h-20" />
       <Skeleton className="h-[600px]" />

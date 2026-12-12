@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
+import { subjectColor } from '@/lib/subjects'
 import { ChevronLeft, ChevronRight, Plus } from 'lucide-react'
 import { cn } from '@/src/lib/utils'
 
@@ -194,7 +195,8 @@ export function CalendarView({
                     {dayEvents.slice(0, 3).map((event) => (
                       <div
                         key={event.id}
-                        className="text-xs px-1.5 py-0.5 rounded bg-primary/10 text-primary truncate hover:bg-primary/20 transition-colors"
+                        className="text-xs px-1.5 py-0.5 rounded bg-muted truncate hover:bg-accent transition-colors"
+                        style={{ borderLeft: `4px solid ${subjectColor(event.subject)}` }}
                         onClick={(e) => {
                           e.stopPropagation()
                           onEventClick?.(event)

@@ -39,8 +39,8 @@ interface QueueItem {
 const MULTIPART_THRESHOLD = 20 * 1024 * 1024
 
 const kindIcon = (kind: string) => {
-  if (kind === 'Answer Key') return <KeyRound className="h-5 w-5 text-amber-600" />
-  if (kind === 'Course Book') return <BookOpen className="h-5 w-5 text-emerald-700" />
+  if (kind === 'Answer Key') return <KeyRound className="h-5 w-5 text-warning" />
+  if (kind === 'Course Book') return <BookOpen className="h-5 w-5 text-success" />
   if (kind === 'Book Study') return <Library className="h-5 w-5 text-sky-700" />
   return <FileText className="h-5 w-5 text-rose-700" />
 }
@@ -209,15 +209,16 @@ export default function Curriculum() {
 
   return (
     <>
-      <div className="container mx-auto px-4 py-8">
-        <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div>
-            <h1 className="text-3xl font-bold text-gray-900">Curriculum Library</h1>
-            <p className="mt-2 text-gray-600">
+      <div className="mx-auto max-w-6xl">
+        <div className="panel mb-6 flex flex-wrap items-center gap-3.5 px-5 py-3.5">
+          <span className="avatar-ring h-16 w-16 text-[34px]" aria-hidden="true">📚</span>
+          <div className="mr-auto min-w-0 flex-1 basis-64">
+            <h1 className="text-[28px] leading-tight">Curriculum Library</h1>
+            <p className="font-bold text-slate-500">
               Your Good and the Beautiful books, answer keys and readers, kept privately in one place.
             </p>
             {resources.length > 0 && (
-              <p className="mt-1 text-sm text-gray-500">
+              <p className="mt-1 text-sm text-muted-foreground">
                 {resources.length} files · {formatBytes(totalSize)}
               </p>
             )}
@@ -254,7 +255,7 @@ export default function Curriculum() {
         </div>
 
         {error && (
-          <div className="mb-6 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700">{error}</div>
+          <div className="mb-6 rounded-lg border border-destructive/40 bg-destructive/10 p-4 text-sm text-destructive">{error}</div>
         )}
 
         {queue.length > 0 && (
@@ -263,9 +264,9 @@ export default function Curriculum() {
               <h2 className="text-lg font-semibold">
                 {waiting > 0 ? `Uploading… ${waiting} left` : 'Uploads finished'}
               </h2>
-              <div className="flex items-center gap-3 text-sm text-gray-600">
+              <div className="flex items-center gap-3 text-sm text-muted-foreground">
                 <span>{done} added</span>
-                {failed > 0 && <span className="text-red-600">{failed} failed</span>}
+                {failed > 0 && <span className="text-destructive">{failed} failed</span>}
                 {waiting === 0 && (
                   <Button variant="ghost" size="sm" onClick={() => setQueue([])}>
                     Clear
@@ -274,7 +275,7 @@ export default function Curriculum() {
               </div>
             </div>
             {waiting > 0 && (
-              <p className="mb-3 text-sm text-gray-500">Keep this page open until the uploads finish.</p>
+              <p className="mb-3 text-sm text-muted-foreground">Keep this page open until the uploads finish.</p>
             )}
             <ul className="max-h-72 space-y-2 overflow-y-auto">
               {queue.map((item) => (
@@ -284,10 +285,10 @@ export default function Curriculum() {
                     <span
                       className={
                         item.status === 'failed'
-                          ? 'text-red-600'
+                          ? 'text-destructive'
                           : item.status === 'done'
-                          ? 'text-emerald-700'
-                          : 'text-gray-500'
+                          ? 'text-success'
+                          : 'text-muted-foreground'
                       }
                     >
                       {item.status === 'uploading'
@@ -302,8 +303,8 @@ export default function Curriculum() {
                     </span>
                   </div>
                   {(item.status === 'uploading' || item.status === 'saving') && (
-                    <div className="mt-1 h-1.5 w-full rounded bg-gray-100">
-                      <div className="h-1.5 rounded bg-emerald-600" style={{ width: `${item.percent}%` }} />
+                    <div className="mt-1 h-1.5 w-full rounded bg-muted">
+                      <div className="h-1.5 rounded bg-success" style={{ width: `${item.percent}%` }} />
                     </div>
                   )}
                 </li>
@@ -313,12 +314,12 @@ export default function Curriculum() {
         )}
 
         {loading ? (
-          <p className="text-gray-500">Loading your library…</p>
+          <p className="text-muted-foreground">Loading your library…</p>
         ) : resources.length === 0 ? (
           <Card className="p-10 text-center">
-            <Library className="mx-auto mb-4 h-12 w-12 text-emerald-700" />
+            <Library className="mx-auto mb-4 h-12 w-12 text-success" />
             <h2 className="mb-2 text-xl font-semibold">Your library is empty</h2>
-            <p className="mx-auto mb-6 max-w-xl text-gray-600">
+            <p className="mx-auto mb-6 max-w-xl text-muted-foreground">
               Unzip the course downloads from The Good and the Beautiful (right-click the .zip and choose
               &ldquo;Extract All&rdquo;), then choose <strong>Add a folder</strong> and pick the extracted folder. Books are
               sorted by level automatically.
@@ -346,24 +347,24 @@ export default function Curriculum() {
             <div className="space-y-10">
               {grouped.map(([level, items]) => (
                 <section key={level}>
-                  <h2 className="mb-4 text-xl font-semibold text-gray-900">
+                  <h2 className="mb-4 text-xl font-semibold text-foreground">
                     {level}
-                    <span className="ml-2 text-sm font-normal text-gray-500">{items[0]?.subject}</span>
+                    <span className="ml-2 text-sm font-normal text-muted-foreground">{items[0]?.subject}</span>
                   </h2>
                   <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
                     {items.map((r) => (
                       <Card key={r.id} className="flex items-start gap-4 p-5">
-                        <div className="rounded-lg bg-gray-50 p-2">{kindIcon(r.kind)}</div>
+                        <div className="rounded-lg bg-muted p-2">{kindIcon(r.kind)}</div>
                         <div className="min-w-0 flex-1">
                           <a
                             href={`/api/curriculum/${r.id}/file`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="font-medium text-gray-900 hover:underline"
+                            className="font-medium text-foreground hover:underline"
                           >
                             {r.title}
                           </a>
-                          <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-gray-500">
+                          <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                             <Badge variant="secondary">{r.kind}</Badge>
                             <span>{formatBytes(r.size)}</span>
                           </div>
@@ -380,7 +381,7 @@ export default function Curriculum() {
                             aria-label={`Remove ${r.title}`}
                             onClick={() => removeResource(r)}
                           >
-                            <Trash2 className="h-4 w-4 text-gray-400" />
+                            <Trash2 className="h-4 w-4 text-muted-foreground" />
                           </Button>
                         </div>
                       </Card>

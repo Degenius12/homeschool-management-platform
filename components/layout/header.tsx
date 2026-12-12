@@ -1,54 +1,39 @@
 import { useSession, signOut } from 'next-auth/react'
-import { Bell, Search, Moon, Sun, LogOut } from 'lucide-react'
+import { Bell, Search, LogOut } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { getInitials } from '@/lib/utils'
 import { Input } from '@/components/ui/input'
-import { useState } from 'react'
 
 export function Header() {
   const { data: session } = useSession()
-  const [darkMode, setDarkMode] = useState(false)
-
-  const toggleDarkMode = () => {
-    setDarkMode(!darkMode)
-    document.documentElement.classList.toggle('dark')
-  }
-
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="flex h-16 items-center gap-4 px-6">
+    <header className="no-print z-40 mx-3 mt-3 rounded-3xl bg-card shadow-[0_6px_0_#cbd5e1] md:mx-6">
+      <div className="flex h-16 items-center gap-2 px-3 md:gap-4 md:px-6">
         {/* Search */}
         <div className="flex-1 max-w-md">
           <div className="relative">
+            <label htmlFor="global-search" className="sr-only">Search students, lessons and reports</label>
             <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
+              id="global-search"
               type="search"
               placeholder="Search students, lessons, reports..."
-              className="pl-10 bg-muted/50"
+              className="rounded-full border-0 bg-slate-100 pl-10"
             />
           </div>
         </div>
 
         <div className="flex items-center gap-2">
-          {/* Dark Mode Toggle */}
+          {/* Notifications */}
           <Button
             variant="ghost"
-            size="icon"
-            onClick={toggleDarkMode}
-            className="relative"
+            className="relative h-11 gap-2 px-3"
+            aria-label="Alerts"
+            title="Alerts: reminders about attendance and testing"
           >
-            {darkMode ? (
-              <Sun className="h-5 w-5" />
-            ) : (
-              <Moon className="h-5 w-5" />
-            )}
-          </Button>
-
-          {/* Notifications */}
-          <Button variant="ghost" size="icon" className="relative">
             <Bell className="h-5 w-5" />
-            <span className="absolute right-1 top-1 h-2 w-2 rounded-full bg-destructive" />
+            <span className="hidden lg:inline">Alerts</span>
           </Button>
 
           {/* User Menu */}
@@ -68,10 +53,13 @@ export function Header() {
             </Avatar>
             <Button
               variant="ghost"
-              size="icon"
+              className="h-11 gap-2 px-3"
+              aria-label="Sign out"
+              title="Sign out"
               onClick={() => signOut({ callbackUrl: '/auth/login' })}
             >
-              <LogOut className="h-4 w-4" />
+              <LogOut className="h-5 w-5" />
+              <span className="hidden lg:inline">Sign out</span>
             </Button>
           </div>
         </div>
