@@ -151,10 +151,11 @@ export default function PlannerPage() {
   return (
     <div className="space-y-6 animate-fade-in">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight">Lesson Planner</h1>
-          <p className="text-muted-foreground mt-1">
+      <div className="panel flex flex-wrap items-center gap-3.5 px-5 py-3.5">
+        <span className="avatar-ring h-16 w-16 text-[34px]" aria-hidden="true">🗓️</span>
+        <div className="mr-auto">
+          <h1 className="text-[28px] leading-tight">Lesson Planner</h1>
+          <p className="font-bold text-slate-500">
             Schedule and manage your homeschool lessons
           </p>
         </div>
@@ -307,7 +308,7 @@ export default function PlannerPage() {
                 .map((lesson: any) => (
                   <div
                     key={lesson.id}
-                    className="flex items-center gap-4 p-4 rounded-lg border hover:bg-accent/50 transition-colors cursor-pointer"
+                    className="flex items-center gap-4 p-4 rounded-2xl bg-slate-100 hover:bg-accent transition-colors cursor-pointer"
                     onClick={() => handleEventClick(lesson)}
                   >
                     {lesson.completed ? (

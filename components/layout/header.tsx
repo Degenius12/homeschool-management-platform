@@ -8,7 +8,7 @@ import { Input } from '@/components/ui/input'
 export function Header() {
   const { data: session } = useSession()
   return (
-    <header className="no-print sticky top-0 z-40 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header className="no-print z-40 mx-3 mt-3 rounded-3xl bg-card shadow-[0_6px_0_#cbd5e1] md:mx-6">
       <div className="flex h-16 items-center gap-2 px-3 md:gap-4 md:px-6">
         {/* Search */}
         <div className="flex-1 max-w-md">
@@ -19,7 +19,7 @@ export function Header() {
               id="global-search"
               type="search"
               placeholder="Search students, lessons, reports..."
-              className="pl-10 bg-muted/50"
+              className="rounded-full border-0 bg-slate-100 pl-10"
             />
           </div>
         </div>

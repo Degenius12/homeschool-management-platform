@@ -35,18 +35,18 @@ export function Sidebar({ collapsed = false, onCollapse }: SidebarProps) {
   return (
     <div
       className={cn(
-        'no-print flex h-screen flex-col border-r bg-card transition-all duration-300',
-        collapsed ? 'w-16' : 'w-60'
+        'no-print m-3 mr-0 flex flex-col rounded-3xl bg-card shadow-[0_6px_0_#cbd5e1] transition-all duration-300',
+        collapsed ? 'w-16' : 'w-56'
       )}
     >
       {/* Logo */}
-      <div className="flex h-16 items-center justify-between px-4 border-b">
+      <div className="flex h-16 items-center justify-between px-4">
         {!collapsed && (
           <div className="flex items-center gap-2">
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-primary-foreground">
               <GraduationCap className="h-5 w-5" />
             </span>
-            <span className="font-display text-lg font-extrabold">HomeschoolHub</span>
+            <span className="font-display text-lg font-black">HomeschoolHub</span>
           </div>
         )}
         {onCollapse && (
@@ -74,14 +74,14 @@ export function Sidebar({ collapsed = false, onCollapse }: SidebarProps) {
               title={item.name}
               aria-current={isActive ? 'page' : undefined}
               className={cn(
-                'flex min-h-[44px] items-center gap-3 rounded-xl px-3 py-2 text-sm font-semibold transition-colors',
+                'flex min-h-[46px] items-center gap-3 rounded-2xl px-3 py-2 text-[15px] font-extrabold transition-colors',
                 isActive
-                  ? 'bg-accent text-accent-foreground'
-                  : 'text-muted-foreground hover:bg-muted hover:text-foreground',
+                  ? 'bg-primary text-primary-foreground shadow-[0_4px_0_rgba(0,0,0,.2)]'
+                  : 'text-slate-600 hover:bg-accent hover:text-accent-foreground',
                 collapsed && 'justify-center'
               )}
             >
-              <item.icon className={cn('h-5 w-5 flex-shrink-0', isActive && 'text-primary')} />
+              <item.icon className="h-5 w-5 flex-shrink-0" />
               {!collapsed && <span>{item.name}</span>}
             </Link>
           )

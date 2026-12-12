@@ -209,11 +209,12 @@ export default function Curriculum() {
 
   return (
     <>
-      <div className="container mx-auto px-4 py-8">
-        <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div>
-            <h1 className="text-3xl font-bold text-foreground">Curriculum Library</h1>
-            <p className="mt-2 text-muted-foreground">
+      <div className="mx-auto max-w-6xl">
+        <div className="panel mb-6 flex flex-wrap items-center gap-3.5 px-5 py-3.5">
+          <span className="avatar-ring h-16 w-16 text-[34px]" aria-hidden="true">📚</span>
+          <div className="mr-auto min-w-0 flex-1 basis-64">
+            <h1 className="text-[28px] leading-tight">Curriculum Library</h1>
+            <p className="font-bold text-slate-500">
               Your Good and the Beautiful books, answer keys and readers, kept privately in one place.
             </p>
             {resources.length > 0 && (

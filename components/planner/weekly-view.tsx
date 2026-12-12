@@ -153,14 +153,14 @@ function DayColumn({ index, date, events, onDateSelect, onEventClick, onAddLesso
     <div
       ref={setNodeRef}
       className={cn(
-        'flex min-h-[120px] flex-col gap-2 rounded-xl border bg-card p-2.5 transition-colors md:min-h-[320px]',
-        isToday && 'border-2 border-primary',
-        isOver && 'bg-accent'
+        'flex min-h-[120px] flex-col gap-2 rounded-2xl bg-slate-100 p-2.5 transition-colors md:min-h-[320px]',
+        isToday && 'ring-4 ring-inset ring-primary',
+        isOver && 'bg-sky-200'
       )}
     >
       <button
         type="button"
-        className="flex items-baseline justify-between gap-2 rounded-lg px-1 py-1 text-left hover:bg-muted md:flex-col md:items-center md:justify-start md:gap-0 md:text-center"
+        className="flex items-baseline justify-between gap-2 rounded-lg px-1 py-1 text-left hover:bg-white md:flex-col md:items-center md:justify-start md:gap-0 md:text-center"
         onClick={() => onDateSelect?.(date)}
         aria-label={`Open ${date.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}`}
       >
@@ -204,31 +204,30 @@ function LessonChip({ event, onClick }: { event: WeeklyEvent; onClick: () => voi
       onClick={onClick}
       aria-label={`${event.title}, ${event.subject}, ${event.student.name}. Drag to move to another day.`}
       className={cn(
-        'cursor-grab touch-none rounded-lg border bg-card p-2 text-left shadow-sm',
-        isDragging && 'relative z-50 cursor-grabbing shadow-lg',
-        event.completed && 'opacity-70'
+        'cursor-grab touch-none rounded-2xl p-2.5 text-left text-white shadow-[0_4px_0_rgba(0,0,0,.18)]',
+        isDragging && 'relative z-50 cursor-grabbing',
+        event.completed && 'opacity-75 saturate-[.45]'
       )}
       style={{
-        borderLeft: `5px solid ${style.color}`,
+        background: style.color,
         transform: transform ? `translate3d(${transform.x}px, ${transform.y}px, 0)` : undefined,
       }}
     >
       <div className="flex items-start gap-1">
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-semibold leading-snug">{event.title}</p>
-          <p className="mt-0.5 truncate text-[11px] text-muted-foreground">
+          <p className="text-[13px] font-black leading-snug [overflow-wrap:anywhere]">{event.title}</p>
+          <p className="mt-0.5 truncate text-[11px] font-bold opacity-95">
             {event.student.name} · {event.duration}m
           </p>
         </div>
         {event.completed ? (
-          <Check className="h-4 w-4 flex-shrink-0 text-success" aria-label="Done" />
+          <Check className="h-4 w-4 flex-shrink-0" strokeWidth={4} aria-label="Done" />
         ) : (
-          <GripVertical className="h-4 w-4 flex-shrink-0 text-muted-foreground" aria-hidden="true" />
+          <GripVertical className="h-4 w-4 flex-shrink-0 opacity-80" aria-hidden="true" />
         )}
       </div>
-      <p className="mt-1 flex items-center gap-1 text-[11px] font-semibold">
-        <span className="h-2 w-2 rounded-full" style={{ background: style.color }} />
-        {event.subject}
+      <p className="mt-1 text-[11px] font-extrabold">
+        {style.emoji} {event.subject}
       </p>
     </div>
   )

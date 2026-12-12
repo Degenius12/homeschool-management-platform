@@ -39,18 +39,19 @@ export default function Reports() {
 
   return (
     <div className="mx-auto max-w-5xl space-y-6">
-      <div className="no-print">
-        <h1 className="text-3xl font-extrabold tracking-tight">Reports</h1>
-        <p className="mt-1 text-muted-foreground">Records you can print or save for your files.</p>
+      <div className="no-print panel flex flex-wrap items-center gap-3.5 px-5 py-3.5">
+        <span className="avatar-ring h-16 w-16 text-[34px]" aria-hidden="true">📊</span>
+        <div>
+          <h1 className="text-[28px] leading-tight">Reports</h1>
+          <p className="font-bold text-slate-500">Records you can print or save for your files.</p>
+        </div>
       </div>
 
       {/* Compliance: the main report */}
-      <section aria-label="Compliance report" className="rounded-2xl border bg-card p-6 sm:p-8">
+      <section aria-label="Compliance report" className="panel p-6 sm:p-8">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex items-start gap-4">
-            <span className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-accent text-primary">
-              <ShieldCheck className="h-7 w-7" aria-hidden="true" />
-            </span>
+            <span className="text-4xl leading-none" aria-hidden="true">🛡️</span>
             <div>
               <h2 className="text-2xl font-extrabold">Tennessee compliance report</h2>
               <p className="mt-1 text-muted-foreground">
@@ -124,7 +125,7 @@ export default function Reports() {
 
       {/* Progress: shown only when there is progress data */}
       {hasProgress && (
-        <section aria-label="Progress report" className="no-print flex flex-wrap items-center justify-between gap-4 rounded-2xl border bg-card p-6">
+        <section aria-label="Progress report" className="no-print flex flex-wrap items-center justify-between gap-4 panel p-6">
           <div className="flex items-center gap-4">
             <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent text-primary">
               <TrendingUp className="h-6 w-6" aria-hidden="true" />

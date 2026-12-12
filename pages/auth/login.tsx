@@ -40,7 +40,7 @@ export default function LoginPage() {
 
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen">
       <div className="flex min-h-screen">
         {/* Left Side - Welcome Section */}
         <div className="hidden lg:flex lg:w-1/2 bg-card border-r border-border p-12 text-foreground">

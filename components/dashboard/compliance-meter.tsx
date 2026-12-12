@@ -1,5 +1,3 @@
-import { ShieldCheck } from 'lucide-react'
-
 interface StudentCompliance {
   student: { id: string; name: string }
   totalDays: number
@@ -22,22 +20,19 @@ export function ComplianceMeter({ students, schoolYearEnd, avatars = {} }: Props
     : null
 
   return (
-    <section aria-label="Tennessee compliance" className="rounded-2xl border bg-card p-5 sm:p-6">
+    <section aria-label="Tennessee compliance" className="panel p-5 sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex items-center gap-3">
-          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent text-primary">
-            <ShieldCheck className="h-6 w-6" aria-hidden="true" />
-          </span>
           <div>
-            <h2 className="text-lg font-extrabold">Tennessee compliance</h2>
-            <p className="text-sm text-muted-foreground">
+            <h2 className="text-2xl">🛡️ Tennessee compliance</h2>
+            <p className="font-bold text-slate-500">
               Days with 4 or more hours logged{end ? `, school year ends ${end}` : ''}
             </p>
           </div>
         </div>
         {students.length > 0 && (
           <span
-            className={`rounded-full px-3 py-1.5 text-sm font-bold ${
+            className={`rounded-full px-3.5 py-2 text-base font-black ${
               allOnTrack ? 'bg-success text-success-foreground' : 'bg-warning text-warning-foreground'
             }`}
           >
@@ -54,7 +49,7 @@ export function ComplianceMeter({ students, schoolYearEnd, avatars = {} }: Props
           return (
             <div key={entry.student.id}>
               <div className="mb-1.5 flex flex-wrap items-baseline justify-between gap-x-3">
-                <p className="font-semibold">
+                <p className="text-lg font-black">
                   {avatars[entry.student.id] ? `${avatars[entry.student.id]} ` : ''}
                   {entry.student.name}
                 </p>
@@ -67,7 +62,7 @@ export function ComplianceMeter({ students, schoolYearEnd, avatars = {} }: Props
                 </p>
               </div>
               <div
-                className="relative h-3.5 rounded-full bg-muted"
+                className="relative h-[22px] rounded-full bg-slate-200"
                 role="progressbar"
                 aria-valuemin={0}
                 aria-valuemax={entry.requiredDays}
@@ -75,11 +70,14 @@ export function ComplianceMeter({ students, schoolYearEnd, avatars = {} }: Props
                 aria-label={`${entry.student.name}: ${entry.totalDays} of ${entry.requiredDays} days`}
               >
                 <div
-                  className={`h-3.5 rounded-full ${entry.onTrack ? 'bg-success' : 'bg-warning'}`}
-                  style={{ width: `${percent}%` }}
+                  className="h-[22px] rounded-full"
+                  style={{
+                    width: `${percent}%`,
+                    background: entry.onTrack ? 'linear-gradient(90deg,#22c55e,#84cc16)' : 'linear-gradient(90deg,#f59e0b,#facc15)',
+                  }}
                 />
                 <div
-                  className="absolute -top-1 h-5 w-0.5 bg-foreground"
+                  className="absolute -top-1 h-[30px] w-1 rounded-full bg-slate-700"
                   style={{ left: `${expectedPercent}%` }}
                   title={`Pace for today: day ${entry.expectedDays}`}
                 />

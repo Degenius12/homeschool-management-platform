@@ -206,7 +206,7 @@ export function InsightsPanel({ studentId, studentName }: InsightsPanelProps) {
                   {Object.entries(insights.trends).map(([subject, trend]) => (
                     <div
                       key={subject}
-                      className="flex items-center gap-3 p-3 rounded-lg border bg-card"
+                      className="flex items-center gap-3 p-3 rounded-2xl bg-slate-100"
                     >
                       {getTrendIcon(trend)}
                       <div className="flex-1">

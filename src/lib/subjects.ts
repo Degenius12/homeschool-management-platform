@@ -1,4 +1,8 @@
-/** One place for subject colors and icons, so a subject looks the same everywhere. */
+/**
+ * One place for subject colors and icons, so a subject looks the same everywhere.
+ * Colors come from docs/kid-view-mockup.html (Tony chose them over the handoff's).
+ * History has no card in the mockup; it gets pink so it does not look like Reading.
+ */
 
 export interface SubjectStyle {
   key: string
@@ -9,10 +13,10 @@ export interface SubjectStyle {
 
 export const SUBJECTS: Record<string, SubjectStyle> = {
   math: { key: 'math', label: 'Math', color: '#3b82f6', emoji: '🔢' },
-  reading: { key: 'reading', label: 'Reading', color: '#ec4899', emoji: '📚' },
-  science: { key: 'science', label: 'Science', color: '#22c55e', emoji: '🔬' },
-  art: { key: 'art', label: 'Art', color: '#f59e0b', emoji: '🎨' },
-  history: { key: 'history', label: 'History', color: '#8b5cf6', emoji: '🏛️' },
+  reading: { key: 'reading', label: 'Reading', color: '#a855f7', emoji: '📚' },
+  science: { key: 'science', label: 'Science', color: '#10b981', emoji: '🔬' },
+  art: { key: 'art', label: 'Art', color: '#f97316', emoji: '🎨' },
+  history: { key: 'history', label: 'History', color: '#ec4899', emoji: '🏛️' },
   other: { key: 'other', label: 'Other', color: '#64748b', emoji: '✏️' },
 }
 
@@ -47,21 +51,9 @@ export function subjectStyle(subject?: string | null): SubjectStyle {
   return SUBJECTS.other
 }
 
-/**
- * Quest card colors for the kid view, taken from the kid mockup. History has
- * no card in the mockup; it gets pink so it does not look like Reading.
- */
-const KID_COLORS: Record<string, string> = {
-  math: '#3b82f6',
-  reading: '#a855f7',
-  science: '#10b981',
-  art: '#f97316',
-  history: '#ec4899',
-  other: '#64748b',
-}
-
+/** Same palette as everywhere else; kept so kid pages read clearly. */
 export function kidSubjectColor(subject?: string | null): string {
-  return KID_COLORS[subjectStyle(subject).key]
+  return subjectStyle(subject).color
 }
 
 export function subjectColor(subject?: string | null): string {

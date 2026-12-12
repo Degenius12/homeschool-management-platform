@@ -64,7 +64,7 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen">
       <div className="flex min-h-screen">
         {/* Left Side - Registration Form */}
         <div className="flex-1 flex items-center justify-center p-8">

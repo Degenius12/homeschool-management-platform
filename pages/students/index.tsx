@@ -65,10 +65,11 @@ export default function StudentsPage() {
   return (
     <div className="space-y-6 animate-fade-in">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight">Students</h1>
-          <p className="text-muted-foreground mt-1">
+      <div className="panel flex flex-wrap items-center gap-3.5 px-5 py-3.5">
+        <span className="avatar-ring h-16 w-16 text-[34px]" aria-hidden="true">🧒</span>
+        <div className="mr-auto">
+          <h1 className="text-[28px] leading-tight">Students</h1>
+          <p className="font-bold text-slate-500">
             Manage your homeschool students
           </p>
         </div>
@@ -176,7 +177,7 @@ function StudentCard({ student, onDelete }: StudentCardProps) {
             onClick={() => router.push(`/students/${student.id}`)}
           >
             {/* Avatar */}
-            <div className="h-16 w-16 flex-shrink-0 rounded-2xl bg-accent flex items-center justify-center text-accent-foreground text-xl font-bold" aria-hidden="true">
+            <div className="avatar-ring h-16 w-16 text-xl font-black" aria-hidden="true">
               {student.avatar ? <span className="text-4xl">{student.avatar}</span> : getInitials(student.name)}
             </div>
 

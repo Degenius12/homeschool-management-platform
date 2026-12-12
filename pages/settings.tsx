@@ -30,10 +30,13 @@ export default function Settings() {
 
   return (
     <>
-      <div className="container mx-auto px-4 py-8 max-w-4xl">
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-foreground">Settings</h1>
-          <p className="mt-2 text-muted-foreground">Manage your account and preferences</p>
+      <div className="mx-auto max-w-4xl">
+        <div className="panel mb-6 flex flex-wrap items-center gap-3.5 px-5 py-3.5">
+          <span className="avatar-ring h-16 w-16 text-[34px]" aria-hidden="true">⚙️</span>
+          <div>
+            <h1 className="text-[28px] leading-tight">Settings</h1>
+            <p className="font-bold text-slate-500">Manage your account and preferences</p>
+          </div>
         </div>
 
         <Tabs defaultValue={router.query.tab === 'rewards' ? 'rewards' : 'general'} key={String(router.query.tab)}>

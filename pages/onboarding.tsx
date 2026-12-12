@@ -136,7 +136,7 @@ export default function Onboarding() {
   const lessonSubjects = subjects.length ? subjects : SUBJECT_CHOICES
 
   return (
-    <div className="min-h-screen bg-background px-4 py-8">
+    <div className="min-h-screen px-4 py-8">
       <div className="mx-auto w-full max-w-xl">
         <div className="mb-6 flex items-center justify-center gap-2">
           <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-primary-foreground">
@@ -169,7 +169,7 @@ export default function Onboarding() {
           })}
         </ol>
 
-        <div className="rounded-2xl border bg-card p-6 shadow-sm sm:p-8">
+        <div className="panel p-6 sm:p-8">
           {step === 0 && (
             <div className="space-y-4">
               <div>

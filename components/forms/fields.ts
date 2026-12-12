@@ -3,9 +3,9 @@ export const GRADES = ['K', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '
 export const AVATARS = ['🦊', '🦁', '🐼', '🦄', '🐸', '🦉', '🐙', '🚀', '🌻', '⚽', '🎨', '🦖']
 
 export const fieldClass =
-  'h-11 w-full rounded-xl border border-input bg-card px-3 text-base focus:outline-none focus:ring-2 focus:ring-ring'
+  'h-11 w-full rounded-xl border-2 border-input bg-card px-3 text-base font-bold focus:outline-none focus:ring-4 focus:ring-ring'
 
-export const labelClass = 'mb-1 block text-sm font-semibold'
+export const labelClass = 'mb-1 block text-sm font-extrabold'
 
 /** A likely birthday for a grade, used only when the parent leaves it blank. */
 export function estimatedBirthday(grade: string, now = new Date()) {
